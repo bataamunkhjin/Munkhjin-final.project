@@ -6,7 +6,7 @@ A standalone first-person voxel game with six islands in a seeded 160 × 160 wor
 
 Island sheep graze near camp, copper foxes flee when approached, and coast gulls circle the islands. Aim at a nearby animal and press G to record it in the wildlife journal. J opens the journal. After recording a sheep, equip berries and press G within four blocks to feed it. It follows for a short time on walkable terrain. Your journal carries over with the rest of your world save.
 
-The survival HUD shows a segmented health bar, a stamina bar while sprinting or recovering, and a compass. Fall damage and shade attacks reduce health. Press F to eat a berry when injured. The lighthouse still takes priority near its base.
+The survival HUD shows a segmented health bar, a stamina bar while sprinting or recovering, and a compass. Fall damage and zombie attacks reduce health. Press F to eat a berry when injured. The lighthouse still takes priority near its base.
 
 ## Play
 
@@ -21,6 +21,16 @@ WASD moves, Space jumps or swims, Ctrl or double-tap W sprints, and Shift sneaks
 ## Camp supplies
 
 Craft four torches with two planks. A campfire takes two timber and three stone. Place either on a solid block above the water. They cast warm light and carry over in your save. Right-click a campfire after sunset to rest until dawn and recover two health. Spend too long underwater and you lose health. The blue air meter shows how much time you have left.
+
+## Hunting, cooking, and building
+
+Left-click a sheep, fox, or gull at close range to hunt it. Meat goes directly into your pack. Sheep yield two portions. A stone blade takes two stone and one plank and hits harder than your hand. Hunted wildlife returns after an in-game day or two.
+
+Equip raw meat in the hotbar, then right-click a placed campfire. After five seconds of active play, right-click the fire to collect the cooked meat. Equip cooked meat and right-click away from the fire to eat and recover up to five health. The fire handles one portion at a time. Cooking progress carries over when you save.
+
+Craft terracotta tiles, cut sandstone, and glass from the pack. Right-click a standing gate to open or close it, or a lantern block to switch it on or off. A lever switches every gate and lantern within four blocks, counting steps along the three block axes. An open gate is walkable. The gate stays open if you are standing in it when it receives a close signal.
+
+Zombies rise at night. They shamble toward you, stagger when struck, and disappear at dawn. Walls and closed gates block their movement.
 
 ## The beacon
 
