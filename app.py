@@ -2,7 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 
-st.set_page_config(page_title="GTA 0.6 — Vice Coast", page_icon="🌴", layout="wide")
+st.set_page_config(page_title="gta0.6", page_icon="🌴", layout="wide")
 st.markdown(
     """
     <style>
