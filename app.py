@@ -10,5 +10,37 @@ st.markdown(
     </style>""",
     unsafe_allow_html=True,
 )
+
 game = Path(__file__).with_name("game.html").read_text(encoding="utf-8")
-st.iframe(game, height="content", tab_index=0)
+mount_game = st.components.v2.component(
+    "tideland_game",
+    html='<div id="game-container"></div>',
+    css="iframe { display:block; width:100%; height:780px; border:0; }",
+    js="""
+    export default function({parentElement, data}) {
+      const container = parentElement.querySelector('#game-container');
+      if (container.firstChild) return;
+
+      const frame = document.createElement('iframe');
+      frame.title = 'Tideland';
+      frame.allowFullscreen = true;
+      frame.sandbox = 'allow-scripts allow-same-origin allow-pointer-lock';
+      let observer;
+      frame.addEventListener('load', () => {
+        const game = frame.contentDocument.querySelector('#app');
+        if (!game) return;
+        observer = new ResizeObserver(() => {
+          if (!frame.contentDocument.fullscreenElement &&
+              !game.classList.contains('expanded')) {
+            frame.style.height = Math.ceil(game.getBoundingClientRect().height) + 'px';
+          }
+        });
+        observer.observe(game);
+      });
+      frame.srcdoc = data.game;
+      container.appendChild(frame);
+      return () => { observer?.disconnect(); frame.remove(); };
+    }
+    """,
+)
+mount_game(data={"game": game}, key="tideland")
