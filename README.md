@@ -1,16 +1,21 @@
-# gta0.6
+# Tideland
 
-A single-player pixel-art game. Rosa is retiring and Jason has one night to earn $10,000 and buy her garage.
+A standalone first-person voxel game with six islands in a seeded 160 × 160 world, caves, mining, block building, crafting, berries, swimming, a day/night cycle, and night creatures. Survival has a lighthouse restoration quest. Creative allows flight and unlimited building. The world has a finite boundary.
 
-## Story
-- First Gear — collect the yellow Veloce and deliver it to Rosa. Earn $1,000.
-- Closing Time — chase away the two marked rivals outside the garage. Earn $3,000.
-- After Hours — pick up DJ Mika at Vinyl and drive her to her beach set. Earn $2,000.
-- Pink Slip — beat the pink car through six checkpoints. Earn $4,000.
-- The Keys — follow the gold marker back to the garage and press F to sign the deed. Free roam continues afterward.
+## Play
 
-## Controls
-Click Play Game. Use WASD or arrow keys to walk or drive. Shift sprints, E enters or exits the car, Space brakes, left click fires, R reloads, and Escape pauses. Gold markers show destinations. In Closing Time, each marked rival retreats after one hit. Retry checkpoint restores full health and ammunition. Completed jobs are saved in this browser when storage is available.
+Extract the ZIP. Open game.html in a current desktop browser with WebGL 2 enabled. All code, the Three.js renderer, textures, and icons are embedded. Use Low graphics for a shorter view distance and lower rendering resolution.
 
-## Deploy
-Upload app.py, game.html, requirements.txt, and README.md together at the root of your GitHub repository. Use app.py as the Streamlit entry point. All art and gameplay are embedded in game.html. To play locally, open game.html in a desktop browser, or run python -m streamlit run app.py after installing requirements.txt.
+Choose a seed and a mode. An existing seed and mode resumes its save on the same browser and origin, if browser storage is available. Entering a different seed makes a separate world. Moving from a local file to a hosted site creates a separate save.
+
+WASD moves. Use the mouse to look. Space jumps or swims upward. Shift sprints. In Creative, Space rises and Q descends. Left mouse mines blocks or repels nearby shades. Right mouse places the selected block against the targeted face. Use 1–8 or the mouse wheel for the hotbar. E opens the pack and recipes. Click an inventory item to equip it. F eats berries or installs the beacon lens when near the lighthouse. Escape pauses. If mouse capture is unavailable, drag to look and click to mine.
+
+## The beacon
+
+Turn timber into planks. Make a wood pick from four planks. Mine three stone and combine them with two more planks to make a stone pick. Look west of the starting clearing for the walk-in quarry. Collect three tideglass and combine them with four planks. Cross to the striped lighthouse and press F near its base. The beacon stays lit and free building continues. A full crafting route needs three timber, three stone, and three tideglass.
+
+## Streamlit deployment
+
+Tideland is a separate project. Upload app.py, game.html, requirements.txt, and README.md to the root of a new GitHub repository. Choose app.py as the main file path in Streamlit Community Cloud. Alternatively, run python -m pip install -r requirements.txt followed by python -m streamlit run app.py. The game runs on the player's device.
+
+Original game, world generation, and artwork. Includes Three.js under the MIT license, reproduced in game.html.
