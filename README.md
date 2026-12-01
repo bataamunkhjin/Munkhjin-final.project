@@ -14,7 +14,7 @@ Extract the ZIP. Open game.html in a current desktop browser with WebGL 2 enable
 
 Choose a seed and a mode. An existing seed and mode resumes its save on the same browser and origin, if browser storage is available. Entering a different seed makes a separate world. Moving from a local file to a hosted site creates a separate save.
 
-Click Enter world to capture the mouse. Move it to look, aim with the center crosshair, and press Escape to pause. Click Resume to recapture. The default sensitivity is 100%. Change it in Controls if needed.
+Click Enter world to capture the mouse. Move it to look, aim with the center crosshair, and press Escape to pause. Click Resume to recapture. If capture is blocked inside Streamlit, select Open game in a new tab on the capture screen and click Enter world in that tab. The default sensitivity is 100%. Change it in Controls if needed.
 
 WASD moves, Space jumps or swims, Ctrl or double-tap W sprints, and Shift sneaks. Left-click mines or attacks. Right-click places or uses the selected item. E opens the inventory and crafting. Select from nine slots using 1–9 or the mouse wheel. F5 cycles the three views and F11 or V toggles fullscreen. In Creative, double-tap Space to toggle flight, then hold Space or Shift to rise or descend. G and J open up wildlife observation and the journal. F retains its lighthouse and berry shortcut.
 

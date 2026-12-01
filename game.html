@@ -11,9 +11,9 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 #air,#hurt{position:absolute;inset:0;pointer-events:none;opacity:0}#air{background:linear-gradient(#487f8980,#448f9952 50%,#225464ab);transition:opacity .22s}#hurt{background:radial-gradient(ellipse at center,transparent 40%,#c8422a9c 100%);transition:opacity .12s}#compass{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:5px 9px;border-radius:30px;color:#eceacb;letter-spacing:.7px}.status{min-width:142px;padding:8px 10px}.vitals{width:100%}.vitalrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.vitalrow #day{font-size:10px;opacity:.9}#healthTrack{height:8px;margin-top:5px;background:#3d443a;border:1px solid #8a8a6a;position:relative;overflow:hidden}#healthTrack i{display:block;width:100%;height:100%;background:#c6db89;transition:width .15s}#healthTrack:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#3446379c calc(10% - 1px) 10%)}#healthTrack.low i{background:#fc9271}.journalRow{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:12px;border-top:1px solid #bdc5ad;padding:12px 0}.journalRow img{width:44px;image-rendering:pixelated}.journalRow b{font:700 16px Georgia,serif}.journalRow p{font-size:12px;margin:4px 0}.panel .actions button:focus-visible{outline-color:#6e824b}#target:empty{visibility:hidden}
 @media(max-width:720px){#compass{top:auto;left:8px;bottom:14px;transform:none;font-size:9px}.status{min-width:108px}.quest{max-width:47%}header{gap:6px;padding:0 7px}.quiet{padding:5px 7px;font-size:10px}.brand{font-size:17px}}
 @media(max-height:480px){#app:fullscreen footer,#app.expanded footer{display:none}}
-#stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">Tideland</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
+#stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}#openGame{text-decoration:none}#openGame:focus-visible{outline:3px solid #ffe194;outline-offset:3px}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">Tideland</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
 <div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>Tideland</h1><p>A dark lighthouse watches over the islands. Follow the wildlife, dig for tideglass, and bring its light back.</p><div class="entry"><button class="action" id="start">Enter world &nbsp; ↗</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div></section>
-<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p>Esc releases the cursor. If capture is blocked, open game.html directly.</p></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
+<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
 <footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
 <script>/*
 The MIT License
@@ -4447,22 +4447,40 @@ try{
  if(Number.isFinite(saved.speed))cameraPrefs.speed=Math.max(0,Math.min(200,saved.speed));
 }catch{}
 function storeCamera(){try{localStorage.setItem('tideland-mouselook-v2',JSON.stringify(cameraPrefs));}catch{}}
-function lockFailed(){captureRequest=false;if(state==='play'&&!modal)$('capture').hidden=false;}
-async function grab(){
- cv.focus();if(document.pointerLockElement===cv||captureRequest)return;
- $('capture').hidden=false;captureRequest=true;
+let captureTimer=0;
+function finishCaptureRequest(){
+ clearTimeout(captureTimer);
+ captureRequest=false;
+ $('captureClick').textContent='Click to capture mouse';
+}
+function lockFailed(){
+ if(!captureRequest)return;
+ finishCaptureRequest();
+ if(state!=='play'||modal||document.pointerLockElement===cv)return;
+ $('capture').hidden=false;
+ $('captureStatus').textContent=$('openGame').hidden
+  ?'Mouse capture was blocked. Click the button to try again.'
+  :'Mouse capture was blocked in this view. Try again or open the game in its own tab.';
+}
+function grab(){
+ if(document.pointerLockElement===cv){cv.focus();return;}
+ if(captureRequest)return;
+ $('capture').hidden=false;
+ $('captureStatus').textContent='Esc releases the cursor.';
+ captureRequest=true;
+ $('captureClick').textContent='Capturing mouse…';
+ captureTimer=setTimeout(lockFailed,1700);
  try{
-  if(!cv.requestPointerLock){lockFailed();return;}
-  try{await cv.requestPointerLock({unadjustedMovement:true});}
-  catch(err){
-   if(err.name==='NotSupportedError')await cv.requestPointerLock();
-   else throw err;
-  }
+  // Request standard pointer lock directly during the click. This avoids a second
+  // request after a rejected raw-input request has used the browser's gesture.
+  const request=cv.requestPointerLock();
+  request?.catch(lockFailed);
  }catch{lockFailed();}
 }
 $('captureClick').onclick=grab;
 function release(){
  holding=false;keys.clear();sprintTap=false;$('capture').hidden=true;
+ finishCaptureRequest();
  if(document.pointerLockElement===cv){unlockQuiet=true;document.exitPointerLock();}
 }
 function rebuildLights(){
@@ -4652,10 +4670,10 @@ cv.addEventListener('mousedown',e=>{
 window.addEventListener('mouseup',e=>{if(e.button===0){holding=false;mineTime=0;}});
 cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{if(state==='play'&&!modal){e.preventDefault();select(chosen+Math.sign(e.deltaY));}},{passive:false});
 document.addEventListener('pointerlockchange',()=>{
- captureRequest=false;
+ finishCaptureRequest();
  if(document.pointerLockElement===cv){
   if(modal||state!=='play'){release();return;}
-  skipDelta=true;$('capture').hidden=true;return;
+  skipDelta=true;$('capture').hidden=true;cv.focus();return;
  }
  if(unlockQuiet){unlockQuiet=false;return;}
  if(!modal)pause();

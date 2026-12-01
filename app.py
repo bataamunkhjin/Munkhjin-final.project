@@ -24,11 +24,15 @@ mount_game = st.components.v2.component(
       const frame = document.createElement('iframe');
       frame.title = 'Tideland';
       frame.allowFullscreen = true;
-      frame.sandbox = 'allow-scripts allow-same-origin allow-pointer-lock';
+      frame.sandbox = 'allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox';
+      const standalone = URL.createObjectURL(new Blob([data.game], {type: 'text/html;charset=utf-8'}));
       let observer;
       frame.addEventListener('load', () => {
         const game = frame.contentDocument.querySelector('#app');
         if (!game) return;
+        const openGame = game.querySelector('#openGame');
+        openGame.href = standalone;
+        openGame.hidden = false;
         observer = new ResizeObserver(() => {
           if (!frame.contentDocument.fullscreenElement &&
               !game.classList.contains('expanded')) {
@@ -39,7 +43,7 @@ mount_game = st.components.v2.component(
       });
       frame.srcdoc = data.game;
       container.appendChild(frame);
-      return () => { observer?.disconnect(); frame.remove(); };
+      return () => { observer?.disconnect(); URL.revokeObjectURL(standalone); frame.remove(); };
     }
     """,
 )
