@@ -19,7 +19,7 @@ python -m streamlit run app.py
 
 Open the address Streamlit prints in a desktop browser with WebGL 2 enabled. Use Low graphics for a shorter view distance and lower rendering resolution.
 
-Choose a seed and a mode. An existing seed and mode resumes its save on the same browser and origin, if browser storage is available. Entering a different seed makes a separate world. Moving from a local file to a hosted site creates a separate save.
+Choose a seed and mode, then click **New World** to create a separate save. You can use the same seed to play the same terrain from scratch. To return to any world saved on this browser at this address, select it under **Saved world** and click **Continue World**. An older save appears as **Original world**.
 
 Click Enter world to capture the mouse. Move it to look, aim with the center crosshair, and press Escape to pause. Click Resume to recapture. If capture is blocked inside Streamlit, select Open game in a new tab on the capture screen and click Enter world in that tab. Keep the original Streamlit tab open so Python can process pack actions. The default sensitivity is 100%. Change it in Controls if needed.
 
@@ -43,7 +43,7 @@ Zombies rise at night. They shamble toward you, stagger when struck, and disappe
 
 The bronze door stands just north of the starting clearing. Craft a bow from two timber and three leaves, a shield from five planks and two stone, and arrows in batches of eight from two planks and one stone. Bring 20 arrows for the first attempt. Press F near the entrance to travel to the Ember Realm.
 
-Select the bow, aim at Sauron or his dragon, and left-click to shoot. Shots travel through the air. Missed arrows return automatically. When the dragon starts charging its breath, select the shield and hold right-click. The shield blocks all fire damage while raised. Without it, a hit costs three health in Survival. Defeat Sauron by landing 20 arrow hits. You can use the return arch at any point by pressing F nearby. Landed hits and the victory state are saved on this browser.
+Equip the bow and left-click to shoot. On the islands, arrows can hit wildlife and zombies, and solid blocks stop them. In the Ember Realm, aim at Sauron or his dragon. Missed arrows return automatically. When the dragon starts charging its breath, select the shield and hold right-click. The shield blocks all fire damage while raised. Without it, a hit costs three health in Survival. Defeat Sauron by landing 20 arrow hits. You can use the return arch at any point by pressing F nearby. Landed hits and the victory state are saved on this browser.
 
 ## Wooden door and bed
 
