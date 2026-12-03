@@ -1,6 +1,6 @@
 # Tideland
 
-A standalone first-person voxel game with six islands in a seeded 160 × 160 world, caves, mining, block building, crafting, berries, swimming, a day/night cycle, and night creatures. Survival has a lighthouse restoration quest. Creative allows flight and unlimited building. The world has a finite boundary.
+A first-person voxel game with six islands in a seeded 160 × 160 world, caves, mining, block building, crafting, berries, swimming, a day/night cycle, and night creatures. Survival has a lighthouse restoration quest. Creative allows flight and unlimited building. The world has a finite boundary.
 
 ## Wildlife, navigation, and health
 
@@ -10,11 +10,18 @@ The survival HUD shows a segmented health bar, a stamina bar while sprinting or 
 
 ## Play
 
-Extract the ZIP. Open game.html in a current desktop browser with WebGL 2 enabled. All code, the Three.js renderer, textures, and icons are embedded. Use Low graphics for a shorter view distance and lower rendering resolution.
+Extract the ZIP and open this folder in Cursor. In the Cursor terminal, run:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the address Streamlit prints in a desktop browser with WebGL 2 enabled. Use Low graphics for a shorter view distance and lower rendering resolution.
 
 Choose a seed and a mode. An existing seed and mode resumes its save on the same browser and origin, if browser storage is available. Entering a different seed makes a separate world. Moving from a local file to a hosted site creates a separate save.
 
-Click Enter world to capture the mouse. Move it to look, aim with the center crosshair, and press Escape to pause. Click Resume to recapture. If capture is blocked inside Streamlit, select Open game in a new tab on the capture screen and click Enter world in that tab. The default sensitivity is 100%. Change it in Controls if needed.
+Click Enter world to capture the mouse. Move it to look, aim with the center crosshair, and press Escape to pause. Click Resume to recapture. If capture is blocked inside Streamlit, select Open game in a new tab on the capture screen and click Enter world in that tab. Keep the original Streamlit tab open so Python can process pack actions. The default sensitivity is 100%. Change it in Controls if needed.
 
 WASD moves, Space jumps or swims, Ctrl or double-tap W sprints, and Shift sneaks. Left-click mines or attacks. Right-click places or uses the selected item. E opens the inventory and crafting. Select from nine slots using 1–9 or the mouse wheel. F5 cycles the three views and F11 or V toggles fullscreen. In Creative, double-tap Space to toggle flight, then hold Space or Shift to rise or descend. G and J open up wildlife observation and the journal. F retains its lighthouse and berry shortcut.
 
@@ -52,8 +59,14 @@ After the twentieth landed arrow, a chest appears near the center of the Ember R
 
 Turn timber into planks. Make a wood pick from four planks. Mine three stone and combine them with two more planks to make a stone pick. Look west of the starting clearing for the walk-in quarry. Collect three tideglass and combine them with four planks. Cross to the striped lighthouse and press F near its base. The beacon stays lit and free building continues. A full crafting route needs three timber, three stone, and three tideglass.
 
-## Streamlit deployment
+## Python code
 
-Tideland is a separate project. Upload app.py, game.html, requirements.txt, and README.md to the root of your Tideland GitHub repository. Choose app.py as the main file path in Streamlit Community Cloud. Alternatively, run python -m pip install -r requirements.txt followed by python -m streamlit run app.py. The game runs on the player's device.
+The Python section is at the top of app.py. Start with Recipe, Inventory, and inventory_action. Python defines the recipe catalog, validates the submitted pack and nine-slot hotbar, checks and deducts ingredients, creates crafted items, and moves items between hotbar slots. When you click Craft in the game, the browser sends an action to Streamlit and applies the pack returned by Python.
 
-Original game, world generation, and artwork. Includes Three.js under the MIT license, reproduced in game.html.
+The JavaScript embedded lower in app.py handles rendering, movement, combat, pickups, and browser saves. The game needs a running Streamlit session for crafting and inventory actions.
+
+## GitHub and Streamlit
+
+Upload **app.py** and **requirements.txt** to the root of your Tideland GitHub repository. README.md documents the project. Set the Streamlit main file path to app.py. This version embeds the 3D game in app.py.
+
+Original game, world generation, and artwork. Includes Three.js under the MIT license, reproduced in app.py.
