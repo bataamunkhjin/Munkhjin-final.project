@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tideland</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DragonCraft</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#182826;color:#f5f2da;font-family:system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe194;outline-offset:3px}
 #app{width:100%;max-width:1440px;margin:auto;background:#172e29;border:1px solid #42544a;--ink:#19372e;--paper:#edead7;--lime:#d1e68b;--line:#667467;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
@@ -12,8 +12,8 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 @media(max-width:720px){#compass{top:auto;left:8px;bottom:14px;transform:none;font-size:9px}.status{min-width:108px}.quest{max-width:47%}header{gap:6px;padding:0 7px}.quiet{padding:5px 7px;font-size:10px}.brand{font-size:17px}}
 @media(max-height:480px){#app:fullscreen footer,#app.expanded footer{display:none}}
 #stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}#openGame{text-decoration:none}#openGame:focus-visible{outline:3px solid #ffe194;outline-offset:3px}#bossHud{position:absolute;top:16px;left:50%;width:min(48%,370px);transform:translateX(-50%);text-align:center;color:#ffdfb6}#bossHud b{font-family:Georgia,serif}#bossHits{float:right;color:#fff1cf}#bossMeter{display:block;width:100%;height:9px;margin:6px 0;accent-color:#ed9b65}#bossCall{min-height:14px;font-size:11px}.fireWarning{color:#ffbd75;font-weight:700}@media(max-width:700px){#bossHud{top:58px;width:min(75%,320px)}}
-#raisedShield{position:absolute;width:clamp(125px,24%,250px);height:clamp(145px,37%,255px);right:13%;bottom:12%;clip-path:polygon(8% 4%,50% 0,92% 4%,88% 68%,50% 100%,12% 68%);background:linear-gradient(90deg,#45334b 0 8%,transparent 8% 91%,#45334b 91%),repeating-linear-gradient(90deg,#94634c 0 16%,#82543f 16% 18%,#ab7655 18% 34%);box-shadow:inset 0 14px #49384a;opacity:.96}#raisedShield:after{content:"";position:absolute;inset:38% 39% 42%;background:#dbac77;box-shadow:inset 0 0 0 4px #775251}.loot{list-style:none;padding:0;margin:10px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.loot li{display:flex;align-items:center;gap:6px;background:#dce0ca;padding:5px 7px;border-radius:4px;font-size:12px}.loot li strong{margin-left:auto}@media(max-width:440px){.loot{grid-template-columns:1fr}.loot li .itemIcon{width:20px;height:20px}}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">Tideland</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
-<div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>Tideland</h1><p>A dark lighthouse watches over the islands. Follow the wildlife, dig for tideglass, and bring its light back.</p><div class="entry"><button class="action" id="start">Enter world &nbsp; ↗</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div></section>
+#raisedShield{position:absolute;width:clamp(125px,24%,250px);height:clamp(145px,37%,255px);right:13%;bottom:12%;clip-path:polygon(8% 4%,50% 0,92% 4%,88% 68%,50% 100%,12% 68%);background:linear-gradient(90deg,#45334b 0 8%,transparent 8% 91%,#45334b 91%),repeating-linear-gradient(90deg,#94634c 0 16%,#82543f 16% 18%,#ab7655 18% 34%);box-shadow:inset 0 14px #49384a;opacity:.96}#raisedShield:after{content:"";position:absolute;inset:38% 39% 42%;background:#dbac77;box-shadow:inset 0 0 0 4px #775251}.loot{list-style:none;padding:0;margin:10px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.loot li{display:flex;align-items:center;gap:6px;background:#dce0ca;padding:5px 7px;border-radius:4px;font-size:12px}.loot li strong{margin-left:auto}@media(max-width:440px){.loot{grid-template-columns:1fr}.loot li .itemIcon{width:20px;height:20px}}#savedWorlds{margin-top:12px}#worldPicker{width:min(225px,65%)}#continueWorld{white-space:nowrap}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">DragonCraft</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
+<div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>DragonCraft</h1><p>A dark lighthouse watches over the islands. Follow the wildlife, dig for tideglass, and bring its light back.</p><div class="entry"><button class="action" id="start">New World</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div><div id="savedWorlds" class="seedrow" hidden><label for="worldPicker">Saved world</label><select id="worldPicker"></select><button id="continueWorld" class="quiet light">Continue World</button></div></section>
 <div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
 <footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
 <script>/*
@@ -3903,14 +3903,19 @@ function noise(x,z,s){let ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;u=u*u*
 const index=(x,y,z)=>(y*W+z)*W+x;
 class World{
  constructor(seed,edits={}){
-  this.seed=seedNumber(seed);this.cells=new Uint8Array(W*W*H);this.facing={};this.edits={};this.dirty=new Set();
+  this.seed=seedNumber(seed);this.cells=new Uint8Array(W*W*H);this.facing={};this.edits={};this.dirty=new Set();this.shoreDirty=false;
   this.heights=new Uint8Array(W*W);this.generate();
   for(const [key,val] of Object.entries(edits)){const i=Number(key);if(Number.isInteger(i)&&i>=0&&i<this.cells.length&&Number.isInteger(val)&&val>=0&&val<names.length){this.cells[i]=val;this.edits[i]=val;}}
  }
  inside(x,y,z){return x>=0&&z>=0&&y>=0&&x<W&&z<W&&y<H;}
  get(x,y,z){return this.inside(x,y,z)?this.cells[index(x,y,z)]:0;}
  set(x,y,z,id){if(!this.inside(x,y,z))return;this.cells[index(x,y,z)]=id;}
- edit(x,y,z,id){this.set(x,y,z,id);this.edits[index(x,y,z)]=id;
+ edit(x,y,z,id){
+  const before=this.get(x,y,z);
+  this.set(x,y,z,id);this.edits[index(x,y,z)]=id;
+  // A wooden door already has its own mesh. Only its hinge must move.
+  if(isDoor(before)&&isDoor(id))return;
+  if(y<=SEA)this.shoreDirty=true;
   for(const [dx,dz] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){
    const a=x+dx,b=z+dz;if(a>=0&&b>=0&&a<W&&b<W)this.dirty.add((a>>4)+','+(b>>4));}
  }
@@ -4116,7 +4121,7 @@ function createView(canvas,world,low){
   for(let y=0;y<H;y++)for(let z=cz*16;z<cz*16+16;z++)for(let x=cx*16;x<cx*16+16;x++){
    const id=world.get(x,y,z);if(!id||isFixture(id)||isFurniture(id)||id===B.openGate||(id===B.glass&&world.protected(x,y,z)))continue;
    for(const f of sides){
-    const [a,b,c]=f.n;if(solid(world.get(x+a,y+b,z+c))||y===0&&b===-1)continue;
+    const [a,b,c]=f.n,neighbor=world.get(x+a,y+b,z+c);if((solid(neighbor)&&!isFurniture(neighbor))||y===0&&b===-1)continue;
     const t=id===B.grass&&b!==0?(b>0?32:B.dirt):id===B.log&&b!==0?33:id;
     const ox=t%8,oy=Math.floor(t/8);const i=pos.length/3;
     const shade=f.s*(.96+.07*hash(x,z,y+12))*(y<SEA-2?.76:1);
@@ -4288,6 +4293,13 @@ function createView(canvas,world,low){
  const fireVisual=new T.Group();ashScene.add(fireVisual);
  const flames=Array.from({length:24},(_,i)=>cube(fireVisual,0,0,0,.3,.3,.3,['#ffce77','#e97d46','#ae463e'][i%3]));
  const arrows=Array.from({length:8},()=>cube(ashScene,0,0,0,.075,.075,.73,'#f1d195'));
+ const islandArrows=Array.from({length:8},()=>cube(scene,0,0,0,.075,.075,.73,'#f1d195'));
+ function drawArrows(models,bolts){
+  models.forEach((model,i)=>{
+   const bolt=bolts[i];model.visible=!!bolt;
+   if(bolt){model.position.set(bolt.x,bolt.y,bolt.z);model.lookAt(bolt.x+bolt.vx,bolt.y+bolt.vy,bolt.z+bolt.vz);}
+  });
+ }
  const chest=new T.Group();ashScene.add(chest);chest.position.set(rewardChest.x,floor,rewardChest.z);
  cube(chest,0,.35,0,1.82,.68,1.15,'#80503e');
  cube(chest,0,.69,0,1.87,.13,1.18,'#b07845');
@@ -4320,10 +4332,7 @@ function createView(canvas,world,low){
     f.scale.setScalar((.25+(i%4)*.13)*(phase==='fire'?1.6:.68));
    });
   }
-  arrows.forEach((a,i)=>{
-   const bolt=bolts[i];a.visible=!!bolt;
-   if(bolt){a.position.set(bolt.x,bolt.y,bolt.z);a.lookAt(bolt.x+bolt.vx,bolt.y+bolt.vy,bolt.z+bolt.vz);}
-  });
+  drawArrows(arrows,bolts);
   renderer.render(ashScene,cam);
  }
  const pick=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.015,1.015,1.015)),new T.LineBasicMaterial({color:'#fff3bd'}));scene.add(pick);pick.visible=false;
@@ -4361,7 +4370,7 @@ function createView(canvas,world,low){
  }
  const mechanismModels=new Map();
  let mechanismKeys=null;
- function drawMechanisms(eye){
+ function drawMechanisms(eye,dt){
   const live=new Set(),radius=low?18:29;
   for(const key of mechanismKeys){
    const id=world.edits[key];
@@ -4369,6 +4378,12 @@ function createView(canvas,world,low){
    const index=Number(key),x=index%W,z=Math.floor(index/W)%W,y=Math.floor(index/(W*W));
    if(Math.hypot(x-eye.x,y-eye.y,z-eye.z)>radius)continue;
    live.add(key);let model=mechanismModels.get(key);
+   if(model?.userData.hinge&&isDoor(id)){
+    const hinge=model.userData.hinge, angle=id===B.openDoor?-Math.PI/2:0;
+    const diff=angle-hinge.rotation.y, step=dt*13;
+    hinge.rotation.y+=Math.max(-step,Math.min(step,diff));
+    model.userData.id=id;continue;
+   }
    if(model?.userData.id===id)continue;
    if(model)scene.remove(model);
    model=new T.Group();model.position.set(x+.5,y,z+.5);model.userData.id=id;scene.add(model);mechanismModels.set(key,model);
@@ -4377,7 +4392,7 @@ function createView(canvas,world,low){
    }else if(isDoor(id)){
     model.rotation.y=(world.facing[index]??0)*Math.PI/2;
     for(const side of [-1,1])cube(model,side*.445,1,0,.11,2,.17,'#75513c');
-    const panel=new T.Group();model.add(panel);panel.position.x=-.39;
+    const panel=new T.Group();model.add(panel);panel.position.x=-.39;model.userData.hinge=panel;
     if(id===B.openDoor)panel.rotation.y=-Math.PI/2;
     for(let board=0;board<4;board++)cube(panel,.10+board*.19,1,0,.19,1.88,.12,board%2?'#ac7b50':'#bb885d');
     for(const band of [.40,1.53])cube(panel,.38,band,.071,.77,.12,.055,'#805840');
@@ -4474,9 +4489,10 @@ function createView(canvas,world,low){
  }
  function clearFauna(){for(const g of faunaModels.values())scene.remove(g);faunaModels.clear();}
 
- let lastX=-99,lastZ=-99,lastLow=null;
+ let lastX=-99,lastZ=-99,lastLow=null,renderTime=0;
  const daylight=new T.Color('#78aed2'),dusk=new T.Color('#ce929a'),dark=new T.Color('#18283f'),horizon=new T.Color('#c0dbdd'),sunset=new T.Color('#ffc396'),deep=new T.Color('#394960');
- function frame({eye,yaw,pitch,clock,time,target,lit,mobs,fauna,menu,avatar,lights,realm}){
+ function frame({eye,yaw,pitch,clock,time,target,lit,mobs,fauna,menu,avatar,lights,realm,islandBolts}){
+  const frameDt=Math.min(.08,Math.max(0,time-renderTime));renderTime=time;
   const w=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight),scale=Math.min(low?.82:1.3,window.devicePixelRatio||1, (low?800:1250)/w);
   if(canvas.width!==Math.floor(w*scale)||canvas.height!==Math.floor(height*scale))renderer.setSize(Math.floor(w*scale),Math.floor(height*scale),false);
   cam.aspect=w/height;cam.updateProjectionMatrix();cam.position.copy(eye);cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0,'YXZ');
@@ -4489,7 +4505,7 @@ function createView(canvas,world,low){
    lastX=px;lastZ=pz;lastLow=low;
   }
   if(mechanismKeys===null||world.dirty.size)mechanismKeys=Object.keys(world.edits).filter(key=>[B.openGate,B.lever,B.activeLever].includes(world.edits[key])||isFurniture(world.edits[key]));
-  for(const key of world.dirty){if(chunks.has(key))build(...key.split(',').map(Number));}if(world.dirty.size){water.material.uniforms.coast.value.dispose();water.material.uniforms.coast.value=shoreTexture();}world.dirty.clear();
+  for(const key of world.dirty){if(chunks.has(key))build(...key.split(',').map(Number));}if(world.shoreDirty){water.material.uniforms.coast.value.dispose();water.material.uniforms.coast.value=shoreTexture();world.shoreDirty=false;}world.dirty.clear();
   const h=menu?.45:Math.sin(clock*Math.PI*2),n=Math.max(0,Math.min(1,(.14-h)/.48)),warm=1-Math.min(1,Math.abs(h)*1.7);
   sky.material.uniforms.zen.value.copy(daylight).lerp(dusk,warm*.74).lerp(dark,n);
   scene.fog.color.copy(horizon).lerp(sunset,warm).lerp(deep,n);sky.material.uniforms.rim.value.copy(scene.fog.color);sky.material.uniforms.night.value=n;
@@ -4499,11 +4515,11 @@ function createView(canvas,world,low){
   scene.fog.far=low?85:118;scene.fog.near=low?37:46;
   pick.visible=!!target;if(target)pick.position.set(target.x+.5,target.y+.5,target.z+.5);
   camper.visible=!!avatar;if(avatar){camper.position.set(avatar.x,avatar.y,avatar.z);camper.rotation.y=avatar.yaw;}
-  drawLights(lights,eye,time);drawMechanisms(eye);
+  drawArrows(islandArrows,islandBolts);drawLights(lights,eye,time);drawMechanisms(eye,frameDt);
   beam.visible=lit;lantern.rotation.y=lit?time*.73:.42;lens.visible=lit;core.scale.set(lit?1.45:1.12,1.65,lit?1.45:1.12);creatures(mobs,time);animalMat.color.setScalar(1-n*.55);drawFauna(fauna,eye,time,n);for(const mat of mats.values()){mat.userData.base??=mat.color.clone();mat.color.copy(mat.userData.base).multiplyScalar(1-n*.55);}renderer.render(scene,cam);
  }
  return {frame,replaceWorld(next){
-  for(const m of chunks.values()){scene.remove(m);m.geometry.dispose();}chunks.clear();clearFauna();for(const g of mechanismModels.values())scene.remove(g);mechanismModels.clear();for(const g of lightMeshes.values())scene.remove(g);lightMeshes.clear();world=next;water.material.uniforms.coast.value.dispose();water.material.uniforms.coast.value=shoreTexture();lastX=lastZ=-99;
+  for(const m of chunks.values()){scene.remove(m);m.geometry.dispose();}chunks.clear();clearFauna();for(const g of mechanismModels.values())scene.remove(g);mechanismModels.clear();mechanismKeys=null;for(const g of lightMeshes.values())scene.remove(g);lightMeshes.clear();world=next;water.material.uniforms.coast.value.dispose();water.material.uniforms.coast.value=shoreTexture();lastX=lastZ=-99;
  },quality:v=>{low=v;}};
 }
 
@@ -4511,7 +4527,7 @@ const BOW=38, ARROW=39, SHIELD=40;
 const portal={x:68.5,z:89.5};
 const arenaSize=24, arenaFloor=18, requiredHits=20;
 let encounter=null, bossHits=0, guardHeld=false, outside=null;
-let projectiles=[];
+let projectiles=[], nextIslandShot=0;
 let treasureClaimed=false;
 const rewardChest={x:12,z:11.5};
 function nearTreasure(){return Math.hypot(player.x-rewardChest.x,player.z-rewardChest.z)<2.75;}
@@ -4535,29 +4551,61 @@ function arenaBlocked(x,y,z){
  return x<.8||x>arenaSize-.8||z<.8||z>arenaSize-.8||y<arenaFloor||y>arenaFloor+7;
 }
 function enterRealm(){
- if(!qty(BOW)||!qty(SHIELD)||qty(ARROW)<Math.max(0,requiredHits-bossHits)){
+ if(!qty(BOW)||!qty(SHIELD)||qty(ARROW)+projectiles.length<Math.max(0,requiredHits-bossHits)){
   announce('Bring a bow, shield, and '+(requiredHits-bossHits)+' arrows');return;
  }
  outside={player:{...player},yaw,pitch};
  encounter={time:0,nextShot:0,breathResolved:false,breathYaw:0};
  perspective=0;flying=false;vy=0;guardHeld=false;
  Object.assign(player,{x:12,y:arenaFloor+.002,z:21});yaw=0;pitch=.08;
- target=null;nearAnimal=null;mobs.length=0;projectiles=[];
+ target=null;nearAnimal=null;mobs.length=0;recoverArrows();
  save();announce(bossHits===requiredHits?'Sauron has fallen. The arena is yours to explore.':'Hold right-click with the shield selected when the dragon breathes fire.',5);
 }
 function leaveRealm(){
  if(!encounter)return;
- if(projectiles.length)add(ARROW,projectiles.length);
- projectiles=[];encounter=null;guardHeld=false;$('bossHud').hidden=true;
+ recoverArrows();
+ encounter=null;guardHeld=false;$('bossHud').hidden=true;
  if(outside){Object.assign(player,outside.player);yaw=outside.yaw;pitch=outside.pitch;}
  vy=0;outside=null;save();
 }
+function recoverArrows(){
+ if(projectiles.length)add(ARROW,projectiles.length);
+ projectiles=[];
+}
 function shoot(){
- if(bossHits>=requiredHits||encounter.time<encounter.nextShot)return;
- if(!qty(ARROW)){announce('No arrows ready');return;}
- add(ARROW,-1);encounter.nextShot=encounter.time+.32;
- const d=direction(), speed=29;
+ const clock=encounter?.time??played;
+ if(encounter?bossHits>=requiredHits||clock<encounter.nextShot:clock<nextIslandShot)return;
+ if(!qty(BOW)||!qty(ARROW)){announce('No arrows ready');return;}
+ add(ARROW,-1);
+ if(encounter)encounter.nextShot=clock+.32;else nextIslandShot=clock+.32;
+ const d=direction(),speed=29;
  projectiles.push({x:player.x,y:player.y+eyeHeight(),z:player.z,vx:d.x*speed,vy:d.y*speed,vz:d.z*speed,age:0});
+}
+function islandArrows(dt){
+ if(!projectiles.length)return;
+ const creatures=[...mobs,...fauna].filter(entity=>!entity.recoverAt);
+ for(let i=projectiles.length-1;i>=0;i--){
+  const arrow=projectiles[i];
+  arrow.age+=dt;arrow.vy-=dt*3;
+  const steps=Math.max(1,Math.ceil(Math.hypot(arrow.vx,arrow.vy,arrow.vz)*dt/.16));
+  const step=dt/steps;
+  let hit=null,miss=arrow.age>=2;
+  for(let n=0;n<steps&&!hit&&!miss;n++){
+   arrow.x+=arrow.vx*step;arrow.y+=arrow.vy*step;arrow.z+=arrow.vz*step;
+   const x=Math.floor(arrow.x),y=Math.floor(arrow.y),z=Math.floor(arrow.z);
+   const block=world.get(x,y,z);
+   if(x<0||z<0||x>=W||z>=W||y<0||solid(block)&&(!isBed(block)||arrow.y<y+.51)){miss=true;break;}
+   hit=creatures.find(entity=>{
+    if(entity.recoverAt||!entity.type&&entity.hp<=0)return false;
+    const [height,radius]=combatBounds(entity);
+    return (arrow.x-entity.x)**2+(arrow.y-entity.y-height)**2+(arrow.z-entity.z)**2<=radius**2;
+   });
+  }
+  if(hit||miss){
+   projectiles.splice(i,1);
+   if(hit)hitCreature(hit,2);else add(ARROW,1);
+  }
+ }
 }
 function bossPosition(t){
  return {x:12+2.8*Math.sin(t*.66),y:arenaFloor+3.35+.33*Math.sin(t*1.25),z:7.0+1.4*Math.cos(t*.52)};
@@ -4659,7 +4707,6 @@ function toggleDoor(hit){
  if(!opens&&[bottom,top].some(p=>overlapsPlayer(p.x,p.y,p.z))){announce('Step out of the doorway first');return;}
  editBlock(bottom.x,bottom.y,bottom.z,opens?B.openDoor:B.door);
  editBlock(top.x,top.y,top.z,opens?B.openDoorTop:B.doorTop);
- save();
 }
 function useBed(hit){
  const [foot,head]=furnitureParts(hit);
@@ -4732,6 +4779,7 @@ const recipes=[{id:7,n:4,cost:[[5,1]]},{id:20,n:1,cost:[[7,4]]},{id:21,n:1,cost:
  {id:B.door,n:1,cost:[[B.planks,6]]},
  {id:B.bed,n:1,cost:[[B.planks,3],[B.leaves,3]]},
 ];
+const clientId=Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('-');
 const slots=[24,0,0,0,0,0,0,0,0],keys=new Set(),mobs=[];
 let seed='Driftwood',mode='Survival',inv={},chosen=0,lit=false,days=.18,health=10,played=0,world=new World(seed),view,low=true,state='menu',modal='',toastUntil=0;
 let yaw=-2.54,pitch=-.1,vy=0,grounded=false,elapsed=0,autosave=0,spawnTimer=0,hitTimer=0,attackCooldown=0,holding=false,mineTime=0,mineKey='',nextMob=0,dirtyUI=true,unlockQuiet=false;
@@ -4803,13 +4851,32 @@ async function fullscreen(){
 document.addEventListener('fullscreenchange',fullscreenState);
 $('full').onclick=fullscreen;
 
-const storageKey=(s,m)=>'tideland-world-v1/'+m+'/'+s;
-function announce(t,sec=2.8){$('toast').textContent=t;$('toast').hidden=false;toastUntil=performance.now()+sec*1000;}
-function equip(id){
- const previous=slots.indexOf(id);
- if(previous!==-1)slots[previous]=slots[chosen];
- slots[chosen]=id;dirtyUI=true;
+const legacyWorldPrefix='tideland-world-v1/';
+const worldSlotPrefix='tideland-world-slot-v1/';
+const latestWorldKey='tideland-latest-world-v1';
+let worldName='', worldChoices=new Map(), lastWorld='';
+try{lastWorld=localStorage.getItem(latestWorldKey)||'';}catch{}
+function listWorlds(){
+ const entries=new Map();
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(!key||!key.startsWith(worldSlotPrefix)&&!key.startsWith(legacyWorldPrefix))continue;
+   const data=readSave(key);if(!data)continue;
+   const legacy=key.startsWith(legacyWorldPrefix);
+   const path=legacy?key.slice(legacyWorldPrefix.length):'';
+   const slash=path.indexOf('/');
+   const name=data.worldName||(legacy?'Original world':'Saved world');
+   const worldSeed=data.seed||(legacy?path.slice(slash+1):'Driftwood');
+   const worldMode=data.mode||(legacy?path.slice(0,slash):'Survival');
+   if(worldMode!=='Survival'&&worldMode!=='Creative')continue;
+   entries.set(key,{name,seed:worldSeed,mode:worldMode});
+  }
+ }catch{}
+ return entries;
 }
+
+function announce(t,sec=2.8){$('toast').textContent=t;$('toast').hidden=false;toastUntil=performance.now()+sec*1000;}
 function camp(){
  for(let radius=0;radius<=7;radius++)for(let dx=-radius;dx<=radius;dx++)for(let dz=-radius;dz<=radius;dz++){
   if(Math.max(Math.abs(dx),Math.abs(dz))!==radius)continue;
@@ -4821,15 +4888,22 @@ function camp(){
 function activeItem(){return slots[chosen]||24;}
 function add(id,n){inv[id]=Math.max(0,qty(id)+n);if(inv[id]&&!slots.includes(id)){let i=slots.indexOf(0);if(i!==-1)slots[i]=id;}dirtyUI=true;}
 function save(){if(!activeSave)return;
- try{localStorage.setItem(activeSave,JSON.stringify({v:1,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter,treasureClaimed,facing:world.facing,bedSpawn}));statusNotice='Saved on this browser';}
+ try{localStorage.setItem(activeSave,JSON.stringify({v:1,worldName,seed,mode,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter,treasureClaimed,facing:world.facing,bedSpawn}));localStorage.setItem(latestWorldKey,activeSave);statusNotice='Saved on this browser';}
  catch{statusNotice='Browser storage unavailable';}
 }
 function readSave(k){try{const a=JSON.parse(localStorage.getItem(k));return a?.v===1?a:null;}catch{return null;}}
 function setTimeLabel(){const k=days%1;return k<.03||k>.49?'Night':k<.10?'Dawn':k<.40?'Day':'Dusk';}
-function newGame(){
- const nextSeed=$('seed').value.trim()||'Driftwood';mode=$('mode').value;activeSave=storageKey(nextSeed,mode);
- const d=readSave(activeSave);
- seed=nextSeed;encounter=null;outside=null;projectiles=[];guardHeld=false;
+function newGame(continuing){
+ const key=continuing?$('worldPicker').value:'';
+ const selected=continuing?worldChoices.get(key):null;
+ const d=selected?readSave(key):null;
+ if(continuing&&!d){refreshStart();announce('That save is unavailable');return;}
+ const nextSeed=selected?.seed??($('seed').value.trim()||'Driftwood');
+ mode=selected?.mode??$('mode').value;
+ activeSave=selected?key:worldSlotPrefix+clientId+'-'+Date.now();
+ worldName=selected?.name??'World '+(worldChoices.size+1);lastWorld=activeSave;
+ $('seed').value=nextSeed;$('mode').value=mode;
+ seed=nextSeed;encounter=null;outside=null;projectiles=[];nextIslandShot=0;guardHeld=false;
  treasureClaimed=d?.treasureClaimed===true;bedSpawn=d?.bedSpawn??null;
  bossHits=Number.isInteger(d?.bossHits)?Math.max(0,Math.min(20,d.bossHits)):0;
  $('bossHud').hidden=true;
@@ -4844,7 +4918,7 @@ function newGame(){
    outside=d.outside;encounter={time:0,nextShot:0,breathResolved:false,breathYaw:0};
   }
  }
- state='play';modal='';dirtyUI=true;$('hud').hidden=false;$('menu').hidden=$('shade').hidden=true;grab();
+ state='play';modal='';dirtyUI=true;save();$('hud').hidden=false;$('menu').hidden=$('shade').hidden=true;grab();
  announce(d?'Welcome back to '+seed:creative()?'Creative · Double-tap Space to fly':'Move the mouse to look · WASD moves · Mine a tree trunk',4);
 }
 
@@ -4933,13 +5007,41 @@ function pack(){
  const bag=[24,...ids].map(id=>'<button data-equip="'+id+'">'+ITEMS[id]+(id===24?'':' ×'+qty(id))+'</button>').join('');
  const recs=recipes.map(r=>{const ok=creative()||r.cost.every(([id,n])=>qty(id)>=n);
  return '<div class="recipe"><div><b>'+ITEMS[r.id]+(r.n>1?' ×'+r.n:'')+'</b><small>'+r.cost.map(([id,n])=>n+' '+ITEMS[id]).join(' + ')+'</small></div><button data-make="'+r.id+'" '+(ok?'':'disabled')+'>Craft</button></div>';}).join('');
- panel('pack',xBtn+'<h2>Field pack</h2><small>Choose an item for slot '+(chosen+1)+'</small><div class="bag">'+bag+'</div><h3>Recipes</h3><div class="rows">'+recs+'</div><button class="action" data-act="close">Back to island</button>');
+ panel('pack',xBtn+'<h2>Field pack</h2><small>Choose an item for slot '+(chosen+1)+'</small><p id="packStatus" role="status"></p><div class="bag">'+bag+'</div><h3>Recipes</h3><div class="rows">'+recs+'</div><button class="action" data-act="close">Back to island</button>');
 }
-function craft(id){const r=recipes.find(i=>i.id===id);if(!r||(!creative()&&!r.cost.every(([a,n])=>qty(a)>=n)))return;
- if(!creative())for(const [a,n] of r.cost)add(a,-n);add(id,r.n);if(id===20||id===21){equip(id);}save();pack();announce('Crafted '+ITEMS[id]);}
+function equipPackItem(id){
+ if(id!==24&&!qty(id))return;
+ const previous=slots.indexOf(id);
+ if(previous!==-1)slots[previous]=slots[chosen];
+ slots[chosen]=id;dirtyUI=true;
+}
+function applyPackAction(action,id){
+ if(modal!=='pack')return;
+ if(action==='craft'){
+  const recipe=recipes.find(r=>r.id===id);
+  if(!recipe||!creative()&&!recipe.cost.every(([ingredient,n])=>qty(ingredient)>=n))return;
+  if(!creative())for(const [ingredient,n] of recipe.cost)add(ingredient,-n);
+  add(id,recipe.n);
+  if(id===20||id===21)equipPackItem(id);
+ }else if(action==='equip'){
+  equipPackItem(id);
+ }else return;
+
+ const scroll=$('panel').scrollTop;
+ save();pack();
+ $('panel').scrollTop=scroll;
+ $('packStatus').textContent=action==='craft'?'Crafted '+ITEMS[id]:'Equipped '+ITEMS[id]+' · Back to island to continue';
+}
 function pause(){if(modal||state!=='play')return;save();panel('pause',xBtn+'<h2>Camp break</h2><p>'+statusNotice+'. Your island will be here when you return.</p><div class="actions"><button class="action" data-act="close">Resume</button><button data-act="controls">Controls</button><button data-act="guide">Field guide</button><button data-act="journal">Wildlife journal</button><button data-act="menu">World menu</button></div>');}
 function worldMenu(){save();release();activeSave='';modal='';state='menu';$('hud').hidden=true;$('shade').hidden=$('menu').hidden=false;$('modal').hidden=true;refreshStart();}
-function refreshStart(){$('start').textContent=readSave(storageKey($('seed').value.trim()||'Driftwood',$('mode').value))?'Continue world  ↗':'Enter world  ↗';}
+function refreshStart(){
+ worldChoices=listWorlds();
+ const select=$('worldPicker');select.replaceChildren();
+ for(const [key,entry] of worldChoices)select.add(new Option(entry.name+' · '+entry.seed+' · '+entry.mode,key));
+ if(worldChoices.has(lastWorld))select.value=lastWorld;
+ $('savedWorlds').hidden=!worldChoices.size;
+}
+
 function blockKey({x,y,z}){return x+','+y+','+z;}
 function heal(amount,message){
  if(health>=10){announce('Health is full');return false;}
@@ -5009,10 +5111,11 @@ function use(hit){if(state!=='play'||modal)return;
  if(qty(13)&&health<10){if(!creative())add(13,-1);health=Math.min(10,health+3);save();announce('Berries restored health');}else announce(health===10?'Health is full':'Gather a red berry bush to heal');
 }
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.hasAttribute('data-make'))craft(+b.dataset.make);if(b.hasAttribute('data-equip')){equip(+b.dataset.equip);dirtyUI=true;save();close();}
+ if(b.hasAttribute('data-make'))applyPackAction('craft',+b.dataset.make);
+ if(b.hasAttribute('data-equip'))applyPackAction('equip',+b.dataset.equip);
  ({close,guide,journal,controls,claimSpoils,resetLook:()=>{cameraPrefs.speed=100;storeCamera();controls();},menu:worldMenu,respawn:()=>{respawnAtBed();health=10;vy=0;mobs.length=0;spawnTimer=5;save();close();}})[b.dataset.act]?.();
 });
-$('start').onclick=newGame;$('guide').onclick=guide;$('help').onclick=controls;$('seed').oninput=refreshStart;$('mode').onchange=refreshStart;
+$('start').onclick=()=>newGame(false);$('continueWorld').onclick=()=>newGame(true);$('guide').onclick=guide;$('help').onclick=controls;
 $('quality').onclick=()=>{low=!low;view?.quality(low);$('quality').textContent='Graphics · '+(low?'Low':'High');};
 function eyeHeight(){return !flying&&sneaking()?1.30:1.56;}
 function sneaking(){return keys.has("ShiftLeft")||keys.has("ShiftRight");}
@@ -5110,15 +5213,18 @@ function creatureUpdate(dt){
   if(d<1.16&&Math.abs(m.y-player.y)<1.25&&hitTimer===0){damage(1);hitTimer=1.45;}
  }
 }
+function combatBounds(entity){
+ if(entity.type==='gull')return [0,.46];
+ return entity.type?[.63,.58]:[1.05,.69];
+}
 function attack(){
  const dir=direction(), eye=player.y+eyeHeight();
  let victim=null, hitDepth=target?.t??Infinity;
  for(const entity of [...mobs,...fauna]){
   if(entity.recoverAt)continue;
-  const height=entity.type==='gull'?0:entity.type ? .63:1.05;
+  const [height,radius]=combatBounds(entity);
   const dx=entity.x-player.x,dy=entity.y+height-eye,dz=entity.z-player.z;
   const depth=dx*dir.x+dy*dir.y+dz*dir.z;
-  const radius=entity.type==='gull'?.46:entity.type ? .58 : .69;
   if(depth<=0||depth>3.35||depth>=hitDepth)continue;
   if(dx*dx+dy*dy+dz*dz-depth*depth>radius*radius)continue;
   victim=entity;hitDepth=depth;
@@ -5126,7 +5232,10 @@ function attack(){
  if(!victim)return false;
  if(attackCooldown>0)return true;
  attackCooldown=.34;
- const power=activeItem()===STONE_BLADE?2:1;
+ hitCreature(victim,activeItem()===STONE_BLADE?2:1);
+ return true;
+}
+function hitCreature(victim,power){
  victim.hp=(victim.hp??(victim.type==='gull'?1:2))-power;
  if(!victim.type){
   if(victim.hp<=0){mobs.splice(mobs.indexOf(victim),1);announce('Zombie defeated');}
@@ -5195,7 +5304,9 @@ cv.addEventListener('mousedown',e=>{
   else place();
   return;
  }
- if(e.button!==0||attack())return;
+ if(e.button!==0)return;
+ if(activeItem()===BOW){shoot();return;}
+ if(attack())return;
  holding=true;mineTime=0;
  if(target&&!canMine(target))announce(world.protected(target.x,target.y,target.z)?'Lighthouse masonry':target.id===B.bedrock?'Bedrock':ITEMS[required(target.id)]+' needed');
 });
@@ -5224,14 +5335,14 @@ function tick(dt,realDt){
   $('healthTrack').firstElementChild.style.width=(health*10)+'%';
   $('hp').textContent=creative()?'Creative':'♥ '+health+'/10';
   $('toolLabel').textContent=(ITEMS[activeItem()]||'')+' · '+qty(ARROW)+' arrows';
-  $('target').textContent=nearTreasure()&&bossHits===requiredHits?(treasureClaimed?'Treasure claimed':'F or right-click · Open reward chest'):atExit()?'F · Return to Tideland':'';
+  $('target').textContent=nearTreasure()&&bossHits===requiredHits?(treasureClaimed?'Treasure claimed':'F or right-click · Open reward chest'):atExit()?'F · Return to DragonCraft':'';
   $('air').style.opacity='0';$('stamina').hidden=true;$('oxygen').hidden=true;$('minebar').hidden=true;
   hurtTime=Math.max(0,hurtTime-dt);$('hurt').style.opacity=String(Math.min(.8,hurtTime*1.8));
   $('quest').hidden=true;$('compass').hidden=true;
   return;
  }
  $('bossHud').hidden=true;$('raisedShield').hidden=true;$('quest').hidden=false;$('compass').hidden=false;
- days+=dt/300;played+=realDt;for(const a of fauna)if(a.recoverAt&&days>=a.recoverAt){a.recoverAt=0;a.hp=undefined;delete hunted[a.id];a.x=a.hx;a.z=a.hz;}attackCooldown=Math.max(0,attackCooldown-dt);creatureUpdate(dt);target=aim();nearAnimal=animalInSight(fauna,player,direction(),target?.t??Infinity);
+ days+=dt/300;played+=realDt;for(const a of fauna)if(a.recoverAt&&days>=a.recoverAt){a.recoverAt=0;a.hp=undefined;delete hunted[a.id];a.x=a.hx;a.z=a.hz;}attackCooldown=Math.max(0,attackCooldown-dt);creatureUpdate(dt);if(modal)return;islandArrows(dt);target=aim();nearAnimal=animalInSight(fauna,player,direction(),target?.t??Infinity);
  if(target&&holding&&canMine(target)){
   const key=[target.x,target.y,target.z].join(',');if(key!==mineKey){mineKey=key;mineTime=0;}
   const duration=creative()?.12:target.id===B.log?.65:target.id===B.ore?.85:target.id===B.stone?.55:.27;
@@ -5239,6 +5350,7 @@ function tick(dt,realDt){
  }else{$('minebar').hidden=true;mineTime=0;}
  autosave+=dt;if(autosave>4){autosave=0;save();}
  inventoryUI();
+ if(activeItem()===BOW)$('toolLabel').textContent='Bow · '+qty(ARROW)+' arrows';
  const underwater=player.y+eyeHeight()<SEA+.44;
  air=underwater&&!creative()?Math.max(-2,air-dt):Math.min(15,air+dt*8);
  if(air<=-2){air=0;damage(1);if(modal)return;}
@@ -5274,7 +5386,7 @@ function loop(t){
   }
   if(perspective===2){cameraYaw+=Math.PI;cameraPitch=-cameraPitch;}
  }
- view.frame({realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
+ view.frame({islandBolts:encounter?[]:projectiles,realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
  requestAnimationFrame(loop);
 }
 try{view=createView(cv,world,low);refreshStart();requestAnimationFrame(loop);}catch(err){console.error(err);$('start').disabled=true;announce('3D graphics could not start. Open in a desktop browser with WebGL 2 enabled.',99999);}
