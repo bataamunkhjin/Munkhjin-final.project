@@ -32,6 +32,12 @@ Craft terracotta tiles, cut sandstone, and glass from the pack. Right-click a st
 
 Zombies rise at night. They shamble toward you, stagger when struck, and disappear at dawn. Walls and closed gates block their movement.
 
+## The Ember Gate
+
+The bronze door stands just north of the starting clearing. Craft a bow from two timber and three leaves, a shield from five planks and two stone, and arrows in batches of eight from two planks and one stone. Bring 20 arrows for the first attempt. Press F near the entrance to travel to the Ember Realm.
+
+Select the bow, aim at Sauron or his dragon, and left-click to shoot. Shots travel through the air. Missed arrows return automatically. When the dragon starts charging its breath, select the shield and hold right-click. The shield blocks all fire damage while raised. Without it, a hit costs three health in Survival. Defeat Sauron by landing 20 arrow hits. You can use the return arch at any point by pressing F nearby. Landed hits and the victory state are saved on this browser.
+
 ## The beacon
 
 Turn timber into planks. Make a wood pick from four planks. Mine three stone and combine them with two more planks to make a stone pick. Look west of the starting clearing for the walk-in quarry. Collect three tideglass and combine them with four planks. Cross to the striped lighthouse and press F near its base. The beacon stays lit and free building continues. A full crafting route needs three timber, three stone, and three tideglass.

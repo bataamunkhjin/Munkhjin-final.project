@@ -11,9 +11,10 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 #air,#hurt{position:absolute;inset:0;pointer-events:none;opacity:0}#air{background:linear-gradient(#487f8980,#448f9952 50%,#225464ab);transition:opacity .22s}#hurt{background:radial-gradient(ellipse at center,transparent 40%,#c8422a9c 100%);transition:opacity .12s}#compass{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:5px 9px;border-radius:30px;color:#eceacb;letter-spacing:.7px}.status{min-width:142px;padding:8px 10px}.vitals{width:100%}.vitalrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.vitalrow #day{font-size:10px;opacity:.9}#healthTrack{height:8px;margin-top:5px;background:#3d443a;border:1px solid #8a8a6a;position:relative;overflow:hidden}#healthTrack i{display:block;width:100%;height:100%;background:#c6db89;transition:width .15s}#healthTrack:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#3446379c calc(10% - 1px) 10%)}#healthTrack.low i{background:#fc9271}.journalRow{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:12px;border-top:1px solid #bdc5ad;padding:12px 0}.journalRow img{width:44px;image-rendering:pixelated}.journalRow b{font:700 16px Georgia,serif}.journalRow p{font-size:12px;margin:4px 0}.panel .actions button:focus-visible{outline-color:#6e824b}#target:empty{visibility:hidden}
 @media(max-width:720px){#compass{top:auto;left:8px;bottom:14px;transform:none;font-size:9px}.status{min-width:108px}.quest{max-width:47%}header{gap:6px;padding:0 7px}.quiet{padding:5px 7px;font-size:10px}.brand{font-size:17px}}
 @media(max-height:480px){#app:fullscreen footer,#app.expanded footer{display:none}}
-#stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}#openGame{text-decoration:none}#openGame:focus-visible{outline:3px solid #ffe194;outline-offset:3px}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">Tideland</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
+#stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}#openGame{text-decoration:none}#openGame:focus-visible{outline:3px solid #ffe194;outline-offset:3px}#bossHud{position:absolute;top:16px;left:50%;width:min(48%,370px);transform:translateX(-50%);text-align:center;color:#ffdfb6}#bossHud b{font-family:Georgia,serif}#bossHits{float:right;color:#fff1cf}#bossMeter{display:block;width:100%;height:9px;margin:6px 0;accent-color:#ed9b65}#bossCall{min-height:14px;font-size:11px}.fireWarning{color:#ffbd75;font-weight:700}@media(max-width:700px){#bossHud{top:58px;width:min(75%,320px)}}
+#raisedShield{position:absolute;width:clamp(125px,24%,250px);height:clamp(145px,37%,255px);right:13%;bottom:12%;clip-path:polygon(8% 4%,50% 0,92% 4%,88% 68%,50% 100%,12% 68%);background:linear-gradient(90deg,#45334b 0 8%,transparent 8% 91%,#45334b 91%),repeating-linear-gradient(90deg,#94634c 0 16%,#82543f 16% 18%,#ab7655 18% 34%);box-shadow:inset 0 14px #49384a;opacity:.96}#raisedShield:after{content:"";position:absolute;inset:38% 39% 42%;background:#dbac77;box-shadow:inset 0 0 0 4px #775251}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">Tideland</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
 <div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>Tideland</h1><p>A dark lighthouse watches over the islands. Follow the wildlife, dig for tideglass, and bring its light back.</p><div class="entry"><button class="action" id="start">Enter world &nbsp; ↗</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div></section>
-<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
+<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
 <footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
 <script>/*
 The MIT License
@@ -4210,6 +4211,101 @@ function createView(canvas,world,low){
    g.visible=true;g.userData.flame.scale.y=(p.id===B.campfire?.29:.18)*(1+.19*Math.sin(time*10+p.x));
   }
  }
+ const entrance=new T.Group();scene.add(entrance);entrance.position.set(portal.x,18,portal.z);
+ for(const x of [-3,3]){
+  cube(entrance,x,3,0,.86,6,1.12,'#534353');
+  for(let y=.6;y<6;y+=1.15)cube(entrance,x,y,.57,.95,.115,.13,'#a57260');
+  cube(entrance,x,5.35,.61,.35,.54,.14,'#eaa67e');
+ }
+ cube(entrance,0,6.2,0,6.8,.8,1.18,'#493c4a');
+ cube(entrance,0,6.45,.62,5.6,.12,.12,'#c07962');
+ for(const side of [-1,1]){
+  cube(entrance,side*1.27,2.83,0,2.49,5.65,.47,'#603949');
+  for(let d=0;d<5;d++){
+   cube(entrance,side*(.26+d*.5),2.8,.259,.37,5.5,.10,'#7c4652');
+   cube(entrance,side*(.36+d*.47),4.65,.34,.09,.12,.12,'#bd8565');
+  }
+  for(const y of [1.1,4.6])cube(entrance,side*1.27,y,.33,2.45,.27,.18,'#34313e');
+  cube(entrance,side*.29,2.75,.49,.11,.36,.13,'#fac487');
+ }
+ cube(entrance,0,6.19,.69,.50,.46,.12,'#e99568');
+
+ const ashScene=new T.Scene();
+ ashScene.background=new T.Color('#382338');ashScene.fog=new T.Fog('#4c2834',22,53);
+ const floor=arenaFloor;
+ cube(ashScene,12,floor-.32,12,24,.64,24,'#5e403e');
+ for(let z=1;z<24;z+=2)for(let x=1;x<24;x+=2){
+  const tone=['#5b4144','#65484a','#76534e','#684747'][Math.floor(hash(x,z,159)*4)];
+  cube(ashScene,x,floor-.07,z,1.96,.15,1.96,tone);
+ }
+ for(let i=0;i<24;i+=2)for(const [x,z] of [[i,0],[i,24],[0,i],[24,i]]){
+  const h=2+7*hash(x,z,719);cube(ashScene,x,floor+h/2,z,1.93,h,1.93,'#493745');
+  if((i%6)===0)cube(ashScene,x,floor+1.12,z,.55,.31,.57,'#ef8c5a');
+ }
+ for(const x of [10.2,13.8])cube(ashScene,x,floor+2,22.9,.7,4,.8,'#805465');
+ cube(ashScene,12,floor+4,22.9,4.35,.65,.83,'#9a6265');
+ cube(ashScene,12,floor+1.94,23,2.84,3.75,.22,'#de8b67');
+ for(let i=0;i<7;i++){
+  cube(ashScene,12,floor+.025+i*.012,21-i*.64,2.9,.035,.24,'#a7745d');
+ }
+ const dragon=new T.Group();ashScene.add(dragon);
+ function dragonPart(x,y,z,w,h,d,c){return cube(dragon,x,y,z,w,h,d,c);}
+ dragonPart(0,0,0,2.15,1.39,2.84,'#513447');
+ dragonPart(0,.04,1.32,1.02,1.04,1.85,'#6d4050');
+ dragonPart(0,.50,2.04,1.17,.83,1.14,'#864c55');
+ dragonPart(0,.30,2.75,1.03,.45,.64,'#aa625c');
+ dragonPart(0,.09,2.90,.84,.13,.42,'#2d202e');
+ for(const s of [-1,1]){
+  dragonPart(s*.48,.57,2.59,.13,.13,.13,'#ffe0a0');
+  dragonPart(s*.47,.99,1.85,.19,.51,.24,'#d5a77b');
+  dragonPart(s*.66,-.68,.67,.43,.65,.76,'#412e42');
+ }
+ for(let i=0;i<4;i++)dragonPart(Math.sin(i*.5)*.25,-i*.08,-1.55-i*.55,.75-i*.12,.57-i*.095,.65,'#704454');
+ // Armored rider with a split crown and copper chestplate.
+ dragonPart(0,.77,-.12,1.04,.30,1.14,'#9e624f');
+ dragonPart(0,1.28,-.13,.92,.88,.55,'#454052');
+ dragonPart(0,1.34,.18,.58,.60,.12,'#bd8261');
+ dragonPart(0,1.98,-.12,.61,.63,.61,'#8a7370');
+ dragonPart(0,1.94,.205,.48,.12,.08,'#f6b575');
+ for(const s of [-1,1]){
+  dragonPart(s*.33,2.37,-.12,.16,.54,.18,'#c99571');
+  dragonPart(s*.53,1.34,-.07,.24,.68,.27,'#645061');
+ }
+ const wings=[];
+ for(const s of [-1,1]){
+  const joint=new T.Group();joint.position.set(s*.94,.26,-.21);dragon.add(joint);wings.push(joint);
+  cube(joint,s*1.48,.05,-.05,3.2,.16,1.48,'#824554');
+  cube(joint,s*2.5,.09,-.5,2.1,.14,1.08,'#79404e');
+  cube(joint,s*3.4,.12,-.76,1.08,.13,.7,'#5e3547');
+  cube(joint,s*1.46,.16,.64,3.24,.17,.19,'#ac6560');
+  cube(joint,s*2.5,.22,.05,2.16,.16,.16,'#a25a5b');
+ }
+ const fireVisual=new T.Group();ashScene.add(fireVisual);
+ const flames=Array.from({length:24},(_,i)=>cube(fireVisual,0,0,0,.3,.3,.3,['#ffce77','#e97d46','#ae463e'][i%3]));
+ const arrows=Array.from({length:8},()=>cube(ashScene,0,0,0,.075,.075,.73,'#f1d195'));
+ function renderRealm(data,time,eye){
+  const {boss,phase,bearing,bolts,won}=data;
+  dragon.visible=!won;dragon.position.set(boss.x,boss.y,boss.z);
+  dragon.rotation.y=phase==='fire'?bearing:Math.atan2(eye.x-boss.x,eye.z-boss.z);
+  dragon.rotation.z=.05*Math.sin(time*2.3);
+  wings.forEach((wing,i)=>wing.rotation.z=(i?1:-1)*Math.sin(time*4.15)*.34);
+  fireVisual.visible=!won&&phase!=='idle';
+  if(fireVisual.visible){
+   const angle=phase==='fire'?bearing:dragon.rotation.y;
+   fireVisual.rotation.y=angle;fireVisual.position.set(boss.x,boss.y+.16,boss.z);
+   flames.forEach((f,i)=>{
+    const depth=phase==='fire'?3+((i*.97+time*12)%16):2.9+(i%5)*.14;
+    const spread=phase==='fire'?depth*.19:.15;
+    f.position.set(Math.sin(i*4.93+time*5)*spread,1-depth*.21+(i%3)*.28,depth);
+    f.scale.setScalar((.25+(i%4)*.13)*(phase==='fire'?1.6:.68));
+   });
+  }
+  arrows.forEach((a,i)=>{
+   const bolt=bolts[i];a.visible=!!bolt;
+   if(bolt){a.position.set(bolt.x,bolt.y,bolt.z);a.lookAt(bolt.x+bolt.vx,bolt.y+bolt.vy,bolt.z+bolt.vz);}
+  });
+  renderer.render(ashScene,cam);
+ }
  const pick=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.015,1.015,1.015)),new T.LineBasicMaterial({color:'#fff3bd'}));scene.add(pick);pick.visible=false;
  const critters=new Map();
  function zombieModel(){
@@ -4339,7 +4435,11 @@ function createView(canvas,world,low){
 
  let lastX=-99,lastZ=-99,lastLow=null;
  const daylight=new T.Color('#78aed2'),dusk=new T.Color('#ce929a'),dark=new T.Color('#18283f'),horizon=new T.Color('#c0dbdd'),sunset=new T.Color('#ffc396'),deep=new T.Color('#394960');
- function frame({eye,yaw,pitch,clock,time,target,lit,mobs,fauna,menu,avatar,lights}){
+ function frame({eye,yaw,pitch,clock,time,target,lit,mobs,fauna,menu,avatar,lights,realm}){
+  const w=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight),scale=Math.min(low?.82:1.3,window.devicePixelRatio||1, (low?800:1250)/w);
+  if(canvas.width!==Math.floor(w*scale)||canvas.height!==Math.floor(height*scale))renderer.setSize(Math.floor(w*scale),Math.floor(height*scale),false);
+  cam.aspect=w/height;cam.updateProjectionMatrix();cam.position.copy(eye);cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0,'YXZ');
+  if(realm){renderRealm(realm,time,eye);return;}
   const px=Math.floor(eye.x/16),pz=Math.floor(eye.z/16);const range=low?3:5;
   if(px!==lastX||pz!==lastZ||lastLow!==low){
    for(const m of chunks.values())m.visible=false;
@@ -4356,9 +4456,6 @@ function createView(canvas,world,low){
   sky.position.copy(eye);terrain.color.setRGB(1-n*.66,1-n*.59,1-n*.47);clouds.visible=n<.8;clouds.position.x=Math.sin(time*.018)*6;
   water.material.uniforms.time.value=time*.7;water.material.uniforms.night.value=n;water.material.uniforms.eye.value.copy(eye);water.material.uniforms.fogTint.value.copy(scene.fog.color);
   scene.fog.far=low?85:118;scene.fog.near=low?37:46;
-  const w=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight),scale=Math.min(low?.82:1.3,window.devicePixelRatio||1, (low?800:1250)/w);
-  if(canvas.width!==Math.floor(w*scale)||canvas.height!==Math.floor(height*scale))renderer.setSize(Math.floor(w*scale),Math.floor(height*scale),false);
-  cam.aspect=w/height;cam.updateProjectionMatrix();cam.position.copy(eye);cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0,'YXZ');
   pick.visible=!!target;if(target)pick.position.set(target.x+.5,target.y+.5,target.z+.5);
   camper.visible=!!avatar;if(avatar){camper.position.set(avatar.x,avatar.y,avatar.z);camper.rotation.y=avatar.yaw;}
   drawLights(lights,eye,time);drawMechanisms(eye);
@@ -4369,16 +4466,112 @@ function createView(canvas,world,low){
  },quality:v=>{low=v;}};
 }
 
+const BOW=38, ARROW=39, SHIELD=40;
+const portal={x:68.5,z:89.5};
+const arenaSize=24, arenaFloor=18, requiredHits=20;
+let encounter=null, bossHits=0, guardHeld=false, outside=null;
+let projectiles=[];
+function atExit(){return Math.hypot(player.x-12,player.z-21.5)<2.35;}
+function arenaBlocked(x,y,z){
+ return x<.8||x>arenaSize-.8||z<.8||z>arenaSize-.8||y<arenaFloor||y>arenaFloor+7;
+}
+function enterRealm(){
+ if(!qty(BOW)||!qty(SHIELD)||qty(ARROW)<Math.max(0,requiredHits-bossHits)){
+  announce('Bring a bow, shield, and '+(requiredHits-bossHits)+' arrows');return;
+ }
+ outside={player:{...player},yaw,pitch};
+ encounter={time:0,nextShot:0,breathResolved:false,breathYaw:0};
+ perspective=0;flying=false;vy=0;guardHeld=false;
+ Object.assign(player,{x:12,y:arenaFloor+.002,z:21});yaw=0;pitch=.08;
+ target=null;nearAnimal=null;mobs.length=0;projectiles=[];
+ save();announce(bossHits===requiredHits?'Sauron has fallen. The arena is yours to explore.':'Hold right-click with the shield selected when the dragon breathes fire.',5);
+}
+function leaveRealm(){
+ if(!encounter)return;
+ if(projectiles.length)add(ARROW,projectiles.length);
+ projectiles=[];encounter=null;guardHeld=false;$('bossHud').hidden=true;
+ if(outside){Object.assign(player,outside.player);yaw=outside.yaw;pitch=outside.pitch;}
+ vy=0;outside=null;save();
+}
+function shoot(){
+ if(bossHits>=requiredHits||encounter.time<encounter.nextShot)return;
+ if(!qty(ARROW)){announce('No arrows ready');return;}
+ add(ARROW,-1);encounter.nextShot=encounter.time+.32;
+ const d=direction(), speed=29;
+ projectiles.push({x:player.x,y:player.y+eyeHeight(),z:player.z,vx:d.x*speed,vy:d.y*speed,vz:d.z*speed,age:0});
+}
+function bossPosition(t){
+ return {x:12+2.8*Math.sin(t*.66),y:arenaFloor+3.35+.33*Math.sin(t*1.25),z:7.0+1.4*Math.cos(t*.52)};
+}
+function firePhase(){
+ if(!encounter||bossHits>=requiredHits)return 'idle';
+ const t=encounter.time%8;
+ return t>=5&&t<6.3?'warning':t>=6.3&&t<7.2?'fire':'idle';
+}
+function realmTick(dt){
+ const previous=encounter.time;
+ encounter.time+=dt;
+ const t=encounter.time, boss=bossPosition(t);
+ if(bossHits<requiredHits){
+  const crossed=n=>Math.floor((previous-n)/8)<Math.floor((t-n)/8);
+  if(crossed(6.3)){
+   encounter.breathYaw=Math.atan2(player.x-boss.x,player.z-boss.z);
+   encounter.breathResolved=false;
+  }
+  if(firePhase()==='fire'&&!encounter.breathResolved){
+   const dx=player.x-boss.x,dz=player.z-boss.z,d=Math.hypot(dx,dz);
+   const dot=dx*Math.sin(encounter.breathYaw)+dz*Math.cos(encounter.breathYaw);
+   if(d<22&&dot>d*.89){
+    encounter.breathResolved=true;
+    if(guardHeld&&activeItem()===SHIELD&&qty(SHIELD))announce('Shield blocked the flames');
+    else if(!creative()){damage(3);if(!health)leaveRealm();}
+   }
+  }
+ }
+ if(!encounter)return;
+ for(let i=projectiles.length-1;i>=0;i--){
+  const a=projectiles[i],dx=a.vx*dt,dy=a.vy*dt,dz=a.vz*dt;
+  const ox=a.x-boss.x,oy=a.y-boss.y,oz=a.z-boss.z;
+  const u=Math.max(0,Math.min(1,-(ox*dx+oy*dy+oz*dz)/(dx*dx+dy*dy+dz*dz||1)));
+  const hit=bossHits<requiredHits&&((ox+dx*u)/2.15)**2+((oy+dy*u-.65)/2.02)**2+((oz+dz*u)/2.55)**2<=1;
+  a.x+=dx;a.y+=dy;a.z+=dz;a.age+=dt;
+  if(hit){
+   projectiles.splice(i,1);bossHits++;save();
+   if(bossHits===requiredHits){announce('Sauron defeated · 20 of 20 hits',6);}
+  }else if(a.age>=2||arenaBlocked(a.x,a.y,a.z)){
+   projectiles.splice(i,1);add(ARROW,1);
+  }
+ }
+ $('bossHud').hidden=false;
+ $('bossHits').textContent=bossHits+' / 20 hits';
+ $('bossMeter').value=bossHits;
+ const phase=firePhase();
+ $('bossCall').textContent=bossHits===requiredHits?'Sauron defeated · F at the entrance to return':phase==='warning'?'Fire incoming · Select shield and hold right-click':phase==='fire'?'Dragon fire':guardHeld&&activeItem()===SHIELD?'Shield raised':atExit()?'Left-click with bow to shoot · F to return':'Left-click with bow to shoot';
+ $('bossCall').classList.toggle('fireWarning',phase!=='idle');
+}
+
 const $=s=>document.getElementById(s),cv=$('view');
 const RAW_MEAT=31, COOKED_MEAT=32, STONE_BLADE=33;
-const ITEMS={...Object.fromEntries(names.map((v,i)=>[i,v])),20:'Wood pick',21:'Stone pick',22:'Tideglass',23:'Beacon lens',24:'Hand',[RAW_MEAT]:'Raw meat',[COOKED_MEAT]:'Cooked meat',[STONE_BLADE]:'Stone blade'};
+const ITEMS={...Object.fromEntries(names.map((v,i)=>[i,v])),20:'Wood pick',21:'Stone pick',22:'Tideglass',23:'Beacon lens',24:'Hand',[RAW_MEAT]:'Raw meat',[COOKED_MEAT]:'Cooked meat',[STONE_BLADE]:'Stone blade',[BOW]:'Bow',[ARROW]:'Arrow',[SHIELD]:'Shield'};
 const icons={},colors=['','#85ad62','#a27452','#96a0a0','#ead3a3','#986c48','#668958','#c19664','#75c8c1','#9ca7a6','#e7d9bc','#c57966','#a8d6cb','#be756a'];
 const buildColors={[B.tile]:'#bd755e',[B.cutStone]:'#dbc59c',[B.gate]:'#9e724b',[B.lamp]:'#e6bd70',[B.lever]:'#899282'};
 function icon(id){
  if(icons[id])return icons[id];const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');
  const poly=(pts,fill)=>{g.fillStyle=fill;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill();};
  if(id===20||id===21){for(let i=0;i<13;i++){g.fillStyle='#8f6346';g.fillRect(3+i,19-i,3,3);}g.fillStyle=id===20?'#d7aa73':'#b9c8c7';for(const [x,y] of [[8,4],[11,3],[14,4],[16,6],[18,9],[18,12]])g.fillRect(x,y,4,3);}
- else if(id===RAW_MEAT||id===COOKED_MEAT){
+ else if(id===BOW||id===ARROW||id===SHIELD){
+  if(id===SHIELD){
+   poly([[4,4],[12,2],[20,4],[19,16],[12,22],[5,16]],'#6b5154');
+   poly([[6,5],[12,4],[18,5],[17,15],[12,19],[7,15]],'#b78a66');
+   g.fillStyle='#e5bd87';g.fillRect(10,7,4,9);
+  }else if(id===BOW){
+   poly([[4,3],[12,3],[18,7],[20,13],[17,19],[11,22],[4,21],[10,18],[15,14],[15,9],[11,5]],'#bc895b');
+   g.fillStyle='#f0d6a6';g.fillRect(4,4,1,16);
+  }else{
+   g.strokeStyle='#d5aa72';g.lineWidth=2;g.beginPath();g.moveTo(4,20);g.lineTo(19,5);g.stroke();
+   poly([[14,4],[22,2],[20,10]],'#e3e8d9');poly([[3,15],[9,16],[6,22],[2,22]],'#aaa1bf');
+  }
+ }else if(id===RAW_MEAT||id===COOKED_MEAT){
   const cooked=id===COOKED_MEAT;
   poly([[4,11],[8,6],[16,5],[21,10],[19,16],[13,20],[6,18]],cooked?'#734439':'#92484c');
   poly([[5,10],[9,7],[16,7],[19,10],[17,15],[12,17],[7,16]],cooked?'#bd7c4c':'#d87c7b');
@@ -4404,6 +4597,9 @@ const recipes=[{id:7,n:4,cost:[[5,1]]},{id:20,n:1,cost:[[7,4]]},{id:21,n:1,cost:
  {id:B.gate,n:2,cost:[[B.planks,6]]},
  {id:B.lamp,n:1,cost:[[B.glass,2],[B.torch,1]]},
  {id:B.lever,n:1,cost:[[B.stone,1],[B.planks,1]]},
+ {id:BOW,n:1,cost:[[B.log,2],[B.leaves,3]]},
+ {id:ARROW,n:8,cost:[[B.planks,2],[B.stone,1]]},
+ {id:SHIELD,n:1,cost:[[B.planks,5],[B.stone,2]]},
 ];
 const slots=[24,0,0,0,0,0,0,0,0],keys=new Set(),mobs=[];
 let seed='Driftwood',mode='Survival',inv={},chosen=0,lit=false,days=.18,health=10,played=0,world=new World(seed),view,low=true,state='menu',modal='',toastUntil=0;
@@ -4494,7 +4690,7 @@ function camp(){
 function activeItem(){return slots[chosen]||24;}
 function add(id,n){inv[id]=Math.max(0,qty(id)+n);if(inv[id]&&!slots.includes(id)){let i=slots.indexOf(0);if(i!==-1)slots[i]=id;}dirtyUI=true;}
 function save(){if(!activeSave)return;
- try{localStorage.setItem(activeSave,JSON.stringify({v:1,edits:world.edits,player,yaw,pitch,days,inv,slots,chosen,lit,health,played,observed,cooking,hunted}));statusNotice='Saved on this browser';}
+ try{localStorage.setItem(activeSave,JSON.stringify({v:1,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter}));statusNotice='Saved on this browser';}
  catch{statusNotice='Browser storage unavailable';}
 }
 function readSave(k){try{const a=JSON.parse(localStorage.getItem(k));return a?.v===1?a:null;}catch{return null;}}
@@ -4502,13 +4698,20 @@ function setTimeLabel(){const k=days%1;return k<.03||k>.49?'Night':k<.10?'Dawn':
 function newGame(){
  const nextSeed=$('seed').value.trim()||'Driftwood';mode=$('mode').value;activeSave=storageKey(nextSeed,mode);
  const d=readSave(activeSave);
- seed=nextSeed;perspective=0;flying=false;air=15;lastJump=-Infinity;lastForward=-Infinity;
+ seed=nextSeed;encounter=null;outside=null;projectiles=[];guardHeld=false;
+ bossHits=Number.isInteger(d?.bossHits)?Math.max(0,Math.min(20,d.bossHits)):0;
+ $('bossHud').hidden=true;
+ perspective=0;flying=false;air=15;lastJump=-Infinity;lastForward=-Infinity;
  world=new World(seed,d?.edits||{});view.replaceWorld(world);rebuildLights();fauna=seedFauna(world);observed={};nearAnimal=null;hurtTime=0;stamina=100;winded=false;
  inv={};slots.fill(0);slots[0]=24;chosen=0;lit=false;health=10;days=.18;played=0;spawnTimer=0;vy=0;mobs.length=0;Object.assign(player,{x:68.5,y:18.001,z:94.5});yaw=-.87;pitch=-.08;
- if(creative()){[1,2,3,4,5,7,9].forEach((id,i)=>{inv[id]=99;slots[i+1]=id;}); inv[23]=99;inv[13]=99;for(const id of [B.glass,B.tile,B.cutStone,B.gate,B.lamp,B.lever,B.campfire])inv[id]=99;}
+ if(creative()){[1,2,3,4,5,7,9].forEach((id,i)=>{inv[id]=99;slots[i+1]=id;}); inv[23]=99;inv[13]=99;for(const id of [B.glass,B.tile,B.cutStone,B.gate,B.lamp,B.lever,B.campfire,BOW,ARROW,SHIELD])inv[id]=99;}
  cooking=d?.cooking??{};hunted=d?.hunted??{};
  for(const a of fauna)a.recoverAt=hunted[a.id]||0;
- if(d){for(const k of Object.keys(species))if(d.observed?.[k]===true)observed[k]=true;Object.assign(player,d.player);yaw=d.yaw;pitch=d.pitch;days=d.days;inv=d.inv;slots.splice(0,9,...d.slots.slice(0,9));while(slots.length<9)slots.push(0);chosen=d.chosen;lit=d.lit;health=d.health;played=d.played;if(health<=0){camp();health=10;}}
+ if(d){for(const k of Object.keys(species))if(d.observed?.[k]===true)observed[k]=true;Object.assign(player,d.player);yaw=d.yaw;pitch=d.pitch;days=d.days;inv=d.inv;slots.splice(0,9,...d.slots.slice(0,9));while(slots.length<9)slots.push(0);chosen=d.chosen;lit=d.lit;health=d.health;played=d.played;if(health<=0){camp();health=10;}
+  else if(d.realm&&d.outside){
+   outside=d.outside;encounter={time:0,nextShot:0,breathResolved:false,breathYaw:0};
+  }
+ }
  state='play';modal='';dirtyUI=true;$('hud').hidden=false;$('menu').hidden=$('shade').hidden=true;grab();
  announce(d?'Welcome back to '+seed:creative()?'Creative · Double-tap Space to fly':'Move the mouse to look · WASD moves · Mine a tree trunk',4);
 }
@@ -4553,7 +4756,8 @@ function grab(){
 }
 $('captureClick').onclick=grab;
 function release(){
- holding=false;keys.clear();sprintTap=false;$('capture').hidden=true;
+ $('raisedShield').hidden=true;
+ holding=false;guardHeld=false;keys.clear();sprintTap=false;$('capture').hidden=true;
  finishCaptureRequest();
  if(document.pointerLockElement===cv){unlockQuiet=true;document.exitPointerLock();}
 }
@@ -4581,6 +4785,7 @@ function guide(){panel('guide',xBtn+'<h2>Field guide</h2><p>Restore the striped 
  ['02 · Make tools','Four planks make a wood pick. Use it for three stone, then craft a stone pick with two more planks.'],
  ['03 · Light the coast','Mine three tideglass with the stone pick. Craft a lens with four planks, then press F near the tower base.'],
  ['Wildlife','Aim at a sheep, fox, or gull and press G. Open J to see your field sketches. Equip berries and press G again beside a recorded sheep to feed it.'],
+ ['The Ember Gate','Find the bronze door just north of camp. Craft a bow, arrows and a shield, then press F near it. Sauron falls after 20 arrow hits.'],
  ['Food','Hunt sheep, foxes, or gulls. Right-click a campfire with raw meat equipped, collect it when ready, then equip the cooked meat and right-click to eat.'],
  ['Building','Craft tiles, cut sandstone, glass, gates, lanterns, and levers in the pack. Right-click a lever to switch gates and lanterns within four blocks.'],
  ['After sunset','Zombies roam the islands. Aim and left-click to fight. A stone blade hits harder.']
@@ -4647,6 +4852,12 @@ function operate(hit){
  save();
 }
 function use(hit){if(state!=='play'||modal)return;
+ if(encounter){
+  if(atExit())leaveRealm();
+  else announce('Return to the arch behind the starting point');
+  return;
+ }
+ if(Math.hypot(player.x-portal.x,player.z-portal.z)<4&&Math.abs(player.y-18)<3){enterRealm();return;}
  if(hit?.id===B.campfire){cook(hit);return;}
  if(hit&&isDevice(hit.id)){operate(hit);return;}
  const food=activeItem();
@@ -4711,6 +4922,7 @@ function place(){
 }
 function solid(id){return !passable(id);}
 function blocked(x,y,z){
+ if(encounter)return arenaBlocked(x,y,z);
  if(x<.32||x>W-.32||z<.32||z>W-.32||y<.01||y>H+10)return true;
  for(let a=Math.floor(x-.28);a<=Math.floor(x+.28);a++)for(let b=Math.floor(z-.28);b<=Math.floor(z+.28);b++)
  for(let j=Math.floor(y+.001);j<=Math.floor(y+1.73);j++)if(solid(world.get(a,j,b)))return true;
@@ -4794,7 +5006,7 @@ function attack(){
  }
  return true;
 }
-function select(i){chosen=(i+9)%9;dirtyUI=true;mineTime=0;}
+function select(i){guardHeld=false;chosen=(i+9)%9;dirtyUI=true;mineTime=0;}
 function inventoryUI(){
  if(!dirtyUI)return;dirtyUI=false;
  $('slots').innerHTML=slots.map((id,i)=>'<button aria-label="Slot '+(i+1)+' '+(ITEMS[id]||'empty')+'" data-slot="'+i+'" class="slot '+(i===chosen?'sel':'')+'"><span>'+(i+1)+'</span>'+(id?'<img class="itemIcon" alt="" src="'+icon(id)+'"><b>'+(id===24?'':creative()?'∞':qty(id))+'</b>':'')+'</button>').join('');
@@ -4807,9 +5019,9 @@ window.addEventListener('keydown',e=>{
  if(state!=='play')return;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code)&&!modal)e.preventDefault();
  if(e.repeat)return;
  if(modal){if((e.code==='Escape'||e.code==='KeyE'||(modal==='journal'&&e.code==='KeyJ'))&&!['won','dead'].includes(modal))close();return;}
- if(e.code==='Escape'){pause();return;}if(e.code==='F5'){e.preventDefault();perspective=(perspective+1)%3;return;}if(e.code==='KeyE'){pack();return;}if(e.code==='KeyJ'){journal();return;}if(e.code==='KeyG'){observe();return;}if(e.code==='KeyF'){use();return;}
+ if(e.code==='Escape'){pause();return;}if(e.code==='F5'){e.preventDefault();if(encounter)return;perspective=(perspective+1)%3;return;}if(e.code==='KeyE'){pack();return;}if(e.code==='KeyJ'){journal();return;}if(e.code==='KeyG'){observe();return;}if(e.code==='KeyF'){use();return;}
  if(document.pointerLockElement!==cv)return;
- if(e.code==='Space'&&creative()){
+ if(e.code==='Space'&&creative()&&!encounter){
   const now=performance.now();
   if(now-lastJump<330){flying=!flying;vy=0;lastJump=-Infinity;}
   else lastJump=now;
@@ -4831,6 +5043,11 @@ document.addEventListener('mousemove',e=>{
 cv.addEventListener('mousedown',e=>{
  if(state!=='play'||modal)return;e.preventDefault();
  if(document.pointerLockElement!==cv){grab();return;}
+ if(encounter){
+  if(e.button===2)guardHeld=activeItem()===SHIELD&&qty(SHIELD)>0;
+  if(e.button===0&&activeItem()===BOW)shoot();
+  return;
+ }
  target=aim();
  if(e.button===2){
   if([B.berries,RAW_MEAT,COOKED_MEAT].includes(activeItem())||target&&(world.protected(target.x,target.y,target.z)||target.id===B.campfire||isDevice(target.id)))use(target);
@@ -4841,7 +5058,8 @@ cv.addEventListener('mousedown',e=>{
  holding=true;mineTime=0;
  if(target&&!canMine(target))announce(world.protected(target.x,target.y,target.z)?'Lighthouse masonry':target.id===B.bedrock?'Bedrock':ITEMS[required(target.id)]+' needed');
 });
-window.addEventListener('mouseup',e=>{if(e.button===0){holding=false;mineTime=0;}});
+window.addEventListener('mouseup',e=>{if(e.button===2)guardHeld=false;if(e.button===0){holding=false;mineTime=0;}});
+// Keep HUD state in sync when returning through the portal.
 cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{if(state==='play'&&!modal){e.preventDefault();select(chosen+Math.sign(e.deltaY));}},{passive:false});
 document.addEventListener('pointerlockchange',()=>{
  finishCaptureRequest();
@@ -4853,10 +5071,25 @@ document.addEventListener('pointerlockchange',()=>{
  if(!modal)pause();
 });
 document.addEventListener('pointerlockerror',lockFailed);
-window.addEventListener('blur',()=>{keys.clear();holding=false;if(state==='play'&&!modal&&document.pointerLockElement===cv)pause();});
+window.addEventListener('blur',()=>{keys.clear();holding=false;guardHeld=false;if(state==='play'&&!modal&&document.pointerLockElement===cv)pause();});
 window.addEventListener('pagehide',save);
 function tick(dt,realDt){
  move(dt);if(modal)return;
+ if(encounter){
+  realmTick(dt);
+  $('raisedShield').hidden=!(encounter&&guardHeld&&activeItem()===SHIELD);
+  inventoryUI();
+  $('healthTrack').setAttribute('aria-valuenow',String(health));
+  $('healthTrack').firstElementChild.style.width=(health*10)+'%';
+  $('hp').textContent=creative()?'Creative':'♥ '+health+'/10';
+  $('toolLabel').textContent=(ITEMS[activeItem()]||'')+' · '+qty(ARROW)+' arrows';
+  $('target').textContent=atExit()?'F · Return to Tideland':'';
+  $('air').style.opacity='0';$('stamina').hidden=true;$('oxygen').hidden=true;$('minebar').hidden=true;
+  hurtTime=Math.max(0,hurtTime-dt);$('hurt').style.opacity=String(Math.min(.8,hurtTime*1.8));
+  $('quest').hidden=true;$('compass').hidden=true;
+  return;
+ }
+ $('bossHud').hidden=true;$('raisedShield').hidden=true;$('quest').hidden=false;$('compass').hidden=false;
  days+=dt/300;played+=realDt;for(const a of fauna)if(a.recoverAt&&days>=a.recoverAt){a.recoverAt=0;a.hp=undefined;delete hunted[a.id];a.x=a.hx;a.z=a.hz;}attackCooldown=Math.max(0,attackCooldown-dt);creatureUpdate(dt);target=aim();nearAnimal=animalInSight(fauna,player,direction(),target?.t??Infinity);
  if(target&&holding&&canMine(target)){
   const key=[target.x,target.y,target.z].join(',');if(key!==mineKey){mineKey=key;mineTime=0;}
@@ -4876,7 +5109,7 @@ function tick(dt,realDt){
  const bearing=((Math.round(-yaw*180/Math.PI)%360)+360)%360;
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8]+' · '+String(bearing).padStart(3,'0')+'°';
  $('hp').textContent=creative()?'Creative':'♥ '+health+'/10';$('day').textContent=setTimeLabel()+' '+(1+Math.floor(days));
- $('quest').textContent=lit?'Lighthouse restored':Math.hypot(player.x-tower.x,player.z-tower.z)<7?'F · Fit beacon lens':qty(23)?'Bring the lens to the striped tower':qty(21)?'Mine tideglass · '+qty(22)+'/3':qty(20)?'Gather stone for a stone pick':'Gather timber · E for recipes';
+ $('quest').textContent=Math.hypot(player.x-portal.x,player.z-portal.z)<4?'F · Enter the Ember Gate':activeItem()===BOW?'Ember Gate · North of the starting clearing':lit?'Lighthouse restored':Math.hypot(player.x-tower.x,player.z-tower.z)<7?'F · Fit beacon lens':qty(23)?'Bring the lens to the striped tower':qty(21)?'Mine tideglass · '+qty(22)+'/3':qty(20)?'Gather stone for a stone pick':'Gather timber · E for recipes';
  const order=target?.id===B.campfire?cooking[blockKey(target)]:undefined;
  const fireHint=order===undefined?'':played>=order?' · Right-click to collect':' · Cooking '+Math.ceil(order-played)+'s';
  $('target').textContent=nearAnimal&&!(target&&(target.id===B.campfire||isDevice(target.id)))?(species[nearAnimal.type].name+(observed[nearAnimal.type]?(nearAnimal.type==='sheep'&&activeItem()===B.berries?' · G feed':''):' · G observe')):target?names[target.id]+fireHint+(world.protected(target.x,target.y,target.z)?' · Lighthouse':required(target.id)&&!canMine(target)?' · '+ITEMS[required(target.id)]:''):player.y<SEA+.4?'Swimming':'';
@@ -4887,7 +5120,7 @@ function loop(t){
  if(state==='play'&&!modal&&document.pointerLockElement===cv)tick(dt,wallDt);
  if(!$('toast').hidden&&t>toastUntil)$('toast').hidden=true;
  const menu=state==='menu';
- if(menu||!modal&&document.pointerLockElement===cv)tickFauna(fauna,world,player,dt,elapsed);
+ if(menu||!encounter&&!modal&&document.pointerLockElement===cv)tickFauna(fauna,world,player,dt,elapsed);
  if(menu){$('hurt').style.opacity='0';$('air').style.opacity='0';}
  const eye=menu?{x:72+Math.sin(elapsed*.035)*1.5,y:28.2,z:107}:{x:player.x,y:player.y+eyeHeight(),z:player.z};
  let camera=eye, cameraYaw=menu?-.32:yaw, cameraPitch=menu?-.13:pitch;
@@ -4900,7 +5133,7 @@ function loop(t){
   }
   if(perspective===2){cameraYaw+=Math.PI;cameraPitch=-cameraPitch;}
  }
- view.frame({eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
+ view.frame({realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===20}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
  requestAnimationFrame(loop);
 }
 try{view=createView(cv,world,low);refreshStart();requestAnimationFrame(loop);}catch(err){console.error(err);$('start').disabled=true;announce('3D graphics could not start. Open in a desktop browser with WebGL 2 enabled.',99999);}
