@@ -12,7 +12,7 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 @media(max-width:720px){#compass{top:auto;left:8px;bottom:14px;transform:none;font-size:9px}.status{min-width:108px}.quest{max-width:47%}header{gap:6px;padding:0 7px}.quiet{padding:5px 7px;font-size:10px}.brand{font-size:17px}}
 @media(max-height:480px){#app:fullscreen footer,#app.expanded footer{display:none}}
 #stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}#openGame{text-decoration:none}#openGame:focus-visible{outline:3px solid #ffe194;outline-offset:3px}#bossHud{position:absolute;top:16px;left:50%;width:min(48%,370px);transform:translateX(-50%);text-align:center;color:#ffdfb6}#bossHud b{font-family:Georgia,serif}#bossHits{float:right;color:#fff1cf}#bossMeter{display:block;width:100%;height:9px;margin:6px 0;accent-color:#ed9b65}#bossCall{min-height:14px;font-size:11px}.fireWarning{color:#ffbd75;font-weight:700}@media(max-width:700px){#bossHud{top:58px;width:min(75%,320px)}}
-#raisedShield{position:absolute;width:clamp(125px,24%,250px);height:clamp(145px,37%,255px);right:13%;bottom:12%;clip-path:polygon(8% 4%,50% 0,92% 4%,88% 68%,50% 100%,12% 68%);background:linear-gradient(90deg,#45334b 0 8%,transparent 8% 91%,#45334b 91%),repeating-linear-gradient(90deg,#94634c 0 16%,#82543f 16% 18%,#ab7655 18% 34%);box-shadow:inset 0 14px #49384a;opacity:.96}#raisedShield:after{content:"";position:absolute;inset:38% 39% 42%;background:#dbac77;box-shadow:inset 0 0 0 4px #775251}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">Tideland</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
+#raisedShield{position:absolute;width:clamp(125px,24%,250px);height:clamp(145px,37%,255px);right:13%;bottom:12%;clip-path:polygon(8% 4%,50% 0,92% 4%,88% 68%,50% 100%,12% 68%);background:linear-gradient(90deg,#45334b 0 8%,transparent 8% 91%,#45334b 91%),repeating-linear-gradient(90deg,#94634c 0 16%,#82543f 16% 18%,#ab7655 18% 34%);box-shadow:inset 0 14px #49384a;opacity:.96}#raisedShield:after{content:"";position:absolute;inset:38% 39% 42%;background:#dbac77;box-shadow:inset 0 0 0 4px #775251}.loot{list-style:none;padding:0;margin:10px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.loot li{display:flex;align-items:center;gap:6px;background:#dce0ca;padding:5px 7px;border-radius:4px;font-size:12px}.loot li strong{margin-left:auto}@media(max-width:440px){.loot{grid-template-columns:1fr}.loot li .itemIcon{width:20px;height:20px}}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">Tideland</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
 <div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>Tideland</h1><p>A dark lighthouse watches over the islands. Follow the wildlife, dig for tideglass, and bring its light back.</p><div class="entry"><button class="action" id="start">Enter world &nbsp; ↗</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div></section>
 <div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
 <footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
@@ -3885,9 +3885,14 @@ three/build/three.module.js:
 
 ;(()=>{
 const W=160, H=48, SEA=9, CHUNK=16;
-const B={air:0,grass:1,dirt:2,stone:3,sand:4,log:5,leaves:6,planks:7,ore:8,brick:9,white:10,red:11,glass:12,berries:13,bedrock:14,light:15,torch:16,campfire:17,tile:18,cutStone:19,gate:25,openGate:26,lamp:27,litLamp:28,lever:29,activeLever:30};
-const names=['Air','Grass','Soil','Stone','Sand','Timber','Leaves','Planks','Tideglass ore','Stone brick','Limestone','Red clay','Glass','Berries','Bedrock','Beacon','Torch','Campfire','Terracotta tile','Cut sandstone',null,null,null,null,null,'Timber gate','Open timber gate','Lantern block','Lit lantern block','Lever','Active lever'];
-function passable(id){return !id||id===B.openGate||id===B.lever||id===B.activeLever||id===B.torch||id===B.campfire;}
+const RAW_MEAT=31, COOKED_MEAT=32, STONE_BLADE=33;
+const B={air:0,grass:1,dirt:2,stone:3,sand:4,log:5,leaves:6,planks:7,ore:8,brick:9,white:10,red:11,glass:12,berries:13,bedrock:14,light:15,torch:16,campfire:17,tile:18,cutStone:19,gate:25,openGate:26,lamp:27,litLamp:28,lever:29,activeLever:30,door:41,doorTop:42,openDoor:43,openDoorTop:44,bed:45,bedHead:46,trophy:47};
+const names=['Air','Grass','Soil','Stone','Sand','Timber','Leaves','Planks','Tideglass ore','Stone brick','Limestone','Red clay','Glass','Berries','Bedrock','Beacon','Torch','Campfire','Terracotta tile','Cut sandstone',null,null,null,null,null,'Timber gate','Open timber gate','Lantern block','Lit lantern block','Lever','Active lever',...Array(10).fill(null),'Wooden door','Wooden door','Open wooden door','Open wooden door','Bed','Bed','Ember trophy'];
+function passable(id){return !id||id===B.openGate||id===B.openDoor||id===B.openDoorTop||id===B.lever||id===B.activeLever||id===B.torch||id===B.campfire;}
+const furnitureDirections=[[0,-1],[-1,0],[0,1],[1,0]];
+function isDoor(id){return id>=B.door&&id<=B.openDoorTop;}
+function isBed(id){return id===B.bed||id===B.bedHead;}
+function isFurniture(id){return isDoor(id)||isBed(id)||id===B.trophy;}
 const tower={x:104,z:66};
 function hash(x,z,seed){
  let n=Math.imul(x,374761393)+Math.imul(z,668265263)+Math.imul(seed,69069)|0;
@@ -3898,7 +3903,7 @@ function noise(x,z,s){let ix=Math.floor(x),iz=Math.floor(z),u=x-ix,v=z-iz;u=u*u*
 const index=(x,y,z)=>(y*W+z)*W+x;
 class World{
  constructor(seed,edits={}){
-  this.seed=seedNumber(seed);this.cells=new Uint8Array(W*W*H);this.edits={};this.dirty=new Set();
+  this.seed=seedNumber(seed);this.cells=new Uint8Array(W*W*H);this.facing={};this.edits={};this.dirty=new Set();
   this.heights=new Uint8Array(W*W);this.generate();
   for(const [key,val] of Object.entries(edits)){const i=Number(key);if(Number.isInteger(i)&&i>=0&&i<this.cells.length&&Number.isInteger(val)&&val>=0&&val<names.length){this.cells[i]=val;this.edits[i]=val;}}
  }
@@ -4109,7 +4114,7 @@ function createView(canvas,world,low){
  function build(cx,cz){
   const pos=[],uv=[],col=[],indices=[];
   for(let y=0;y<H;y++)for(let z=cz*16;z<cz*16+16;z++)for(let x=cx*16;x<cx*16+16;x++){
-   const id=world.get(x,y,z);if(!id||isFixture(id)||id===B.openGate||(id===B.glass&&world.protected(x,y,z)))continue;
+   const id=world.get(x,y,z);if(!id||isFixture(id)||isFurniture(id)||id===B.openGate||(id===B.glass&&world.protected(x,y,z)))continue;
    for(const f of sides){
     const [a,b,c]=f.n;if(solid(world.get(x+a,y+b,z+c))||y===0&&b===-1)continue;
     const t=id===B.grass&&b!==0?(b>0?32:B.dirt):id===B.log&&b!==0?33:id;
@@ -4283,8 +4288,23 @@ function createView(canvas,world,low){
  const fireVisual=new T.Group();ashScene.add(fireVisual);
  const flames=Array.from({length:24},(_,i)=>cube(fireVisual,0,0,0,.3,.3,.3,['#ffce77','#e97d46','#ae463e'][i%3]));
  const arrows=Array.from({length:8},()=>cube(ashScene,0,0,0,.075,.075,.73,'#f1d195'));
+ const chest=new T.Group();ashScene.add(chest);chest.position.set(rewardChest.x,floor,rewardChest.z);
+ cube(chest,0,.35,0,1.82,.68,1.15,'#80503e');
+ cube(chest,0,.69,0,1.87,.13,1.18,'#b07845');
+ for(const x of [-.66,.66])cube(chest,x,.35,.586,.13,.68,.083,'#d3a764');
+ const lid=new T.Group();chest.add(lid);lid.position.set(0,.74,-.54);
+ cube(lid,0,.16,.54,1.89,.32,1.16,'#a66a44');
+ for(const x of [-.66,.66])cube(lid,x,.33,.54,.13,.065,1.19,'#d7ad68');
+ cube(lid,0,.007,1.145,.23,.29,.12,'#f2ca77');
+ const chestBeams=Array.from({length:6},(_,i)=>cube(chest,0,0,0,.055,.35,.055,i%2?'#ffca80':'#f2a063'));
  function renderRealm(data,time,eye){
-  const {boss,phase,bearing,bolts,won}=data;
+  const {boss,phase,bearing,bolts,won,claimed}=data;
+  chest.visible=won;
+  lid.rotation.x=claimed?-.98:0;
+  for(let i=0;i<chestBeams.length;i++){
+   const beam=chestBeams[i];beam.visible=!claimed;
+   beam.position.set(.8*Math.sin(i*2.5+time),1.1+(i*.19+time*.55)%1.45,.55*Math.cos(i*2.5+time));
+  }
   dragon.visible=!won;dragon.position.set(boss.x,boss.y,boss.z);
   dragon.rotation.y=phase==='fire'?bearing:Math.atan2(eye.x-boss.x,eye.z-boss.z);
   dragon.rotation.z=.05*Math.sin(time*2.3);
@@ -4345,7 +4365,7 @@ function createView(canvas,world,low){
   const live=new Set(),radius=low?18:29;
   for(const key of mechanismKeys){
    const id=world.edits[key];
-   if(id!==B.openGate&&id!==B.lever&&id!==B.activeLever)continue;
+   if(id===B.doorTop||id===B.openDoorTop||id===B.bedHead)continue;
    const index=Number(key),x=index%W,z=Math.floor(index/W)%W,y=Math.floor(index/(W*W));
    if(Math.hypot(x-eye.x,y-eye.y,z-eye.z)>radius)continue;
    live.add(key);let model=mechanismModels.get(key);
@@ -4354,6 +4374,27 @@ function createView(canvas,world,low){
    model=new T.Group();model.position.set(x+.5,y,z+.5);model.userData.id=id;scene.add(model);mechanismModels.set(key,model);
    if(id===B.openGate){
     for(const side of [-1,1]){cube(model,side*.42,.51,0,.15,1.02,.19,'#946745');cube(model,side*.42,.55,.21,.13,.59,.33,'#ae7f4d');}
+   }else if(isDoor(id)){
+    model.rotation.y=(world.facing[index]??0)*Math.PI/2;
+    for(const side of [-1,1])cube(model,side*.445,1,0,.11,2,.17,'#75513c');
+    const panel=new T.Group();model.add(panel);panel.position.x=-.39;
+    if(id===B.openDoor)panel.rotation.y=-Math.PI/2;
+    for(let board=0;board<4;board++)cube(panel,.10+board*.19,1,0,.19,1.88,.12,board%2?'#ac7b50':'#bb885d');
+    for(const band of [.40,1.53])cube(panel,.38,band,.071,.77,.12,.055,'#805840');
+    cube(panel,.67,1.03,.104,.07,.1,.076,'#ecc581');
+   }else if(id===B.bed){
+    model.rotation.y=(world.facing[index]??0)*Math.PI/2;
+    cube(model,0,.225,-.51,.94,.22,1.95,'#9b674c');
+    cube(model,0,.40,-.49,.91,.21,1.91,'#ded2b2');
+    cube(model,0,.464,-.19,.93,.10,1.16,'#ab665f');
+    cube(model,0,.469,.11,.94,.09,.12,'#cb8270');
+    cube(model,0,.505,-1.15,.67,.14,.44,'#f6e9c8');
+    for(const x of [-.35,.35])for(const z of [-1.29,.30])cube(model,x,.075,z,.16,.16,.16,'#78503e');
+   }else if(id===B.trophy){
+    cube(model,0,.11,0,.72,.22,.66,'#755455');
+    cube(model,0,.31,0,.28,.22,.28,'#c18b55');
+    const gem=cube(model,0,.61,0,.36,.36,.36,'#f9c174');gem.rotation.set(.55,.65,.50);
+    for(const side of [-1,1])cube(model,side*.27,.48,0,.17,.40,.19,'#d19263').rotation.z=side*-.32;
    }else{
     cube(model,0,.08,0,.53,.16,.45,'#8a8e7f');
     const handle=cube(model,0,.29,0,.12,.40,.13,id===B.activeLever?'#e9b365':'#876c51');handle.rotation.x=id===B.activeLever?-.61:.61;
@@ -4447,7 +4488,7 @@ function createView(canvas,world,low){
     const key=x+','+z;if(!chunks.has(key))build(x,z);chunks.get(key).visible=true;}
    lastX=px;lastZ=pz;lastLow=low;
   }
-  if(mechanismKeys===null||world.dirty.size)mechanismKeys=Object.keys(world.edits).filter(key=>[B.openGate,B.lever,B.activeLever].includes(world.edits[key]));
+  if(mechanismKeys===null||world.dirty.size)mechanismKeys=Object.keys(world.edits).filter(key=>[B.openGate,B.lever,B.activeLever].includes(world.edits[key])||isFurniture(world.edits[key]));
   for(const key of world.dirty){if(chunks.has(key))build(...key.split(',').map(Number));}if(world.dirty.size){water.material.uniforms.coast.value.dispose();water.material.uniforms.coast.value=shoreTexture();}world.dirty.clear();
   const h=menu?.45:Math.sin(clock*Math.PI*2),n=Math.max(0,Math.min(1,(.14-h)/.48)),warm=1-Math.min(1,Math.abs(h)*1.7);
   sky.material.uniforms.zen.value.copy(daylight).lerp(dusk,warm*.74).lerp(dark,n);
@@ -4471,6 +4512,24 @@ const portal={x:68.5,z:89.5};
 const arenaSize=24, arenaFloor=18, requiredHits=20;
 let encounter=null, bossHits=0, guardHeld=false, outside=null;
 let projectiles=[];
+let treasureClaimed=false;
+const rewardChest={x:12,z:11.5};
+function nearTreasure(){return Math.hypot(player.x-rewardChest.x,player.z-rewardChest.z)<2.75;}
+const spoils=[
+ [22,8],[B.brick,64],[B.glass,32],[B.lamp,12],
+ [ARROW,48],[COOKED_MEAT,12],[B.planks,32],[B.trophy,1],
+];
+function openSpoils(){
+ if(treasureClaimed){announce('You already collected the treasure');return;}
+ const items=spoils.map(([id,n])=>'<li><img class="itemIcon" alt="" src="'+icon(id)+'"><span>'+ITEMS[id]+'</span><strong>×'+n+'</strong></li>').join('');
+ panel('treasure',xBtn+'<h2>Sauron’s treasure</h2><ul class="loot">'+items+'</ul><button class="action" data-act="claimSpoils">Take all</button>');
+}
+function claimSpoils(){
+ if(!encounter||bossHits!==requiredHits||treasureClaimed||modal!=='treasure')return;
+ for(const [id,count] of spoils)add(id,count);
+ treasureClaimed=true;save();close();announce('Treasure collected · E to open your pack',4);
+}
+
 function atExit(){return Math.hypot(player.x-12,player.z-21.5)<2.35;}
 function arenaBlocked(x,y,z){
  return x<.8||x>arenaSize-.8||z<.8||z>arenaSize-.8||y<arenaFloor||y>arenaFloor+7;
@@ -4537,7 +4596,7 @@ function realmTick(dt){
   a.x+=dx;a.y+=dy;a.z+=dz;a.age+=dt;
   if(hit){
    projectiles.splice(i,1);bossHits++;save();
-   if(bossHits===requiredHits){announce('Sauron defeated · 20 of 20 hits',6);}
+   if(bossHits===requiredHits){announce('Sauron defeated · A treasure chest appeared in the arena',6);}
   }else if(a.age>=2||arenaBlocked(a.x,a.y,a.z)){
    projectiles.splice(i,1);add(ARROW,1);
   }
@@ -4546,15 +4605,85 @@ function realmTick(dt){
  $('bossHits').textContent=bossHits+' / 20 hits';
  $('bossMeter').value=bossHits;
  const phase=firePhase();
- $('bossCall').textContent=bossHits===requiredHits?'Sauron defeated · F at the entrance to return':phase==='warning'?'Fire incoming · Select shield and hold right-click':phase==='fire'?'Dragon fire':guardHeld&&activeItem()===SHIELD?'Shield raised':atExit()?'Left-click with bow to shoot · F to return':'Left-click with bow to shoot';
+ $('bossCall').textContent=bossHits===requiredHits?(treasureClaimed?'Treasure claimed · F at the return arch':'Sauron defeated · Open the chest in the arena'):phase==='warning'?'Fire incoming · Select shield and hold right-click':phase==='fire'?'Dragon fire':guardHeld&&activeItem()===SHIELD?'Shield raised':atExit()?'Left-click with bow to shoot · F to return':'Left-click with bow to shoot';
  $('bossCall').classList.toggle('fireWarning',phase!=='idle');
 }
 
+let bedSpawn=null;
+function furnitureParts(hit){
+ const {x,y,z,id}=hit;
+ if(isDoor(id)){
+  const baseY=id===B.doorTop||id===B.openDoorTop?y-1:y;
+  return [{x,y:baseY,z},{x,y:baseY+1,z}];
+ }
+ const rotation=world.facing[index(x,y,z)]??0;
+ const [dx,dz]=furnitureDirections[rotation];
+ return id===B.bed
+  ?[{x,y,z},{x:x+dx,y,z:z+dz}]
+  :[{x:x-dx,y,z:z-dz},{x,y,z}];
+}
+function placeFurniture(id,x,y,z){
+ const rotation=((Math.round(yaw/(Math.PI/2))%4)+4)%4;
+ const [dx,dz]=furnitureDirections[rotation];
+ const cells=id===B.door
+  ?[{x,y,z,id},{x,y:y+1,z,id:B.doorTop}]
+  :[{x,y,z,id},{x:x+dx,y,z:z+dz,id:B.bedHead}];
+ if(cells.some(p=>p.y<1||!world.inside(p.x,p.y,p.z)||world.protected(p.x,p.y,p.z)||world.get(p.x,p.y,p.z)||overlapsPlayer(p.x,p.y,p.z))){
+  announce(id===B.door?'A door needs two clear blocks of height':'A bed needs two clear blocks of floor');return;
+ }
+ const supported=id===B.door?cells.slice(0,1):cells;
+ if(supported.some(p=>!solid(world.get(p.x,p.y-1,p.z))||p.y<=SEA)){
+  announce('Place it on dry, solid ground');return;
+ }
+ for(const p of cells){
+  world.facing[index(p.x,p.y,p.z)]=rotation;
+  editBlock(p.x,p.y,p.z,p.id);
+ }
+ if(!creative())add(id,-1);
+ target=aim();save();
+}
+function breakFurniture(hit){
+ const door=isDoor(hit.id),parts=furnitureParts(hit),base=parts[0];
+ for(const part of parts){
+  const id=world.get(part.x,part.y,part.z);
+  if(door?!isDoor(id):!isBed(id))continue;
+  delete world.facing[index(part.x,part.y,part.z)];
+  editBlock(part.x,part.y,part.z,0);
+ }
+ if(!door&&bedSpawn?.key===index(base.x,base.y,base.z))bedSpawn=null;
+ if(!creative())add(door?B.door:B.bed,1);
+ save();
+}
+function toggleDoor(hit){
+ const [bottom,top]=furnitureParts(hit),opens=hit.id===B.door||hit.id===B.doorTop;
+ if(!opens&&[bottom,top].some(p=>overlapsPlayer(p.x,p.y,p.z))){announce('Step out of the doorway first');return;}
+ editBlock(bottom.x,bottom.y,bottom.z,opens?B.openDoor:B.door);
+ editBlock(top.x,top.y,top.z,opens?B.openDoorTop:B.doorTop);
+ save();
+}
+function useBed(hit){
+ const [foot,head]=furnitureParts(hit);
+ bedSpawn={key:index(foot.x,foot.y,foot.z),...foot,hx:head.x,hz:head.z};
+ const sleep=setTimeLabel()==='Night'||setTimeLabel()==='Dusk';
+ if(sleep){days=Math.floor(days)+1+.065;mobs.length=0;spawnTimer=5;}
+ announce(sleep?'Slept until dawn · Respawn point set':'Respawn point set · You can sleep after sunset');
+ save();
+}
+function respawnAtBed(){
+ if(bedSpawn&&world.get(bedSpawn.x,bedSpawn.y,bedSpawn.z)===B.bed&&world.get(bedSpawn.hx,bedSpawn.y,bedSpawn.hz)===B.bedHead){
+  const {x,y,z}=bedSpawn;
+  const points=[[x,y+.52,z],[x-1,y+.002,z],[x+1,y+.002,z],[x,y+.002,z-1],[x,y+.002,z+1]];
+  for(const [a,b,c] of points){
+   if(!blocked(a+.5,b,c+.5)){Object.assign(player,{x:a+.5,y:b,z:c+.5});vy=0;return;}
+  }
+ }
+ camp();
+}
+
 const $=s=>document.getElementById(s),cv=$('view');
-const RAW_MEAT=31, COOKED_MEAT=32, STONE_BLADE=33;
 const ITEMS={...Object.fromEntries(names.map((v,i)=>[i,v])),20:'Wood pick',21:'Stone pick',22:'Tideglass',23:'Beacon lens',24:'Hand',[RAW_MEAT]:'Raw meat',[COOKED_MEAT]:'Cooked meat',[STONE_BLADE]:'Stone blade',[BOW]:'Bow',[ARROW]:'Arrow',[SHIELD]:'Shield'};
 const icons={},colors=['','#85ad62','#a27452','#96a0a0','#ead3a3','#986c48','#668958','#c19664','#75c8c1','#9ca7a6','#e7d9bc','#c57966','#a8d6cb','#be756a'];
-const buildColors={[B.tile]:'#bd755e',[B.cutStone]:'#dbc59c',[B.gate]:'#9e724b',[B.lamp]:'#e6bd70',[B.lever]:'#899282'};
+const buildColors={[B.tile]:'#bd755e',[B.cutStone]:'#dbc59c',[B.gate]:'#9e724b',[B.lamp]:'#e6bd70',[B.lever]:'#899282',[B.door]:'#ab7853',[B.bed]:'#bb6963',[B.trophy]:'#dfa352'};
 function icon(id){
  if(icons[id])return icons[id];const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');
  const poly=(pts,fill)=>{g.fillStyle=fill;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill();};
@@ -4600,6 +4729,8 @@ const recipes=[{id:7,n:4,cost:[[5,1]]},{id:20,n:1,cost:[[7,4]]},{id:21,n:1,cost:
  {id:BOW,n:1,cost:[[B.log,2],[B.leaves,3]]},
  {id:ARROW,n:8,cost:[[B.planks,2],[B.stone,1]]},
  {id:SHIELD,n:1,cost:[[B.planks,5],[B.stone,2]]},
+ {id:B.door,n:1,cost:[[B.planks,6]]},
+ {id:B.bed,n:1,cost:[[B.planks,3],[B.leaves,3]]},
 ];
 const slots=[24,0,0,0,0,0,0,0,0],keys=new Set(),mobs=[];
 let seed='Driftwood',mode='Survival',inv={},chosen=0,lit=false,days=.18,health=10,played=0,world=new World(seed),view,low=true,state='menu',modal='',toastUntil=0;
@@ -4690,7 +4821,7 @@ function camp(){
 function activeItem(){return slots[chosen]||24;}
 function add(id,n){inv[id]=Math.max(0,qty(id)+n);if(inv[id]&&!slots.includes(id)){let i=slots.indexOf(0);if(i!==-1)slots[i]=id;}dirtyUI=true;}
 function save(){if(!activeSave)return;
- try{localStorage.setItem(activeSave,JSON.stringify({v:1,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter}));statusNotice='Saved on this browser';}
+ try{localStorage.setItem(activeSave,JSON.stringify({v:1,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter,treasureClaimed,facing:world.facing,bedSpawn}));statusNotice='Saved on this browser';}
  catch{statusNotice='Browser storage unavailable';}
 }
 function readSave(k){try{const a=JSON.parse(localStorage.getItem(k));return a?.v===1?a:null;}catch{return null;}}
@@ -4699,15 +4830,16 @@ function newGame(){
  const nextSeed=$('seed').value.trim()||'Driftwood';mode=$('mode').value;activeSave=storageKey(nextSeed,mode);
  const d=readSave(activeSave);
  seed=nextSeed;encounter=null;outside=null;projectiles=[];guardHeld=false;
+ treasureClaimed=d?.treasureClaimed===true;bedSpawn=d?.bedSpawn??null;
  bossHits=Number.isInteger(d?.bossHits)?Math.max(0,Math.min(20,d.bossHits)):0;
  $('bossHud').hidden=true;
  perspective=0;flying=false;air=15;lastJump=-Infinity;lastForward=-Infinity;
- world=new World(seed,d?.edits||{});view.replaceWorld(world);rebuildLights();fauna=seedFauna(world);observed={};nearAnimal=null;hurtTime=0;stamina=100;winded=false;
+ world=new World(seed,d?.edits||{});world.facing=d?.facing??{};view.replaceWorld(world);rebuildLights();fauna=seedFauna(world);observed={};nearAnimal=null;hurtTime=0;stamina=100;winded=false;
  inv={};slots.fill(0);slots[0]=24;chosen=0;lit=false;health=10;days=.18;played=0;spawnTimer=0;vy=0;mobs.length=0;Object.assign(player,{x:68.5,y:18.001,z:94.5});yaw=-.87;pitch=-.08;
- if(creative()){[1,2,3,4,5,7,9].forEach((id,i)=>{inv[id]=99;slots[i+1]=id;}); inv[23]=99;inv[13]=99;for(const id of [B.glass,B.tile,B.cutStone,B.gate,B.lamp,B.lever,B.campfire,BOW,ARROW,SHIELD])inv[id]=99;}
+ if(creative()){[1,2,3,4,5,7,9].forEach((id,i)=>{inv[id]=99;slots[i+1]=id;}); inv[23]=99;inv[13]=99;for(const id of [B.glass,B.tile,B.cutStone,B.gate,B.lamp,B.lever,B.campfire,BOW,ARROW,SHIELD,B.door,B.bed])inv[id]=99;}
  cooking=d?.cooking??{};hunted=d?.hunted??{};
  for(const a of fauna)a.recoverAt=hunted[a.id]||0;
- if(d){for(const k of Object.keys(species))if(d.observed?.[k]===true)observed[k]=true;Object.assign(player,d.player);yaw=d.yaw;pitch=d.pitch;days=d.days;inv=d.inv;slots.splice(0,9,...d.slots.slice(0,9));while(slots.length<9)slots.push(0);chosen=d.chosen;lit=d.lit;health=d.health;played=d.played;if(health<=0){camp();health=10;}
+ if(d){for(const k of Object.keys(species))if(d.observed?.[k]===true)observed[k]=true;Object.assign(player,d.player);yaw=d.yaw;pitch=d.pitch;days=d.days;inv=d.inv;slots.splice(0,9,...d.slots.slice(0,9));while(slots.length<9)slots.push(0);chosen=d.chosen;lit=d.lit;health=d.health;played=d.played;if(health<=0){respawnAtBed();health=10;}
   else if(d.realm&&d.outside){
    outside=d.outside;encounter={time:0,nextShot:0,breathResolved:false,breathYaw:0};
   }
@@ -4786,6 +4918,7 @@ function guide(){panel('guide',xBtn+'<h2>Field guide</h2><p>Restore the striped 
  ['03 · Light the coast','Mine three tideglass with the stone pick. Craft a lens with four planks, then press F near the tower base.'],
  ['Wildlife','Aim at a sheep, fox, or gull and press G. Open J to see your field sketches. Equip berries and press G again beside a recorded sheep to feed it.'],
  ['The Ember Gate','Find the bronze door just north of camp. Craft a bow, arrows and a shield, then press F near it. Sauron falls after 20 arrow hits.'],
+ ['Home','Place a wooden door under two blocks of headroom and right-click it to open or close. Right-click a bed to set your respawn point and sleep at night.'],
  ['Food','Hunt sheep, foxes, or gulls. Right-click a campfire with raw meat equipped, collect it when ready, then equip the cooked meat and right-click to eat.'],
  ['Building','Craft tiles, cut sandstone, glass, gates, lanterns, and levers in the pack. Right-click a lever to switch gates and lanterns within four blocks.'],
  ['After sunset','Zombies roam the islands. Aim and left-click to fight. A stone blade hits harder.']
@@ -4853,10 +4986,13 @@ function operate(hit){
 }
 function use(hit){if(state!=='play'||modal)return;
  if(encounter){
+  if(nearTreasure()&&bossHits===requiredHits){openSpoils();return;}
   if(atExit())leaveRealm();
   else announce('Return to the arch behind the starting point');
   return;
  }
+ if(hit&&isDoor(hit.id)){toggleDoor(hit);return;}
+ if(hit&&isBed(hit.id)){useBed(hit);return;}
  if(Math.hypot(player.x-portal.x,player.z-portal.z)<4&&Math.abs(player.y-18)<3){enterRealm();return;}
  if(hit?.id===B.campfire){cook(hit);return;}
  if(hit&&isDevice(hit.id)){operate(hit);return;}
@@ -4874,7 +5010,7 @@ function use(hit){if(state!=='play'||modal)return;
 }
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-make'))craft(+b.dataset.make);if(b.hasAttribute('data-equip')){equip(+b.dataset.equip);dirtyUI=true;save();close();}
- ({close,guide,journal,controls,resetLook:()=>{cameraPrefs.speed=100;storeCamera();controls();},menu:worldMenu,respawn:()=>{camp();health=10;vy=0;mobs.length=0;spawnTimer=5;save();close();}})[b.dataset.act]?.();
+ ({close,guide,journal,controls,claimSpoils,resetLook:()=>{cameraPrefs.speed=100;storeCamera();controls();},menu:worldMenu,respawn:()=>{respawnAtBed();health=10;vy=0;mobs.length=0;spawnTimer=5;save();close();}})[b.dataset.act]?.();
 });
 $('start').onclick=newGame;$('guide').onclick=guide;$('help').onclick=controls;$('seed').oninput=refreshStart;$('mode').onchange=refreshStart;
 $('quality').onclick=()=>{low=!low;view?.quality(low);$('quality').textContent='Graphics · '+(low?'Low':'High');};
@@ -4898,11 +5034,12 @@ function canMine(t){
 }
 function mine(t){if(!canMine(t))return;
  const above=world.get(t.x,t.y+1,t.z);
- if(isFixture(above))breakBlock({x:t.x,y:t.y+1,z:t.z,id:above});
+ if(isFixture(above)||isBed(above)||above===B.door||above===B.openDoor)breakBlock({x:t.x,y:t.y+1,z:t.z,id:above});
  breakBlock(t);
  mineTime=0;mineKey='';target=aim();
 }
 function breakBlock(t){
+ if(isDoor(t.id)||isBed(t.id)){breakFurniture(t);return;}
  const key=blockKey(t);
  if(t.id===B.campfire&&cooking[key]!==undefined){
   if(!creative())add(played>=cooking[key]?COOKED_MEAT:RAW_MEAT,1);
@@ -4913,8 +5050,9 @@ function breakBlock(t){
  if(!creative())add(drops[t.id]??(t.id===B.ore?22:t.id===B.grass?B.dirt:t.id),1);
 }
 function place(){
- const t=aim(),id=activeItem();if(!t||id<1||(id>19&&id!==B.gate&&id!==B.lamp&&id!==B.lever)||id===B.bedrock||id===B.light||id===B.ore||(!creative()&&!qty(id)))return;
+ const t=aim(),id=activeItem();if(!t||id<1||(id>19&&id!==B.gate&&id!==B.lamp&&id!==B.lever&&id!==B.door&&id!==B.bed&&id!==B.trophy)||id===B.bedrock||id===B.light||id===B.ore||(!creative()&&!qty(id)))return;
  const [a,b,c]=t.n,x=t.x+a,y=t.y+b,z=t.z+c;
+ if(id===B.door||id===B.bed){placeFurniture(id,x,y,z);return;}
  if(!world.inside(x,y,z)||world.get(x,y,z)||world.protected(x,y,z)||y<1)return;
  if(isFixture(id)&&(!solid(world.get(x,y-1,z))||y<=SEA))return;
  if(overlapsPlayer(x,y,z))return;
@@ -4925,10 +5063,10 @@ function blocked(x,y,z){
  if(encounter)return arenaBlocked(x,y,z);
  if(x<.32||x>W-.32||z<.32||z>W-.32||y<.01||y>H+10)return true;
  for(let a=Math.floor(x-.28);a<=Math.floor(x+.28);a++)for(let b=Math.floor(z-.28);b<=Math.floor(z+.28);b++)
- for(let j=Math.floor(y+.001);j<=Math.floor(y+1.73);j++)if(solid(world.get(a,j,b)))return true;
+ for(let j=Math.floor(y+.001);j<=Math.floor(y+1.73);j++)if(solid(world.get(a,j,b))&&(!isBed(world.get(a,j,b))||y<j+.51))return true;
  return false;
 }
-function damage(n){if(creative()||modal)return;hurtTime=.6;health=Math.max(0,health-n);if(!health){panel('dead','<h2>Washed ashore</h2><p>Your gear and builds are safe. Catch your breath back on the starting island.</p><div class="actions"><button class="action" data-act="respawn">Return to camp</button></div>');}}
+function damage(n){if(creative()||modal)return;hurtTime=.6;health=Math.max(0,health-n);if(!health){panel('dead','<h2>Washed ashore</h2><p>Your gear and builds are safe. Catch your breath at your bed or the starting camp.</p><div class="actions"><button class="action" data-act="respawn">Respawn</button></div>');}}
 function vertical(d){
  let steps=Math.max(1,Math.ceil(Math.abs(d)/.18)),v=d/steps;grounded=false;
  for(let i=0;i<steps;i++){if(blocked(player.x,player.y+v,player.z)){
@@ -5044,13 +5182,16 @@ cv.addEventListener('mousedown',e=>{
  if(state!=='play'||modal)return;e.preventDefault();
  if(document.pointerLockElement!==cv){grab();return;}
  if(encounter){
-  if(e.button===2)guardHeld=activeItem()===SHIELD&&qty(SHIELD)>0;
+  if(e.button===2){
+   if(nearTreasure()&&bossHits===requiredHits){openSpoils();return;}
+   guardHeld=activeItem()===SHIELD&&qty(SHIELD)>0;
+  }
   if(e.button===0&&activeItem()===BOW)shoot();
   return;
  }
  target=aim();
  if(e.button===2){
-  if([B.berries,RAW_MEAT,COOKED_MEAT].includes(activeItem())||target&&(world.protected(target.x,target.y,target.z)||target.id===B.campfire||isDevice(target.id)))use(target);
+  if([B.berries,RAW_MEAT,COOKED_MEAT].includes(activeItem())||target&&(world.protected(target.x,target.y,target.z)||target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))use(target);
   else place();
   return;
  }
@@ -5083,7 +5224,7 @@ function tick(dt,realDt){
   $('healthTrack').firstElementChild.style.width=(health*10)+'%';
   $('hp').textContent=creative()?'Creative':'♥ '+health+'/10';
   $('toolLabel').textContent=(ITEMS[activeItem()]||'')+' · '+qty(ARROW)+' arrows';
-  $('target').textContent=atExit()?'F · Return to Tideland':'';
+  $('target').textContent=nearTreasure()&&bossHits===requiredHits?(treasureClaimed?'Treasure claimed':'F or right-click · Open reward chest'):atExit()?'F · Return to Tideland':'';
   $('air').style.opacity='0';$('stamina').hidden=true;$('oxygen').hidden=true;$('minebar').hidden=true;
   hurtTime=Math.max(0,hurtTime-dt);$('hurt').style.opacity=String(Math.min(.8,hurtTime*1.8));
   $('quest').hidden=true;$('compass').hidden=true;
@@ -5112,7 +5253,7 @@ function tick(dt,realDt){
  $('quest').textContent=Math.hypot(player.x-portal.x,player.z-portal.z)<4?'F · Enter the Ember Gate':activeItem()===BOW?'Ember Gate · North of the starting clearing':lit?'Lighthouse restored':Math.hypot(player.x-tower.x,player.z-tower.z)<7?'F · Fit beacon lens':qty(23)?'Bring the lens to the striped tower':qty(21)?'Mine tideglass · '+qty(22)+'/3':qty(20)?'Gather stone for a stone pick':'Gather timber · E for recipes';
  const order=target?.id===B.campfire?cooking[blockKey(target)]:undefined;
  const fireHint=order===undefined?'':played>=order?' · Right-click to collect':' · Cooking '+Math.ceil(order-played)+'s';
- $('target').textContent=nearAnimal&&!(target&&(target.id===B.campfire||isDevice(target.id)))?(species[nearAnimal.type].name+(observed[nearAnimal.type]?(nearAnimal.type==='sheep'&&activeItem()===B.berries?' · G feed':''):' · G observe')):target?names[target.id]+fireHint+(world.protected(target.x,target.y,target.z)?' · Lighthouse':required(target.id)&&!canMine(target)?' · '+ITEMS[required(target.id)]:''):player.y<SEA+.4?'Swimming':'';
+ $('target').textContent=nearAnimal&&!(target&&(target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))?(species[nearAnimal.type].name+(observed[nearAnimal.type]?(nearAnimal.type==='sheep'&&activeItem()===B.berries?' · G feed':''):' · G observe')):target?names[target.id]+fireHint+(isDoor(target.id)?' · Right-click to use':isBed(target.id)?' · Right-click to rest':'')+(world.protected(target.x,target.y,target.z)?' · Lighthouse':required(target.id)&&!canMine(target)?' · '+ITEMS[required(target.id)]:''):player.y<SEA+.4?'Swimming':'';
 }
 let previous=0;
 function loop(t){
@@ -5133,7 +5274,7 @@ function loop(t){
   }
   if(perspective===2){cameraYaw+=Math.PI;cameraPitch=-cameraPitch;}
  }
- view.frame({realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===20}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
+ view.frame({realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
  requestAnimationFrame(loop);
 }
 try{view=createView(cv,world,low);refreshStart();requestAnimationFrame(loop);}catch(err){console.error(err);$('start').disabled=true;announce('3D graphics could not start. Open in a desktop browser with WebGL 2 enabled.',99999);}

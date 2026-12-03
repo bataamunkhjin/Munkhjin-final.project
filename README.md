@@ -38,6 +38,16 @@ The bronze door stands just north of the starting clearing. Craft a bow from two
 
 Select the bow, aim at Sauron or his dragon, and left-click to shoot. Shots travel through the air. Missed arrows return automatically. When the dragon starts charging its breath, select the shield and hold right-click. The shield blocks all fire damage while raised. Without it, a hit costs three health in Survival. Defeat Sauron by landing 20 arrow hits. You can use the return arch at any point by pressing F nearby. Landed hits and the victory state are saved on this browser.
 
+## Wooden door and bed
+
+Craft a wooden door from six planks. Place it on solid ground with two blocks of headroom. Right-click either half to open or close it. Mine either half to recover the entire door.
+
+Craft a bed from three planks and three leaf blocks. Place it with two clear floor blocks in the direction you face. Right-click it to set your respawn point. Right-click after sunset to sleep until dawn. If your bed is gone or blocked when you respawn, you return to the starting camp.
+
+## Sauron’s reward chest
+
+After the twentieth landed arrow, a chest appears near the center of the Ember Realm. Walk up to it, press F or right-click, and choose Take all. It contains eight tideglass, 64 stone bricks, 32 glass blocks, 12 lantern blocks, 48 arrows, 12 cooked meat, 32 planks, and a placeable Ember Trophy. A completed fight from an earlier save also unlocks this chest. The treasure can be collected once per world.
+
 ## The beacon
 
 Turn timber into planks. Make a wood pick from four planks. Mine three stone and combine them with two more planks to make a stone pick. Look west of the starting clearing for the walk-in quarry. Collect three tideglass and combine them with four planks. Cross to the striped lighthouse and press F near its base. The beacon stays lit and free building continues. A full crafting route needs three timber, three stone, and three tideglass.
