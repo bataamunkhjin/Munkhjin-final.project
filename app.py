@@ -12,38 +12,38 @@ st.markdown(
 )
 
 game = Path(__file__).with_name("game.html").read_text(encoding="utf-8")
+
 mount_game = st.components.v2.component(
     "dragoncraft_game",
     html='<div id="game-container"></div>',
-    css="iframe { display:block; width:100%; height:780px; border:0; }",
     js="""
     export default function({parentElement, data}) {
-      const container = parentElement.querySelector('#game-container');
-      if (container.firstChild) return;
+      const host = parentElement.querySelector('#game-container');
+      if (host.dragoncraftCleanup) return host.dragoncraftCleanup;
 
-      const frame = document.createElement('iframe');
-      frame.title = 'DragonCraft';
-      frame.allowFullscreen = true;
-      frame.sandbox = 'allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox';
-      const standalone = URL.createObjectURL(new Blob([data.game], {type: 'text/html;charset=utf-8'}));
-      let observer;
-      frame.addEventListener('load', () => {
-        const game = frame.contentDocument.querySelector('#app');
-        if (!game) return;
-        const openGame = game.querySelector('#openGame');
-        openGame.href = standalone;
-        openGame.hidden = false;
-        observer = new ResizeObserver(() => {
-          if (!frame.contentDocument.fullscreenElement &&
-              !game.classList.contains('expanded')) {
-            frame.style.height = Math.ceil(game.getBoundingClientRect().height) + 'px';
-          }
-        });
-        observer.observe(game);
-      });
-      frame.srcdoc = data.game;
-      container.appendChild(frame);
-      return () => { observer?.disconnect(); URL.revokeObjectURL(standalone); frame.remove(); };
+      // The game source is the bundled file shipped with this app.
+      // A shadow root isolates the game styles without adding a browsing context.
+      const page = new DOMParser().parseFromString(data.game, 'text/html');
+      const root = host.shadowRoot || host.attachShadow({mode: 'open'});
+      const style = page.querySelector('style');
+      const game = page.querySelector('#app');
+      const source = page.querySelector('script');
+      const script = document.createElement('script');
+      const lifecycle = new AbortController();
+      script.dragoncraftLifecycle = lifecycle;
+      script.dragoncraftRoot = root;
+      script.textContent = source.textContent;
+
+      host.dragoncraftCleanup = () => {
+        lifecycle.abort();
+        root.replaceChildren();
+        delete host.dragoncraftCleanup;
+      };
+
+      root.append(style, game);
+      document.head.appendChild(script);
+      script.remove();
+      return host.dragoncraftCleanup;
     }
     """,
 )

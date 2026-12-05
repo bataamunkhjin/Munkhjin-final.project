@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DragonCraft</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#182826;color:#f5f2da;font-family:system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe194;outline-offset:3px}
-#app{width:100%;max-width:1440px;margin:auto;background:#172e29;border:1px solid #42544a;--ink:#19372e;--paper:#edead7;--lime:#d1e68b;--line:#667467;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+#app{color:#f5f2da;font-family:system-ui,Arial,sans-serif;width:100%;max-width:1440px;margin:auto;background:#172e29;border:1px solid #42544a;--ink:#19372e;--paper:#edead7;--lime:#d1e68b;--line:#667467;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
 header,footer{display:flex;align-items:center;padding:0 18px;gap:12px;background:#172b26;font-family:var(--mono)}header{height:48px;border-bottom:1px solid #627367}.brand{font:900 20px Georgia,serif;letter-spacing:-.8px}.topspacer{flex:1}.icon{width:23px;height:27px;image-rendering:pixelated}.quiet{color:#c1cdc0;background:transparent;border:1px solid #627467;border-radius:4px;padding:5px 10px;font:12px var(--mono)}#stage{height:clamp(440px,67vw,660px);position:relative;isolation:isolate;background:#9ac8c8;overflow:hidden}#view{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}#shade{pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#0c211bdc,#16342f6b 43%,transparent 72%),linear-gradient(0deg,#1a322b7a,transparent 28%)}#menu{position:absolute;bottom:9%;left:6%;width:min(475px,84%)}h1{font:italic 900 clamp(64px,10.6vw,142px)/.96 Georgia,serif;letter-spacing:-.075em;margin:0 0 14px -6px;color:#fffae4;text-shadow:0 3px #394c41}p{margin:0}#menu>p{font-size:clamp(15px,1.8vw,19px);line-height:1.45;max-width:32ch;color:#fcf5df}.entry{margin:25px 0 12px;display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.action{background:var(--lime);border:1px solid #edffc5;border-bottom:3px solid #97ad68;border-radius:4px;color:#243c26;font-weight:750;padding:11px 18px}.quiet.light{background:#203a31dc;color:#f8f4df;border-color:#adc2ad}.seedrow{font:12px var(--mono);display:flex;align-items:center;gap:8px;color:#e7ead8;flex-wrap:wrap}.seedrow input,.seedrow select{background:#19382da8;color:#f3f3da;border:1px solid #95a591;border-radius:3px;padding:5px 6px;width:103px}.seedrow select{width:100px;background:#264438}
 footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;padding-block:7px}kbd{font:inherit;font-weight:700;color:#f3eed1}
 #hud{position:absolute;inset:0;pointer-events:none;font:12px var(--mono);text-shadow:1px 1px #203128}.plate{background:#142a24e8;border:1px solid #7c8c73;border-radius:4px;padding:8px 11px}.status{position:absolute;left:15px;top:14px;display:flex;gap:10px;align-items:center}.status strong{color:#f8aa88}.quest{position:absolute;right:15px;top:14px;max-width:46%;color:#f1f1dc}.cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;line-height:1}.bottom{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);text-align:center;max-width:98%;width:max-content}#target{background:#172d27b0;padding:3px 7px;border-radius:3px;display:inline-block;min-height:18px}#slots{display:flex;justify-content:center;gap:4px;margin-top:6px}.slot{position:relative;width:52px;height:48px;background:#192b24e6;border:1px solid #748274;border-bottom:3px solid #344a3a;border-radius:4px;color:#fffce8;pointer-events:auto}.slot.sel{border-color:#d8ed93;box-shadow:0 0 0 1px #d8ed93}.slot span{position:absolute;left:3px;top:2px;font:9px var(--mono);opacity:.8}.slot b{position:absolute;right:4px;bottom:1px;font:11px var(--mono)}.itemIcon{width:30px;height:30px;image-rendering:pixelated;vertical-align:middle}#toolLabel{font-size:11px;padding-top:5px}#toast{position:absolute;top:19%;left:50%;transform:translateX(-50%);width:max-content;max-width:85%;text-align:center;background:#203b30ee;color:#fff6c9;border:1px solid #9fb183;padding:7px 12px;border-radius:4px;font:13px var(--mono);pointer-events:none}#modal{position:absolute;inset:0;display:grid;place-items:center;background:#142b24a3;padding:10px;z-index:3}.panel{position:relative;width:min(590px,97%);max-height:95%;overflow:auto;background:var(--paper);color:var(--ink);padding:24px;border:1px solid #f9f5df;box-shadow:5px 7px #14282079;border-radius:5px}.panel h2{font:italic 700 37px/.98 Georgia,serif;letter-spacing:-2px;margin:0 0 13px}.panel p{line-height:1.45;font-size:14px}.panel small{font:11px var(--mono);color:#526657}.panel button{border:1px solid #8d9d87;color:var(--ink);border-radius:4px;padding:7px 10px}.panel button:disabled{opacity:.58;cursor:default}.panel .close{position:absolute;right:12px;top:11px}.rows{display:grid;gap:6px;margin:13px 0}.recipe{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#dce0ca;padding:6px 8px;border-radius:4px}.recipe b{display:block;font-size:14px}.bag{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.bag span,.bag button{font:11px var(--mono);padding:5px;background:#f8f5e2;border:1px solid #acb4a2;border-radius:4px}.panel h3{font:700 15px var(--mono);margin:15px 0 4px}.panel .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.panel .actions .action{background:#c9de8e;font-weight:700}#minebar{height:3px;background:#edf3a7;position:absolute;top:calc(50% + 15px);left:calc(50% - 18px);width:36px;transform-origin:left}[hidden]{display:none!important}
@@ -14,8 +14,8 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 #stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}#openGame{text-decoration:none}#openGame:focus-visible{outline:3px solid #ffe194;outline-offset:3px}#bossHud{position:absolute;top:16px;left:50%;width:min(48%,370px);transform:translateX(-50%);text-align:center;color:#ffdfb6}#bossHud b{font-family:Georgia,serif}#bossHits{float:right;color:#fff1cf}#bossMeter{display:block;width:100%;height:9px;margin:6px 0;accent-color:#ed9b65}#bossCall{min-height:14px;font-size:11px}.fireWarning{color:#ffbd75;font-weight:700}@media(max-width:700px){#bossHud{top:58px;width:min(75%,320px)}}
 #raisedShield{position:absolute;width:clamp(125px,24%,250px);height:clamp(145px,37%,255px);right:13%;bottom:12%;clip-path:polygon(8% 4%,50% 0,92% 4%,88% 68%,50% 100%,12% 68%);background:linear-gradient(90deg,#45334b 0 8%,transparent 8% 91%,#45334b 91%),repeating-linear-gradient(90deg,#94634c 0 16%,#82543f 16% 18%,#ab7655 18% 34%);box-shadow:inset 0 14px #49384a;opacity:.96}#raisedShield:after{content:"";position:absolute;inset:38% 39% 42%;background:#dbac77;box-shadow:inset 0 0 0 4px #775251}.loot{list-style:none;padding:0;margin:10px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.loot li{display:flex;align-items:center;gap:6px;background:#dce0ca;padding:5px 7px;border-radius:4px;font-size:12px}.loot li strong{margin-left:auto}@media(max-width:440px){.loot{grid-template-columns:1fr}.loot li .itemIcon{width:20px;height:20px}}#savedWorlds{margin-top:12px}#worldPicker{width:min(225px,65%)}#continueWorld{white-space:nowrap}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">DragonCraft</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
 <div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>DragonCraft</h1><p>Your ship wrecked yesterday. Survive the island, restore its lighthouse, and signal a ship to come for you.</p><div class="entry"><button class="action" id="start">New World</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div><div id="savedWorlds" class="seedrow" hidden><label for="worldPicker">Saved world</label><select id="worldPicker"></select><button id="continueWorld" class="quiet light">Continue World</button></div></section>
-<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><button id="playHere" class="action">Play here with drag-to-look</button><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
-<footer><span><kbd>WASD</kbd> move</span><span><kbd id="lookControl">Mouse</kbd> look</span><button id="lookRetry" class="quiet" hidden>Retry mouse capture</button><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
+<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
+<footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
 <script>/*
 The MIT License
 
@@ -4551,7 +4551,7 @@ function createView(canvas,world,low){
   }
   beam.visible=lit;lantern.rotation.y=lit?time*.73:.42;lens.visible=lit;core.scale.set(lit?1.45:1.12,1.65,lit?1.45:1.12);creatures(mobs,time);animalMat.color.setScalar(1-n*.55);drawFauna(fauna,eye,time,n);for(const mat of mats.values()){mat.userData.base??=mat.color.clone();mat.color.copy(mat.userData.base).multiplyScalar(1-n*.55);}renderer.render(scene,cam);
  }
- return {frame,replaceWorld(next){
+ return {frame,dispose(){renderer.dispose();renderer.forceContextLoss();},replaceWorld(next){
   for(const m of chunks.values()){scene.remove(m);m.geometry.dispose();}chunks.clear();clearFauna();for(const g of mechanismModels.values())scene.remove(g);mechanismModels.clear();mechanismKeys=null;for(const g of lightMeshes.values())scene.remove(g);lightMeshes.clear();world=next;water.material.uniforms.coast.value.dispose();water.material.uniforms.coast.value=shoreTexture();lastX=lastZ=-99;
  },quality:v=>{low=v;}};
 }
@@ -4811,7 +4811,13 @@ function respawnAtBed(){
  camp();
 }
 
-const $=s=>document.getElementById(s),cv=$('view');
+const script=document.currentScript;
+const gameRoot=script?.dragoncraftRoot??document;
+const lifecycle=script?.dragoncraftLifecycle??new AbortController();
+const $=id=>gameRoot.getElementById(id),cv=$('view');
+const hasMouse=()=>gameRoot.pointerLockElement===cv||document.pointerLockElement===cv;
+const hasFullscreen=()=>gameRoot.fullscreenElement===$('app')||document.fullscreenElement===$('app');
+function listen(target,type,handler){target.addEventListener(type,handler,{signal:lifecycle.signal});}
 const ITEMS={...Object.fromEntries(names.map((v,i)=>[i,v])),20:'Wood pick',21:'Stone pick',22:'Tideglass',23:'Beacon lens',24:'Hand',[RAW_MEAT]:'Raw meat',[COOKED_MEAT]:'Cooked meat',[STONE_BLADE]:'Stone blade',[BOW]:'Bow',[ARROW]:'Arrow',[SHIELD]:'Shield',[RING]:'Sauron’s ring'};
 const icons={},colors=['','#85ad62','#a27452','#96a0a0','#ead3a3','#986c48','#668958','#c19664','#75c8c1','#9ca7a6','#e7d9bc','#c57966','#a8d6cb','#be756a'];
 const buildColors={[B.tile]:'#bd755e',[B.cutStone]:'#dbc59c',[B.gate]:'#9e724b',[B.lamp]:'#e6bd70',[B.lever]:'#899282',[B.door]:'#ab7853',[B.bed]:'#bb6963',[B.trophy]:'#dfa352'};
@@ -4874,7 +4880,7 @@ let yaw=-2.54,pitch=-.1,vy=0,grounded=false,elapsed=0,autosave=0,spawnTimer=0,hi
 const player={x:68.5,y:18.002,z:94.5};let target=null,activeSave='',statusNotice='';
 const creative=()=>mode==='Creative',qty=id=>inv[id]||0;
 let fauna=seedFauna(world),observed={},nearAnimal=null,hurtTime=0,fullPending=false,stamina=100,winded=false;
-let wrapperRestore=null;
+
 let cooking={}, hunted={};
 function animalIcon(kind){
  const key='fauna-'+kind;if(icons[key])return icons[key];
@@ -4904,31 +4910,19 @@ function observe(){
  announce(species[a.type].name+' · Recorded');
 }
 function fullscreenState(){
- const on=!!document.fullscreenElement||$('app').classList.contains('expanded');
+ const on=hasFullscreen()||$('app').classList.contains('expanded');
  $('full').textContent=on?'Exit fullscreen':'Fullscreen';$('full').setAttribute('aria-pressed',String(on));
 }
 function exitExpanded(){
- $('app').classList.remove('expanded');
- if(wrapperRestore){wrapperRestore();wrapperRestore=null;}fullscreenState();
+ $('app').classList.remove('expanded');fullscreenState();
 }
 function fitWindow(){
- // If the browser blocks native fullscreen on a Streamlit iframe, fit its host tab.
- if(window!==window.parent){
-  try{
-   const frame=window.frameElement,doc=frame.ownerDocument;
-   const style=doc.createElement('style');const chain=[];
-   for(let el=frame.parentElement;el&&el!==doc.documentElement;el=el.parentElement){el.classList.add('tideland-filled-host');chain.push(el);}
-   frame.classList.add('tideland-filled-frame');
-   style.textContent='.tideland-filled-host{overflow:visible!important;transform:none!important;filter:none!important;contain:none!important;isolation:auto!important;z-index:2147483646!important;}iframe.tideland-filled-frame{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;z-index:2147483647!important;background:#182826}';
-   doc.head.appendChild(style);wrapperRestore=()=>{frame.classList.remove('tideland-filled-frame');chain.forEach(el=>el.classList.remove('tideland-filled-host'));style.remove();};
-  }catch{announce('Embedded view expanded. Open game.html directly for browser fullscreen.',5);}
- }
  $('app').classList.add('expanded');fullscreenState();
 }
 async function fullscreen(){
  if(fullPending)return;fullPending=true;
  try{
-  if(document.fullscreenElement){await document.exitFullscreen();return;}
+  if(hasFullscreen()){await document.exitFullscreen();return;}
   if($('app').classList.contains('expanded')){exitExpanded();return;}
   if(document.fullscreenEnabled&&$('app').requestFullscreen){
    try{await $('app').requestFullscreen();fullscreenState();return;}catch{}
@@ -4936,7 +4930,7 @@ async function fullscreen(){
   fitWindow();
  }finally{fullPending=false;}
 }
-document.addEventListener('fullscreenchange',fullscreenState);
+listen(document,'fullscreenchange',fullscreenState);
 $('full').onclick=fullscreen;
 
 const legacyWorldPrefix='tideland-world-v1/';
@@ -5025,23 +5019,7 @@ try{
  if(Number.isFinite(saved.speed))cameraPrefs.speed=Math.max(0,Math.min(200,saved.speed));
 }catch{}
 function storeCamera(){try{localStorage.setItem('tideland-mouselook-v2',JSON.stringify(cameraPrefs));}catch{}}
-let captureTimer=0, freeLook=false, drag=null;
-const lookHoldMs=175;
-function canPlay(){return freeLook||document.pointerLockElement===cv;}
-function stopDrag(){
- if(drag)clearTimeout(drag.timer);
- drag=null;holding=false;mineTime=0;
-}
-function showCameraMode(){
- $('lookControl').textContent=freeLook?'Left-drag':'Mouse';
- $('lookRetry').hidden=!freeLook||state!=='play';
-}
-function useDragLook(){
- finishCaptureRequest();
- freeLook=true;$('capture').hidden=true;
- showCameraMode();cv.focus();
- announce('Drag to look · Hold left-click still to mine · Right-click to use',5);
-}
+let captureTimer=0;
 function finishCaptureRequest(){
  clearTimeout(captureTimer);
  captureRequest=false;
@@ -5050,31 +5028,31 @@ function finishCaptureRequest(){
 function lockFailed(){
  if(!captureRequest)return;
  finishCaptureRequest();
- if(state!=='play'||modal||document.pointerLockElement===cv)return;
- useDragLook();
-}
-function grab(force=false){
- if(document.pointerLockElement===cv){cv.focus();return;}
- if(freeLook&&!force){showCameraMode();cv.focus();return;}
- if(captureRequest)return;
- if(typeof cv.requestPointerLock!=='function'){useDragLook();return;}
- captureRequest=true;
+ if(state!=='play'||modal||hasMouse())return;
  $('capture').hidden=false;
- $('captureStatus').textContent='You can also play here with drag-to-look.';
- captureTimer=setTimeout(lockFailed,900);
+ $('captureStatus').textContent='Mouse capture was blocked by the browser. Click to retry.';
+}
+function grab(){
+ if(hasMouse()){cv.focus();return;}
+ if(captureRequest)return;
+ $('capture').hidden=false;
+ $('captureStatus').textContent='Esc releases the cursor.';
+ captureRequest=true;
+ $('captureClick').textContent='Capturing mouse…';
+ captureTimer=setTimeout(lockFailed,1700);
  try{
+  // Request standard pointer lock directly during the click. This avoids a second
+  // request after a rejected raw-input request has used the browser's gesture.
   const request=cv.requestPointerLock();
   request?.catch(lockFailed);
  }catch{lockFailed();}
 }
-$('captureClick').onclick=()=>grab(true);
-$('playHere').onclick=useDragLook;
-$('lookRetry').onclick=()=>grab(true);
+$('captureClick').onclick=grab;
 function release(){
  $('raisedShield').hidden=true;
- stopDrag();guardHeld=false;keys.clear();sprintTap=false;$('capture').hidden=true;
+ holding=false;guardHeld=false;keys.clear();sprintTap=false;$('capture').hidden=true;
  finishCaptureRequest();
- if(document.pointerLockElement===cv){unlockQuiet=true;document.exitPointerLock();}
+ if(hasMouse()){unlockQuiet=true;document.exitPointerLock();}
 }
 function rebuildLights(){
  lights.clear();
@@ -5107,7 +5085,7 @@ function guide(){panel('guide',xBtn+'<h2>Field guide</h2><p>Your ship wrecked ye
  ['After sunset','Zombies roam the islands. Aim and left-click to fight. A stone blade hits harder.']
  ].map(([a,b])=>'<div><b>'+a+'</b><p>'+b+'</p></div>').join('')+'</div><button class="action" data-act="close">Return</button>');}
 function controls(){
- panel('help',xBtn+'<h2>Controls</h2><p>Move the mouse to look when captured. In drag mode, hold the left button and drag to turn, tap to attack or shoot, and hold still to mine. Right-click uses items or raises the shield. Esc pauses.</p><div class="camSettings"><label>Mouse sensitivity <input id="camSpeed" type="range" min="0" max="200" step="5"><output id="camRead"></output></label><button data-act="resetLook">Reset to 100%</button></div><div class="rows"><p><b>WASD</b> move · <b>Space</b> jump or swim · <b>Ctrl or double-tap W</b> sprint · <b>Shift</b> sneak</p><p><b>Left click</b> mine or attack · <b>Right click</b> place or use · <b>1–9 or scroll</b> select · <b>E</b> inventory</p><p><b>F5</b> change perspective · <b>F11 or V</b> fullscreen · <b>G / J</b> observe wildlife / journal</p><p>In Creative, double-tap Space to toggle flight. Hold Space to rise and Shift to descend.</p></div><button class="action" data-act="close">Return</button>');
+ panel('help',xBtn+'<h2>Controls</h2><p>Move the mouse to look. The crosshair stays in the center. Press Esc to release the mouse and pause.</p><div class="camSettings"><label>Mouse sensitivity <input id="camSpeed" type="range" min="0" max="200" step="5"><output id="camRead"></output></label><button data-act="resetLook">Reset to 100%</button></div><div class="rows"><p><b>WASD</b> move · <b>Space</b> jump or swim · <b>Ctrl or double-tap W</b> sprint · <b>Shift</b> sneak</p><p><b>Left click</b> mine or attack · <b>Right click</b> place or use · <b>1–9 or scroll</b> select · <b>E</b> inventory</p><p><b>F5</b> change perspective · <b>F11 or V</b> fullscreen · <b>G / J</b> observe wildlife / journal</p><p>In Creative, double-tap Space to toggle flight. Hold Space to rise and Shift to descend.</p></div><button class="action" data-act="close">Return</button>');
  $('camSpeed').value=cameraPrefs.speed;$('camRead').textContent=cameraPrefs.speed+'%';
  $('camSpeed').oninput=e=>{cameraPrefs.speed=Number(e.target.value);$('camRead').textContent=cameraPrefs.speed+'%';storeCamera();};
 }
@@ -5142,7 +5120,7 @@ function applyPackAction(action,id){
  $('packStatus').textContent=action==='craft'?'Crafted '+ITEMS[id]:'Equipped '+ITEMS[id]+' · Back to island to continue';
 }
 function pause(){if(modal||state!=='play')return;save();panel('pause',xBtn+'<h2>Camp break</h2><p>'+statusNotice+'. Your island will be here when you return.</p><div class="actions"><button class="action" data-act="close">Resume</button><button data-act="controls">Controls</button><button data-act="guide">Field guide</button><button data-act="journal">Wildlife journal</button><button data-act="menu">World menu</button></div>');}
-function worldMenu(){save();release();activeSave='';modal='';state='menu';showCameraMode();$('hud').hidden=true;$('shade').hidden=$('menu').hidden=false;$('modal').hidden=true;refreshStart();}
+function worldMenu(){save();release();activeSave='';modal='';state='menu';$('hud').hidden=true;$('shade').hidden=$('menu').hidden=false;$('modal').hidden=true;refreshStart();}
 function refreshStart(){
  worldChoices=listWorlds();
  const select=$('worldPicker');select.replaceChildren();
@@ -5397,14 +5375,16 @@ function inventoryUI(){
  $('toolLabel').textContent=ITEMS[activeItem()];
 }
 $('slots').onclick=e=>{const b=e.target.closest('button');if(b){select(+b.dataset.slot);cv.focus();}};
-window.addEventListener('keydown',e=>{
+listen(window,'keydown',e=>{
+ const origin=e.composedPath()[0];
+ if(!hasMouse()&&(!origin||!$('app').contains(origin)))return;
  if(e.code==='Escape'&&$('app').classList.contains('expanded')){e.preventDefault();exitExpanded();return;}
- if((e.code==='KeyV'||e.code==='F11')&&!e.repeat&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();fullscreen();return;}
+ if((e.code==='KeyV'||e.code==='F11')&&!e.repeat&&!['INPUT','SELECT'].includes(origin?.tagName)){e.preventDefault();fullscreen();return;}
  if(state!=='play')return;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code)&&!modal)e.preventDefault();
  if(e.repeat)return;
  if(modal){if((e.code==='Escape'||e.code==='KeyE'||(modal==='journal'&&e.code==='KeyJ'))&&!['won','dead'].includes(modal))close();return;}
  if(e.code==='Escape'){pause();return;}if(e.code==='F5'){e.preventDefault();if(encounter)return;perspective=(perspective+1)%3;return;}if(e.code==='KeyE'){pack();return;}if(e.code==='KeyJ'){journal();return;}if(e.code==='KeyG'){observe();return;}if(e.code==='KeyF'){use();return;}
- if(!canPlay()||captureRequest)return;
+ if(!hasMouse())return;
  if(e.code==='Space'&&creative()&&!encounter){
   const now=performance.now();
   if(now-lastJump<330){flying=!flying;vy=0;lastJump=-Infinity;}
@@ -5416,86 +5396,52 @@ window.addEventListener('keydown',e=>{
  if(/^Digit[1-9]$/.test(e.code))select(+e.code.slice(-1)-1);
  keys.add(e.code);
 });
-window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='KeyW')sprintTap=false;});
-function lookBy(dx,dy,dragging=false){
- if(!Number.isFinite(dx+dy))return;
- const speed=Math.pow(.2+.6*cameraPrefs.speed/200,3)*8*.15*Math.PI/180*(dragging?2.7:1);
- yaw-=dx*speed;
- pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch-dy*speed));
-}
-document.addEventListener('mousemove',e=>{
- if(state!=='play'||modal||captureRequest)return;
- if(document.pointerLockElement===cv){
-  if(skipDelta){skipDelta=false;return;}
-  lookBy(e.movementX,e.movementY);return;
- }
- if(!freeLook||!drag)return;
- if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
- drag.moved=true;clearTimeout(drag.timer);holding=false;mineTime=0;
- lookBy(e.clientX-drag.x,e.clientY-drag.y,true);
- drag.x=e.clientX;drag.y=e.clientY;
+listen(window,'keyup',e=>{keys.delete(e.code);if(e.code==='KeyW')sprintTap=false;});
+listen(document,'mousemove',e=>{
+ if(state!=='play'||modal||!hasMouse())return;
+ if(skipDelta){skipDelta=false;return;}
+ const speed=Math.pow(.2+.6*cameraPrefs.speed/200,3)*8*.15*Math.PI/180;
+ yaw-=e.movementX*speed;
+ pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch-e.movementY*speed));
 });
-function leftAction(){
- if(encounter){if(activeItem()===BOW)shoot();return;}
+cv.addEventListener('mousedown',e=>{
+ if(state!=='play'||modal)return;e.preventDefault();
+ if(!hasMouse()){grab();return;}
+ if(encounter){
+  if(e.button===2){
+   if(nearTreasure()&&bossHits===requiredHits){openSpoils();return;}
+   guardHeld=activeItem()===SHIELD&&qty(SHIELD)>0;
+  }
+  if(e.button===0&&activeItem()===BOW)shoot();
+  return;
+ }
  target=aim();
+ if(e.button===2){
+  if([B.berries,RAW_MEAT,COOKED_MEAT].includes(activeItem())||target&&(world.protected(target.x,target.y,target.z)||target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))use(target);
+  else place();
+  return;
+ }
+ if(e.button!==0)return;
  if(activeItem()===BOW){shoot();return;}
  if(attack())return;
  holding=true;mineTime=0;
  if(target&&!canMine(target))announce(world.protected(target.x,target.y,target.z)?'Lighthouse masonry':target.id===B.bedrock?'Bedrock':ITEMS[required(target.id)]+' needed');
-}
-function rightAction(){
- if(encounter){
-  if(nearTreasure()&&bossHits===requiredHits){openSpoils();return;}
-  guardHeld=activeItem()===SHIELD&&qty(SHIELD)>0;
-  return;
- }
- target=aim();
- if([B.berries,RAW_MEAT,COOKED_MEAT].includes(activeItem())||target&&(world.protected(target.x,target.y,target.z)||target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))use(target);
- else place();
-}
-cv.addEventListener('pointerdown',e=>{
- if(freeLook&&!captureRequest&&state==='play'&&!modal&&e.button===0){
-  try{cv.setPointerCapture(e.pointerId);}catch{}
- }
 });
-cv.addEventListener('pointercancel',stopDrag);
-cv.addEventListener('mousedown',e=>{
- if(state!=='play'||modal||captureRequest)return;
- e.preventDefault();
- if(!canPlay()){grab();return;}
- if(freeLook)cv.focus();
- if(e.button===2){rightAction();return;}
- if(e.button!==0)return;
- if(document.pointerLockElement===cv){leftAction();return;}
- stopDrag();
- const press={x:e.clientX,y:e.clientY,moved:false,acted:false};
- drag=press;
- if(!encounter&&activeItem()!==BOW)press.timer=setTimeout(()=>{
-  if(drag===press&&!press.moved&&!modal){
-   press.acted=true;leftAction();
-  }
- },lookHoldMs);
-});
-window.addEventListener('mouseup',e=>{
- if(e.button===2)guardHeld=false;
- if(e.button!==0)return;
- if(drag&&!drag.moved&&!drag.acted&&state==='play'&&!modal&&!captureRequest)leftAction();
- stopDrag();
-});
+listen(window,'mouseup',e=>{if(e.button===2)guardHeld=false;if(e.button===0){holding=false;mineTime=0;}});
 // Keep HUD state in sync when returning through the portal.
 cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{if(state==='play'&&!modal){e.preventDefault();select(chosen+Math.sign(e.deltaY));}},{passive:false});
-document.addEventListener('pointerlockchange',()=>{
+listen(document,'pointerlockchange',()=>{
  finishCaptureRequest();
- if(document.pointerLockElement===cv){
+ if(hasMouse()){
   if(modal||state!=='play'){release();return;}
-  stopDrag();freeLook=false;skipDelta=true;$('capture').hidden=true;showCameraMode();cv.focus();return;
+  skipDelta=true;$('capture').hidden=true;cv.focus();return;
  }
  if(unlockQuiet){unlockQuiet=false;return;}
- if(!modal&&!freeLook)pause();
+ if(!modal)pause();
 });
-document.addEventListener('pointerlockerror',lockFailed);
-window.addEventListener('blur',()=>{keys.clear();stopDrag();guardHeld=false;if(state==='play'&&!modal&&!captureRequest&&canPlay())pause();});
-window.addEventListener('pagehide',save);
+listen(document,'pointerlockerror',lockFailed);
+listen(window,'blur',()=>{keys.clear();holding=false;guardHeld=false;if(state==='play'&&!modal&&hasMouse())pause();});
+listen(window,'pagehide',save);
 function tick(dt,realDt){
  move(dt);if(modal)return;
  if(encounter){
@@ -5540,11 +5486,12 @@ function tick(dt,realDt){
 }
 let previous=0;
 function loop(t){
+ if(lifecycle.signal.aborted)return;
  const wallDt=Math.min(.12,Math.max(0,(t-previous)/1000));const dt=Math.min(.04,wallDt);previous=t;elapsed+=dt;
- if(state==='play'&&!modal&&!captureRequest&&canPlay())tick(dt,wallDt);
+ if(state==='play'&&!modal&&hasMouse())tick(dt,wallDt);
  if(!$('toast').hidden&&t>toastUntil)$('toast').hidden=true;
  const menu=state==='menu';
- if(menu||!encounter&&!modal&&!captureRequest&&canPlay())tickFauna(fauna,world,player,dt,elapsed);
+ if(menu||!encounter&&!modal&&hasMouse())tickFauna(fauna,world,player,dt,elapsed);
  if(menu){$('hurt').style.opacity='0';$('air').style.opacity='0';}
  const eye=menu?{x:72+Math.sin(elapsed*.035)*1.5,y:28.2,z:107}:{x:player.x,y:player.y+eyeHeight(),z:player.z};
  let camera=eye, cameraYaw=menu?-.32:yaw, cameraPitch=menu?-.13:pitch;
@@ -5560,6 +5507,9 @@ function loop(t){
  view.frame({rescue:menu?null:rescueProgress(),islandBolts:encounter?[]:projectiles,realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
  requestAnimationFrame(loop);
 }
+lifecycle.signal.addEventListener('abort',()=>{
+ save();release();view?.dispose();
+},{once:true});
 try{view=createView(cv,world,low);refreshStart();requestAnimationFrame(loop);}catch(err){console.error(err);$('start').disabled=true;announce('3D graphics could not start. Open in a desktop browser with WebGL 2 enabled.',99999);}
 
 })();</script></body></html>

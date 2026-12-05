@@ -14,7 +14,7 @@ Extract the ZIP and open **game.html** in a desktop browser with WebGL 2 enabled
 
 Choose a seed and mode, then click **New World** to create a separate save. You can use the same seed to play the same terrain from scratch. To return to any world saved on this browser at this address, select it under **Saved world** and click **Continue World**. An older save appears as **Original world**.
 
-Enter a world to start playing. If mouse capture is blocked, drag-to-look starts automatically in the same tab. Hold the left button and drag to turn, tap to attack or shoot, or hold the button still to mine. Right-click places blocks, uses items, or raises your shield. **Esc** pauses. **Retry mouse capture** switches to captured mouse-look if your browser allows it. The default sensitivity is 100% and you can adjust it in Controls.
+Click **New World → Get up** or **Continue World** to capture the mouse. Move the mouse or slide a finger on the touchpad to look. Press Escape to pause and release the cursor. Click Resume to recapture. This version loads directly in the Streamlit page. If Chrome still denies capture, click **Click to capture mouse** to retry. Adjust sensitivity under Controls.
 
 WASD moves, Space jumps or swims, Ctrl or double-tap W sprints, and Shift sneaks. Left-click mines or attacks. Right-click places or uses the selected item. E opens the inventory and crafting. Select from nine slots using 1–9 or the mouse wheel. F5 cycles the three views and F11 or V toggles fullscreen. In Creative, double-tap Space to toggle flight, then hold Space or Shift to rise or descend. G and J open up wildlife observation and the journal. F retains its lighthouse and berry shortcut.
 
