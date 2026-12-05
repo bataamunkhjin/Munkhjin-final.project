@@ -14,8 +14,8 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 #stamina{display:block;width:100%;height:4px;margin-top:3px;accent-color:#86cbca;border:0;background:#314642}#stamina::-webkit-progress-bar{background:#314642}#stamina::-webkit-progress-value{background:#89c9c4}.camSettings{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;padding:10px;background:#dae1ca;font:12px var(--mono);border:1px solid #a4b294;border-radius:4px}.camSettings label{display:flex;align-items:center;gap:6px}.camSettings select{border:1px solid #84967e;background:#f4f3e5;color:#19372e;font:12px var(--mono);padding:4px}.camSettings input{width:95px;accent-color:#426447}.cross{line-height:1;text-shadow:1px 1px 0 #23362d,-1px -1px 0 #23362d}#view{cursor:crosshair}#hud .cross{pointer-events:none}#capture{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#142b2499;text-align:center}#capture p{font:12px var(--mono);padding:0 10px}#oxygen{display:block;width:100%;height:5px;margin-top:3px;accent-color:#82d8f0}.slot{width:clamp(29px,8vw,52px)}#openGame{text-decoration:none}#openGame:focus-visible{outline:3px solid #ffe194;outline-offset:3px}#bossHud{position:absolute;top:16px;left:50%;width:min(48%,370px);transform:translateX(-50%);text-align:center;color:#ffdfb6}#bossHud b{font-family:Georgia,serif}#bossHits{float:right;color:#fff1cf}#bossMeter{display:block;width:100%;height:9px;margin:6px 0;accent-color:#ed9b65}#bossCall{min-height:14px;font-size:11px}.fireWarning{color:#ffbd75;font-weight:700}@media(max-width:700px){#bossHud{top:58px;width:min(75%,320px)}}
 #raisedShield{position:absolute;width:clamp(125px,24%,250px);height:clamp(145px,37%,255px);right:13%;bottom:12%;clip-path:polygon(8% 4%,50% 0,92% 4%,88% 68%,50% 100%,12% 68%);background:linear-gradient(90deg,#45334b 0 8%,transparent 8% 91%,#45334b 91%),repeating-linear-gradient(90deg,#94634c 0 16%,#82543f 16% 18%,#ab7655 18% 34%);box-shadow:inset 0 14px #49384a;opacity:.96}#raisedShield:after{content:"";position:absolute;inset:38% 39% 42%;background:#dbac77;box-shadow:inset 0 0 0 4px #775251}.loot{list-style:none;padding:0;margin:10px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.loot li{display:flex;align-items:center;gap:6px;background:#dce0ca;padding:5px 7px;border-radius:4px;font-size:12px}.loot li strong{margin-left:auto}@media(max-width:440px){.loot{grid-template-columns:1fr}.loot li .itemIcon{width:20px;height:20px}}#savedWorlds{margin-top:12px}#worldPicker{width:min(225px,65%)}#continueWorld{white-space:nowrap}</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">DragonCraft</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
 <div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>DragonCraft</h1><p>Your ship wrecked yesterday. Survive the island, restore its lighthouse, and signal a ship to come for you.</p><div class="entry"><button class="action" id="start">New World</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div><div id="savedWorlds" class="seedrow" hidden><label for="worldPicker">Saved world</label><select id="worldPicker"></select><button id="continueWorld" class="quiet light">Continue World</button></div></section>
-<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
-<footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
+<div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p><button id="playHere" class="action">Play here with drag-to-look</button><a id="openGame" class="quiet light" target="_blank" rel="noopener" hidden>Open game in a new tab</a></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
+<footer><span><kbd>WASD</kbd> move</span><span><kbd id="lookControl">Mouse</kbd> look</span><button id="lookRetry" class="quiet" hidden>Retry mouse capture</button><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
 <script>/*
 The MIT License
 
@@ -5025,7 +5025,23 @@ try{
  if(Number.isFinite(saved.speed))cameraPrefs.speed=Math.max(0,Math.min(200,saved.speed));
 }catch{}
 function storeCamera(){try{localStorage.setItem('tideland-mouselook-v2',JSON.stringify(cameraPrefs));}catch{}}
-let captureTimer=0;
+let captureTimer=0, freeLook=false, drag=null;
+const lookHoldMs=175;
+function canPlay(){return freeLook||document.pointerLockElement===cv;}
+function stopDrag(){
+ if(drag)clearTimeout(drag.timer);
+ drag=null;holding=false;mineTime=0;
+}
+function showCameraMode(){
+ $('lookControl').textContent=freeLook?'Left-drag':'Mouse';
+ $('lookRetry').hidden=!freeLook||state!=='play';
+}
+function useDragLook(){
+ finishCaptureRequest();
+ freeLook=true;$('capture').hidden=true;
+ showCameraMode();cv.focus();
+ announce('Drag to look · Hold left-click still to mine · Right-click to use',5);
+}
 function finishCaptureRequest(){
  clearTimeout(captureTimer);
  captureRequest=false;
@@ -5035,30 +5051,28 @@ function lockFailed(){
  if(!captureRequest)return;
  finishCaptureRequest();
  if(state!=='play'||modal||document.pointerLockElement===cv)return;
- $('capture').hidden=false;
- $('captureStatus').textContent=$('openGame').hidden
-  ?'Mouse capture was blocked. Click the button to try again.'
-  :'Mouse capture was blocked in this view. Try again or open the game in its own tab.';
+ useDragLook();
 }
-function grab(){
+function grab(force=false){
  if(document.pointerLockElement===cv){cv.focus();return;}
+ if(freeLook&&!force){showCameraMode();cv.focus();return;}
  if(captureRequest)return;
- $('capture').hidden=false;
- $('captureStatus').textContent='Esc releases the cursor.';
+ if(typeof cv.requestPointerLock!=='function'){useDragLook();return;}
  captureRequest=true;
- $('captureClick').textContent='Capturing mouse…';
- captureTimer=setTimeout(lockFailed,1700);
+ $('capture').hidden=false;
+ $('captureStatus').textContent='You can also play here with drag-to-look.';
+ captureTimer=setTimeout(lockFailed,900);
  try{
-  // Request standard pointer lock directly during the click. This avoids a second
-  // request after a rejected raw-input request has used the browser's gesture.
   const request=cv.requestPointerLock();
   request?.catch(lockFailed);
  }catch{lockFailed();}
 }
-$('captureClick').onclick=grab;
+$('captureClick').onclick=()=>grab(true);
+$('playHere').onclick=useDragLook;
+$('lookRetry').onclick=()=>grab(true);
 function release(){
  $('raisedShield').hidden=true;
- holding=false;guardHeld=false;keys.clear();sprintTap=false;$('capture').hidden=true;
+ stopDrag();guardHeld=false;keys.clear();sprintTap=false;$('capture').hidden=true;
  finishCaptureRequest();
  if(document.pointerLockElement===cv){unlockQuiet=true;document.exitPointerLock();}
 }
@@ -5093,7 +5107,7 @@ function guide(){panel('guide',xBtn+'<h2>Field guide</h2><p>Your ship wrecked ye
  ['After sunset','Zombies roam the islands. Aim and left-click to fight. A stone blade hits harder.']
  ].map(([a,b])=>'<div><b>'+a+'</b><p>'+b+'</p></div>').join('')+'</div><button class="action" data-act="close">Return</button>');}
 function controls(){
- panel('help',xBtn+'<h2>Controls</h2><p>Move the mouse to look. The crosshair stays in the center. Press Esc to release the mouse and pause.</p><div class="camSettings"><label>Mouse sensitivity <input id="camSpeed" type="range" min="0" max="200" step="5"><output id="camRead"></output></label><button data-act="resetLook">Reset to 100%</button></div><div class="rows"><p><b>WASD</b> move · <b>Space</b> jump or swim · <b>Ctrl or double-tap W</b> sprint · <b>Shift</b> sneak</p><p><b>Left click</b> mine or attack · <b>Right click</b> place or use · <b>1–9 or scroll</b> select · <b>E</b> inventory</p><p><b>F5</b> change perspective · <b>F11 or V</b> fullscreen · <b>G / J</b> observe wildlife / journal</p><p>In Creative, double-tap Space to toggle flight. Hold Space to rise and Shift to descend.</p></div><button class="action" data-act="close">Return</button>');
+ panel('help',xBtn+'<h2>Controls</h2><p>Move the mouse to look when captured. In drag mode, hold the left button and drag to turn, tap to attack or shoot, and hold still to mine. Right-click uses items or raises the shield. Esc pauses.</p><div class="camSettings"><label>Mouse sensitivity <input id="camSpeed" type="range" min="0" max="200" step="5"><output id="camRead"></output></label><button data-act="resetLook">Reset to 100%</button></div><div class="rows"><p><b>WASD</b> move · <b>Space</b> jump or swim · <b>Ctrl or double-tap W</b> sprint · <b>Shift</b> sneak</p><p><b>Left click</b> mine or attack · <b>Right click</b> place or use · <b>1–9 or scroll</b> select · <b>E</b> inventory</p><p><b>F5</b> change perspective · <b>F11 or V</b> fullscreen · <b>G / J</b> observe wildlife / journal</p><p>In Creative, double-tap Space to toggle flight. Hold Space to rise and Shift to descend.</p></div><button class="action" data-act="close">Return</button>');
  $('camSpeed').value=cameraPrefs.speed;$('camRead').textContent=cameraPrefs.speed+'%';
  $('camSpeed').oninput=e=>{cameraPrefs.speed=Number(e.target.value);$('camRead').textContent=cameraPrefs.speed+'%';storeCamera();};
 }
@@ -5128,7 +5142,7 @@ function applyPackAction(action,id){
  $('packStatus').textContent=action==='craft'?'Crafted '+ITEMS[id]:'Equipped '+ITEMS[id]+' · Back to island to continue';
 }
 function pause(){if(modal||state!=='play')return;save();panel('pause',xBtn+'<h2>Camp break</h2><p>'+statusNotice+'. Your island will be here when you return.</p><div class="actions"><button class="action" data-act="close">Resume</button><button data-act="controls">Controls</button><button data-act="guide">Field guide</button><button data-act="journal">Wildlife journal</button><button data-act="menu">World menu</button></div>');}
-function worldMenu(){save();release();activeSave='';modal='';state='menu';$('hud').hidden=true;$('shade').hidden=$('menu').hidden=false;$('modal').hidden=true;refreshStart();}
+function worldMenu(){save();release();activeSave='';modal='';state='menu';showCameraMode();$('hud').hidden=true;$('shade').hidden=$('menu').hidden=false;$('modal').hidden=true;refreshStart();}
 function refreshStart(){
  worldChoices=listWorlds();
  const select=$('worldPicker');select.replaceChildren();
@@ -5390,7 +5404,7 @@ window.addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(modal){if((e.code==='Escape'||e.code==='KeyE'||(modal==='journal'&&e.code==='KeyJ'))&&!['won','dead'].includes(modal))close();return;}
  if(e.code==='Escape'){pause();return;}if(e.code==='F5'){e.preventDefault();if(encounter)return;perspective=(perspective+1)%3;return;}if(e.code==='KeyE'){pack();return;}if(e.code==='KeyJ'){journal();return;}if(e.code==='KeyG'){observe();return;}if(e.code==='KeyF'){use();return;}
- if(document.pointerLockElement!==cv)return;
+ if(!canPlay()||captureRequest)return;
  if(e.code==='Space'&&creative()&&!encounter){
   const now=performance.now();
   if(now-lastJump<330){flying=!flying;vy=0;lastJump=-Infinity;}
@@ -5403,50 +5417,84 @@ window.addEventListener('keydown',e=>{
  keys.add(e.code);
 });
 window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='KeyW')sprintTap=false;});
+function lookBy(dx,dy,dragging=false){
+ if(!Number.isFinite(dx+dy))return;
+ const speed=Math.pow(.2+.6*cameraPrefs.speed/200,3)*8*.15*Math.PI/180*(dragging?2.7:1);
+ yaw-=dx*speed;
+ pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch-dy*speed));
+}
 document.addEventListener('mousemove',e=>{
- if(state!=='play'||modal||document.pointerLockElement!==cv)return;
- if(skipDelta){skipDelta=false;return;}
- const speed=Math.pow(.2+.6*cameraPrefs.speed/200,3)*8*.15*Math.PI/180;
- yaw-=e.movementX*speed;
- pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch-e.movementY*speed));
+ if(state!=='play'||modal||captureRequest)return;
+ if(document.pointerLockElement===cv){
+  if(skipDelta){skipDelta=false;return;}
+  lookBy(e.movementX,e.movementY);return;
+ }
+ if(!freeLook||!drag)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+ drag.moved=true;clearTimeout(drag.timer);holding=false;mineTime=0;
+ lookBy(e.clientX-drag.x,e.clientY-drag.y,true);
+ drag.x=e.clientX;drag.y=e.clientY;
 });
-cv.addEventListener('mousedown',e=>{
- if(state!=='play'||modal)return;e.preventDefault();
- if(document.pointerLockElement!==cv){grab();return;}
- if(encounter){
-  if(e.button===2){
-   if(nearTreasure()&&bossHits===requiredHits){openSpoils();return;}
-   guardHeld=activeItem()===SHIELD&&qty(SHIELD)>0;
-  }
-  if(e.button===0&&activeItem()===BOW)shoot();
-  return;
- }
+function leftAction(){
+ if(encounter){if(activeItem()===BOW)shoot();return;}
  target=aim();
- if(e.button===2){
-  if([B.berries,RAW_MEAT,COOKED_MEAT].includes(activeItem())||target&&(world.protected(target.x,target.y,target.z)||target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))use(target);
-  else place();
-  return;
- }
- if(e.button!==0)return;
  if(activeItem()===BOW){shoot();return;}
  if(attack())return;
  holding=true;mineTime=0;
  if(target&&!canMine(target))announce(world.protected(target.x,target.y,target.z)?'Lighthouse masonry':target.id===B.bedrock?'Bedrock':ITEMS[required(target.id)]+' needed');
+}
+function rightAction(){
+ if(encounter){
+  if(nearTreasure()&&bossHits===requiredHits){openSpoils();return;}
+  guardHeld=activeItem()===SHIELD&&qty(SHIELD)>0;
+  return;
+ }
+ target=aim();
+ if([B.berries,RAW_MEAT,COOKED_MEAT].includes(activeItem())||target&&(world.protected(target.x,target.y,target.z)||target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))use(target);
+ else place();
+}
+cv.addEventListener('pointerdown',e=>{
+ if(freeLook&&!captureRequest&&state==='play'&&!modal&&e.button===0){
+  try{cv.setPointerCapture(e.pointerId);}catch{}
+ }
 });
-window.addEventListener('mouseup',e=>{if(e.button===2)guardHeld=false;if(e.button===0){holding=false;mineTime=0;}});
+cv.addEventListener('pointercancel',stopDrag);
+cv.addEventListener('mousedown',e=>{
+ if(state!=='play'||modal||captureRequest)return;
+ e.preventDefault();
+ if(!canPlay()){grab();return;}
+ if(freeLook)cv.focus();
+ if(e.button===2){rightAction();return;}
+ if(e.button!==0)return;
+ if(document.pointerLockElement===cv){leftAction();return;}
+ stopDrag();
+ const press={x:e.clientX,y:e.clientY,moved:false,acted:false};
+ drag=press;
+ if(!encounter&&activeItem()!==BOW)press.timer=setTimeout(()=>{
+  if(drag===press&&!press.moved&&!modal){
+   press.acted=true;leftAction();
+  }
+ },lookHoldMs);
+});
+window.addEventListener('mouseup',e=>{
+ if(e.button===2)guardHeld=false;
+ if(e.button!==0)return;
+ if(drag&&!drag.moved&&!drag.acted&&state==='play'&&!modal&&!captureRequest)leftAction();
+ stopDrag();
+});
 // Keep HUD state in sync when returning through the portal.
 cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{if(state==='play'&&!modal){e.preventDefault();select(chosen+Math.sign(e.deltaY));}},{passive:false});
 document.addEventListener('pointerlockchange',()=>{
  finishCaptureRequest();
  if(document.pointerLockElement===cv){
   if(modal||state!=='play'){release();return;}
-  skipDelta=true;$('capture').hidden=true;cv.focus();return;
+  stopDrag();freeLook=false;skipDelta=true;$('capture').hidden=true;showCameraMode();cv.focus();return;
  }
  if(unlockQuiet){unlockQuiet=false;return;}
- if(!modal)pause();
+ if(!modal&&!freeLook)pause();
 });
 document.addEventListener('pointerlockerror',lockFailed);
-window.addEventListener('blur',()=>{keys.clear();holding=false;guardHeld=false;if(state==='play'&&!modal&&document.pointerLockElement===cv)pause();});
+window.addEventListener('blur',()=>{keys.clear();stopDrag();guardHeld=false;if(state==='play'&&!modal&&!captureRequest&&canPlay())pause();});
 window.addEventListener('pagehide',save);
 function tick(dt,realDt){
  move(dt);if(modal)return;
@@ -5493,10 +5541,10 @@ function tick(dt,realDt){
 let previous=0;
 function loop(t){
  const wallDt=Math.min(.12,Math.max(0,(t-previous)/1000));const dt=Math.min(.04,wallDt);previous=t;elapsed+=dt;
- if(state==='play'&&!modal&&document.pointerLockElement===cv)tick(dt,wallDt);
+ if(state==='play'&&!modal&&!captureRequest&&canPlay())tick(dt,wallDt);
  if(!$('toast').hidden&&t>toastUntil)$('toast').hidden=true;
  const menu=state==='menu';
- if(menu||!encounter&&!modal&&document.pointerLockElement===cv)tickFauna(fauna,world,player,dt,elapsed);
+ if(menu||!encounter&&!modal&&!captureRequest&&canPlay())tickFauna(fauna,world,player,dt,elapsed);
  if(menu){$('hurt').style.opacity='0';$('air').style.opacity='0';}
  const eye=menu?{x:72+Math.sin(elapsed*.035)*1.5,y:28.2,z:107}:{x:player.x,y:player.y+eyeHeight(),z:player.z};
  let camera=eye, cameraYaw=menu?-.32:yaw, cameraPitch=menu?-.13:pitch;
