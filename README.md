@@ -10,7 +10,7 @@ The survival HUD shows a segmented health bar, a stamina bar while sprinting or 
 
 ## Play
 
-Extract the ZIP and open **game.html** in a desktop browser with WebGL 2 enabled. The 3D world, inventory, and crafting all run in the browser. Use Low graphics for a shorter view distance and lower rendering resolution.
+Extract the ZIP and open **index.html** in a desktop browser with WebGL 2 enabled. The 3D world, inventory, and crafting all run in the browser. Use Low graphics for a shorter view distance and lower rendering resolution.
 
 Choose a seed and mode, then click **New World** to create a separate save. You can use the same seed to play the same terrain from scratch. To return to any world saved on this browser at this address, select it under **Saved world** and click **Continue World**. An older save appears as **Original world**.
 
@@ -55,17 +55,14 @@ After the twentieth landed arrow, a chest appears near the center of the Ember R
 3. Craft a beacon lens from three tideglass and four planks. Bring the lens, the ring, and **eight additional loose tideglass** to the lighthouse. A lighthouse lit in an earlier version already has its lens fitted.
 4. Enter through the open doorway on the south side. Walk up to the ground-floor repair bench and press **F**. Look east for the ship. Once it reaches the island, you can continue exploring your saved world.
 
-## GitHub and Streamlit
+## Play on GitHub Pages
 
-Upload **app.py**, **game.html**, and **requirements.txt** to the root of your GitHub repository. README.md documents the controls. Use app.py as the main file path on Streamlit. The Python entry point displays the HTML game.
+Upload **index.html** to the root of a public GitHub repository. Open **Settings → Pages**, choose **Deploy from a branch**, then select **main** and **/(root)**. Save and use **Visit site** after publishing finishes. Use the Pages website URL for normal mouse-look.
 
-To run Streamlit locally, open the project folder in Cursor and run:
+## Move a Streamlit save
 
-```powershell
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
+To export a previous world, upload the included **app.py** and **index.html** to the repository that serves your existing Streamlit app. Visit the old Streamlit address in the browser that holds your save. At the title screen, select the save and click **Export World**. Visit the Pages URL, click **Import World**, and choose that JSON file. The import creates a separate copy at the new address.
 
-Saves are tied to the browser and web address. If you update an existing Streamlit app at its current address, your previous Tideland saves appear under Continue World.
+You can also open index.html directly on your desktop. Saves belong to the browser and the address used to play.
 
-Original game, world generation, and artwork. Includes Three.js under the MIT license, reproduced in game.html.
+Original game, world generation, and artwork. Includes Three.js under the MIT license, reproduced in index.html.

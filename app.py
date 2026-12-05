@@ -11,7 +11,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-game = Path(__file__).with_name("game.html").read_text(encoding="utf-8")
+game = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
 
 mount_game = st.components.v2.component(
     "dragoncraft_game",
