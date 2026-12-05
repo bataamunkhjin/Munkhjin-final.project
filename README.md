@@ -1,12 +1,12 @@
 # DragonCraft
 
-A first-person voxel game with six islands in a seeded 160 × 160 world, caves, mining, block building, crafting, berries, swimming, a day/night cycle, and night creatures. Survival has a lighthouse restoration quest. Creative allows flight and unlimited building. The world has a finite boundary.
+A first-person voxel game with six islands in a seeded 160 × 160 world, caves, mining, block building, crafting, berries, swimming, a day/night cycle, and night creatures. In Survival, your ship wrecked yesterday. You wash up alone and must relight the lighthouse to signal a rescue ship. Creative allows flight and unlimited building. The world has a finite boundary.
 
 ## Wildlife, navigation, and health
 
 Island sheep graze near camp, copper foxes flee when approached, and coast gulls circle the islands. Aim at a nearby animal and press G to record it in the wildlife journal. J opens the journal. After recording a sheep, equip berries and press G within four blocks to feed it. It follows for a short time on walkable terrain. Your journal carries over with the rest of your world save.
 
-The survival HUD shows a segmented health bar, a stamina bar while sprinting or recovering, and a compass. Fall damage and zombie attacks reduce health. Press F to eat a berry when injured. The lighthouse still takes priority near its base.
+The survival HUD shows a segmented health bar, a stamina bar while sprinting or recovering, and a compass. Fall damage and zombie attacks reduce health. Press F to eat a berry when injured. Press F at the repair bench inside the lighthouse when you are ready to send the rescue signal.
 
 ## Play
 
@@ -30,7 +30,7 @@ Equip raw meat in the hotbar, then right-click a placed campfire. After five sec
 
 Craft terracotta tiles, cut sandstone, and glass from the pack. Right-click a standing gate to open or close it, or a lantern block to switch it on or off. A lever switches every gate and lantern within four blocks, counting steps along the three block axes. An open gate is walkable. The gate stays open if you are standing in it when it receives a close signal.
 
-Zombies rise at night. They shamble toward you, stagger when struck, and disappear at dawn. Walls and closed gates block their movement.
+Zombies rise at night. They shamble toward you, jump one-block ledges, stagger when struck, and disappear at dawn. Taller walls and closed gates can block them.
 
 ## The Ember Gate
 
@@ -46,11 +46,14 @@ Craft a bed from three planks and three leaf blocks. Place it with two clear flo
 
 ## Sauron’s reward chest
 
-After the twentieth landed arrow, a chest appears near the center of the Ember Realm. Walk up to it, press F or right-click, and choose Take all. It contains eight tideglass, 64 stone bricks, 32 glass blocks, 12 lantern blocks, 48 arrows, 12 cooked meat, 32 planks, and a placeable Ember Trophy. A completed fight from an earlier save also unlocks this chest. The treasure can be collected once per world.
+After the twentieth landed arrow, a chest appears near the center of the Ember Realm. Walk up to it, press F or right-click, and choose Take all. It contains eight tideglass, 64 stone bricks, 32 glass blocks, 12 lantern blocks, 48 arrows, 12 cooked meat, 32 planks, a placeable Ember Trophy, and Sauron’s ring. If you collected the treasure in an earlier version, return to the chest to collect the ring. A completed fight from an earlier save also unlocks this chest. The treasure can be collected once per world.
 
-## The beacon
+## Signal for rescue
 
-Turn timber into planks. Make a wood pick from four planks. Mine three stone and combine them with two more planks to make a stone pick. Look west of the starting clearing for the walk-in quarry. Collect three tideglass and combine them with four planks. Cross to the striped lighthouse and press F near its base. The beacon stays lit and free building continues. A full crafting route needs three timber, three stone, and three tideglass.
+1. Mine tideglass with the stone pick. Look for the seam in the quarry west of the starting clearing.
+2. Defeat Sauron and take his ring from the victory chest. The chest also contains eight tideglass.
+3. Craft a beacon lens from three tideglass and four planks. Bring the lens, the ring, and **eight additional loose tideglass** to the lighthouse. A lighthouse lit in an earlier version already has its lens fitted.
+4. Enter through the open doorway on the south side. Walk up to the ground-floor repair bench and press **F**. Look east for the ship. Once it reaches the island, you can continue exploring your saved world.
 
 ## GitHub and Streamlit
 
