@@ -1,68 +1,51 @@
 # DragonCraft
 
-A first-person voxel game with six islands in a seeded 160 × 160 world, caves, mining, block building, crafting, berries, swimming, a day/night cycle, and night creatures. In Survival, your ship wrecked yesterday. You wash up alone and must relight the lighthouse to signal a rescue ship. Creative allows flight and unlimited building. The world has a finite boundary.
+**Munkhjin Bataa · Intermediate Python final project**
 
-## Wildlife, navigation, and health
+DragonCraft is a single-player survival game set on a 176 × 176 block archipelago. You wake up as Shifu the morning after a shipwreck. Across the water stands a dark lighthouse. Your goal is to repair its light so a passing ship can find you.
 
-Island sheep graze near camp, copper foxes flee when approached, and coast gulls circle the islands. Aim at a nearby animal and press G to record it in the wildlife journal. J opens the journal. After recording a sheep, equip berries and press G within four blocks to feed it. It follows for a short time on walkable terrain. Your journal carries over with the rest of your world save.
+**A note for my professor.** Professor, I based Shifu’s character design on you. I used your short dark hair, brown cardigan, white shirt, and khaki trousers as the reference for his blocky in-game appearance. Once you’re on the island, press **F5** to see him walking with his name just above his head. Press **F5** again to see him from the front.
 
-The survival HUD shows a segmented health bar, a stamina bar while sprinting or recovering, and a compass. Fall damage and zombie attacks reduce health. Press F to eat a berry when injured. Press F at the repair bench inside the lighthouse when you are ready to send the rescue signal.
+## Try the game
 
-## Play
+Open the Streamlit launcher and click **Play DragonCraft**. It opens the game on GitHub Pages because the embedded Streamlit view blocks the mouse capture used to turn the camera. [Streamlit launcher](https://munkhjin-finalproject-y7omycdq8fva8sbk4vyknr.streamlit.app/) · [Play directly on GitHub Pages](https://bataamunkhjin.github.io/Munkhjin-final.project/)
 
-Extract the ZIP and open **index.html** in a desktop browser with WebGL 2 enabled. The 3D world, inventory, and crafting all run in the browser. Use Low graphics for a shorter view distance and lower rendering resolution.
+1. Choose **Survival → New World → Get up**. Click inside the game if prompted to capture the mouse.
+2. For a short first visit, head **south from camp** and look for the broken mast. At low tide, a sandbar leads to the wreck. If the path floods, hold **Space** to swim back.
+3. Step aboard to read Shifu’s memory of the ship. Press **F** beside the brass-banded locker to collect three pieces of Tideglass and a torn chart. Press **J** to read the chart again. The wreck is optional.
 
-Choose a seed and mode, then click **New World** to create a separate save. You can use the same seed to play the same terrain from scratch. To return to any world saved on this browser at this address, select it under **Saved world** and click **Continue World**. An older save appears as **Original world**.
+## How to reach the ending
 
-Click **New World → Get up** or **Continue World** to capture the mouse. Move the mouse or slide a finger on the touchpad to look. Press Escape to pause and release the cursor. Click Resume to recapture. This version loads directly in the Streamlit page. If Chrome still denies capture, click **Click to capture mouse** to retry. Adjust sensitivity under Controls.
+- **Prepare at camp.** Gather timber and stone, then open **E → Crafting** to make tools, a bow, a shield, and arrows. In **Inventory**, choose a hotbar slot and click the item to equip. You can also cook meat at a campfire, build shelter, and set a respawn point with a bed.
+- **Enter the Ember Realm.** Bring the bow, shield, and at least 20 arrows to the bronze gate north of camp. Press **F** to enter. Land 20 arrow hits on Sauron and his dragon. When the dragon prepares to breathe fire, switch to the shield and hold right-click to block it.
+- **Relight the lighthouse.** Take Sauron’s ring and the eight loose Tideglass from the victory chest. To craft the beacon lens, use three more Tideglass and four planks. The wreck locker supplies exactly those three, or you can mine them with a stone pick in the quarry west of camp. Bring the lens, ring, and eight loose Tideglass to the bench inside the lighthouse. Press **F**, then look east for the rescue ship.
 
-WASD moves, Space jumps or swims, Ctrl or double-tap W sprints, and Shift sneaks. Left-click mines or attacks. Right-click places or uses the selected item. E opens the inventory and crafting. Select from nine slots using 1–9 or the mouse wheel. F5 cycles the three views and F11 or V toggles fullscreen. In Creative, double-tap Space to toggle flight, then hold Space or Shift to rise or descend. G and J open up wildlife observation and the journal. F retains its lighthouse and berry shortcut.
+## Controls
 
-## Camp supplies
+| Action | Control |
+| --- | --- |
+| Move and look around | WASD and mouse |
+| Jump or swim up | Space |
+| Mine, attack, or fire the equipped bow | Left-click |
+| Place a block, use an item, or raise the equipped shield | Right-click |
+| Interact with a locker, gate, or repair bench | F |
+| Open inventory and crafting | E |
+| Select a hotbar slot | 1–9 or mouse wheel |
+| Observe wildlife or open the journal | G or J |
+| Change perspective on the island | F5 |
+| Pause and release the mouse | Esc |
 
-Craft four torches with two planks. A campfire takes two timber and three stone. Place either on a solid block above the water. They cast warm light and carry over in your save. Right-click a campfire after sunset to rest until dawn and recover two health. Spend too long underwater and you lose health. The blue air meter shows how much time you have left.
+## How the project runs
 
-## Hunting, cooking, and building
+The Python file `app.py` runs the Streamlit launcher, displays the lighthouse artwork, and provides a way to export worlds saved in the old embedded version. The game itself runs in `index.html`. JavaScript handles world generation, tides, movement, crafting, combat, and saves. Three.js renders the voxel world and characters in the browser.
 
-Left-click a sheep, fox, or gull at close range to hunt it. Meat goes directly into your pack. Sheep yield two portions. A stone blade takes two stone and one plank and hits harder than your hand. Hunted wildlife returns after an in-game day or two.
+To run the launcher locally, run these commands from the repository folder:
 
-Equip raw meat in the hotbar, then right-click a placed campfire. After five seconds of active play, right-click the fire to collect the cooked meat. Equip cooked meat and right-click away from the fire to eat and recover up to five health. The fire handles one portion at a time. Cooking progress carries over when you save.
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-Craft terracotta tiles, cut sandstone, and glass from the pack. Right-click a standing gate to open or close it, or a lantern block to switch it on or off. A lever switches every gate and lantern within four blocks, counting steps along the three block axes. An open gate is walkable. The gate stays open if you are standing in it when it receives a close signal.
+The launcher’s Play button opens the published game. To test local game changes, open the repository’s `index.html` in a desktop browser with WebGL 2. Use **Graphics · Low** for a shorter view distance. Worlds are saved in the browser at the address where you play. Use **Export World** and **Import World** on the title screen to transfer a save.
 
-Zombies rise at night. They shamble toward you, jump one-block ledges, stagger when struck, and disappear at dawn. Taller walls and closed gates can block them.
-
-## The Ember Gate
-
-The bronze door stands just north of the starting clearing. Craft a bow from two timber and three leaves, a shield from five planks and two stone, and arrows in batches of eight from two planks and one stone. Bring 20 arrows for the first attempt. Press F near the entrance to travel to the Ember Realm.
-
-Equip the bow and left-click to shoot. On the islands, arrows can hit wildlife and zombies, and solid blocks stop them. In the Ember Realm, aim at Sauron or his dragon. Missed arrows return automatically. When the dragon starts charging its breath, select the shield and hold right-click. The shield blocks all fire damage while raised. Without it, a hit costs three health in Survival. Defeat Sauron by landing 20 arrow hits. You can use the return arch at any point by pressing F nearby. Landed hits and the victory state are saved on this browser.
-
-## Wooden door and bed
-
-Craft a wooden door from six planks. Place it on solid ground with two blocks of headroom. Right-click either half to open or close it. Mine either half to recover the entire door.
-
-Craft a bed from three planks and three leaf blocks. Place it with two clear floor blocks in the direction you face. Right-click it to set your respawn point. Right-click after sunset to sleep until dawn. If your bed is gone or blocked when you respawn, you return to the starting camp.
-
-## Sauron’s reward chest
-
-After the twentieth landed arrow, a chest appears near the center of the Ember Realm. Walk up to it, press F or right-click, and choose Take all. It contains eight tideglass, 64 stone bricks, 32 glass blocks, 12 lantern blocks, 48 arrows, 12 cooked meat, 32 planks, a placeable Ember Trophy, and Sauron’s ring. If you collected the treasure in an earlier version, return to the chest to collect the ring. A completed fight from an earlier save also unlocks this chest. The treasure can be collected once per world.
-
-## Signal for rescue
-
-1. Mine tideglass with the stone pick. Look for the seam in the quarry west of the starting clearing.
-2. Defeat Sauron and take his ring from the victory chest. The chest also contains eight tideglass.
-3. Craft a beacon lens from three tideglass and four planks. Bring the lens, the ring, and **eight additional loose tideglass** to the lighthouse. A lighthouse lit in an earlier version already has its lens fitted.
-4. Enter through the open doorway on the south side. Walk up to the ground-floor repair bench and press **F**. Look east for the ship. Once it reaches the island, you can continue exploring your saved world.
-
-## Play on GitHub Pages
-
-Upload **index.html** to the root of a public GitHub repository. Open **Settings → Pages**, choose **Deploy from a branch**, then select **main** and **/(root)**. Save and use **Visit site** after publishing finishes. Use the Pages website URL for normal mouse-look.
-
-## Move a Streamlit save
-
-To export a previous world, upload the included **app.py** and **index.html** to the repository that serves your existing Streamlit app. Visit the old Streamlit address in the browser that holds your save. At the title screen, select the save and click **Export World**. Visit the Pages URL, click **Import World**, and choose that JSON file. The import creates a separate copy at the new address.
-
-You can also open index.html directly on your desktop. Saves belong to the browser and the address used to play.
-
-Original game, world generation, and artwork. Includes Three.js under the MIT license, reproduced in index.html.
+Three.js is distributed under the MIT license. The license is included in `index.html`.
