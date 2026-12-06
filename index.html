@@ -3916,7 +3916,7 @@ three/build/three.module.js:
 */
 
 ;(()=>{
-const W=160, H=48, SEA=9, CHUNK=16;
+const LEGACY_MAP_WIDTH=160, W=176, H=48, SEA=9, CHUNK=16;
 const RAW_MEAT=31, COOKED_MEAT=32, STONE_BLADE=33;
 const B={air:0,grass:1,dirt:2,stone:3,sand:4,log:5,leaves:6,planks:7,ore:8,brick:9,white:10,red:11,glass:12,berries:13,bedrock:14,light:15,torch:16,campfire:17,tile:18,cutStone:19,gate:25,openGate:26,lamp:27,litLamp:28,lever:29,activeLever:30,door:41,doorTop:42,openDoor:43,openDoorTop:44,bed:45,bedHead:46,trophy:47};
 const names=['Air','Grass','Soil','Stone','Sand','Timber','Leaves','Planks','Tideglass ore','Stone brick','Limestone','Red clay','Glass','Berries','Bedrock','Beacon','Torch','Campfire','Terracotta tile','Cut sandstone',null,null,null,null,null,'Timber gate','Open timber gate','Lantern block','Lit lantern block','Lever','Active lever',...Array(10).fill(null),'Wooden door','Wooden door','Open wooden door','Open wooden door','Bed','Bed','Ember trophy'];
@@ -3949,7 +3949,7 @@ class World{
   if(isDoor(before)&&isDoor(id))return;
   if(y<=SEA)this.shoreDirty=true;
   for(const [dx,dz] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){
-   const a=x+dx,b=z+dz;if(a>=0&&b>=0&&a<W&&b<W)this.dirty.add((a>>4)+','+(b>>4));}
+   const a=x+dx,b=z+dz;if(a>=0&&b>=0&&a<W&&b<W)this.dirty.add(Math.floor(a/CHUNK)+','+Math.floor(b/CHUNK));}
  }
  ground(x,z){return this.heights[z*W+x];}
  protected(x,y,z){return Math.abs(x-tower.x)<=3&&Math.abs(z-tower.z)<=3&&y>=14&&y<=37;}
@@ -3959,6 +3959,10 @@ class World{
    let relief=0;const nx=(noise(x/19,z/19,s)-.5)*9,nz=(noise(x/18,z/18,s+1)-.5)*9;
    for(const [cx,cz,rx,rz,height] of islands){
     const d=Math.hypot((x-cx+nx)/rx,(z-cz+nz)/rz);relief=Math.max(relief,height*Math.max(0,1-d*.70));}
+   if(z>=LEGACY_MAP_WIDTH){
+    const south=Math.hypot((x-86+nx*.35)/29,(z-167+nz*.35)/9);
+    relief=Math.max(relief,18*Math.max(0,1-south));
+   }
    let top=Math.max(3,Math.floor(3+relief+(noise(x/9,z/9,s+2)-.5)*3));
    const td=Math.max(Math.abs(x-tower.x),Math.abs(z-tower.z));
    if(td<5)top=14;
@@ -3974,7 +3978,10 @@ class World{
     this.set(x,y,z,t);
    }
   }
+  // Leave trees around the original map boundary as they were in existing saves.
+  const nearOldEdge=coord=>coord>=LEGACY_MAP_WIDTH-4&&coord<LEGACY_MAP_WIDTH+2;
   for(let z=4;z<W-4;z+=3)for(let x=4;x<W-4;x+=3){
+   if(nearOldEdge(x)||nearOldEdge(z))continue;
    const y=this.ground(x,z)+1;
    if(y<SEA+4||Math.hypot(x-67,z-94)<16||Math.hypot(x-tower.x,z-tower.z)<12)continue;
    const chance=hash(x,z,s);
@@ -4036,13 +4043,13 @@ function seedFauna(w){
    if(Math.max(Math.abs(dx),Math.abs(dz))!==r)continue;
    const x=cx+dx+.5,z=cz+dz+.5,top=w.ground(x|0,z|0)+1,y=footing(w,x,z,top);
    if(y===null)continue;
-   const id=cz*W+cx,p=hash(id,19,w.seed)*Math.PI*2;
+   const id=cz*LEGACY_MAP_WIDTH+cx,p=hash(id,19,w.seed)*Math.PI*2;
    a.push({id,type,x,y,z,hx:x,hz:z,a:p,phase:p,wait:2+id%3,walk:0,stride:p,friend:0,alert:0});return;
   }
  }
  for(const [type,x,z] of [['sheep',72,92],['sheep',67,87],['fox',76,86],['fox',54,95],['sheep',36,38],['fox',113,122],['sheep',111,119],['fox',35,41],['sheep',108,65]])place(type,x,z);
  for(const [x,z,h,r] of [[74,87,25,7],[88,82,25,10],[104,66,34,9],[111,121,28,9],[41,42,29,8]]){
-  const id=W*W+z*W+x,p=hash(id,8,w.seed)*6.28;
+  const id=LEGACY_MAP_WIDTH**2+z*LEGACY_MAP_WIDTH+x,p=hash(id,8,w.seed)*6.28;
   a.push({id,type:'gull',x,y:h,z,hx:x,hz:z,height:h,radius:r,a:0,phase:p,stride:0,walk:1,friend:0});
  }
  return a;
@@ -4155,7 +4162,7 @@ function createView(canvas,world,low){
  }
  function build(cx,cz){
   const pos=[],uv=[],col=[],indices=[];
-  for(let y=0;y<H;y++)for(let z=cz*16;z<cz*16+16;z++)for(let x=cx*16;x<cx*16+16;x++){
+  for(let y=0;y<H;y++)for(let z=cz*CHUNK;z<(cz+1)*CHUNK;z++)for(let x=cx*CHUNK;x<(cx+1)*CHUNK;x++){
    const id=world.get(x,y,z);if(!id||isFixture(id)||isFurniture(id)||id===B.openGate||(id===B.glass&&world.protected(x,y,z)))continue;
    for(const f of sides){
     const [a,b,c]=f.n,neighbor=world.get(x+a,y+b,z+c);if((solid(neighbor)&&!isFurniture(neighbor))||y===0&&b===-1)continue;
@@ -4177,7 +4184,7 @@ function createView(canvas,world,low){
    for(let k=0;k<4;k++){pos.push(...points[k]);uv.push(3.5/8,1-4.5/8);col.push(color.r,color.g,color.b);}
    indices.push(i,i+1,i+2,i,i+2,i+3,i+2,i+1,i,i+3,i+2,i);
   }
-  for(let z=cz*16;z<cz*16+16;z++)for(let x=cx*16;x<cx*16+16;x++){
+  for(let z=cz*CHUNK;z<(cz+1)*CHUNK;z++)for(let x=cx*CHUNK;x<(cx+1)*CHUNK;x++){
    const h=world.ground(x,z),rand=hash(x,z,world.seed+71);
    if(world.get(x,h+1,z)||rand>.19)continue;
    const soil=world.get(x,h,z);
@@ -4200,7 +4207,7 @@ function createView(canvas,world,low){
 }`}));
  sky.renderOrder=-5;scene.add(sky);
  const water=new T.Mesh(new T.PlaneGeometry(650,650),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{coast:{value:shoreTexture()},time:{value:0},night:{value:0},eye:{value:new T.Vector3()},fogTint:{value:new T.Color()}},vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`varying vec3 w;uniform sampler2D coast;uniform float time,night;uniform vec3 eye,fogTint;void main(){vec2 p=floor(w.xz*3.)/3.;float v=sin(p.y*1.65+p.x*.44+time)*.53+sin(p.y*2.3-p.x*.26-time*.65)*.47;
- float shallow=texture2D(coast,clamp(w.xz/160.,0.,1.)).r;
+ float shallow=texture2D(coast,clamp(w.xz/${W}.,0.,1.)).r;
  vec3 c=mix(vec3(.026,.175,.236),vec3(.080,.49,.43),smoothstep(.16,.94,shallow));
  float crest=smoothstep(.78,.97,v);
  c+=vec3(.042,.087,.077)*smoothstep(-.8,.97,v);
@@ -4209,7 +4216,7 @@ function createView(canvas,world,low){
  gl_FragColor=vec4(mix(c,fogTint,f),mix(.91-.30*shallow,1.,f));
 #include <colorspace_fragment>
 }`}));
- water.rotation.x=-Math.PI/2;water.position.set(80,SEA+.44,80);water.renderOrder=1;scene.add(water);
+ water.rotation.x=-Math.PI/2;water.position.set(W/2,SEA+.44,W/2);water.renderOrder=1;scene.add(water);
  const box=new T.BoxGeometry();const mats=new Map();
  const normals=box.attributes.normal,faceTint=[];
  for(let k=0;k<normals.count;k++){const light=.81+.15*normals.getY(k)+.065*normals.getZ(k)-.04*normals.getX(k);faceTint.push(light,light,light);}
@@ -4367,17 +4374,25 @@ function createView(canvas,world,low){
  cube(lid,0,.007,1.145,.23,.29,.12,'#f2ca77');
  const chestBeams=Array.from({length:6},(_,i)=>cube(chest,0,0,0,.055,.35,.055,i%2?'#ffca80':'#f2a063'));
  function renderRealm(data,time,eye){
-  const {boss,phase,bearing,bolts,won,claimed}=data;
+  const {boss,phase,bearing,bolts,won,claimed,defeat}=data;
   chest.visible=won;
   lid.rotation.x=claimed?-.98:0;
   for(let i=0;i<chestBeams.length;i++){
    const beam=chestBeams[i];beam.visible=!claimed;
    beam.position.set(.8*Math.sin(i*2.5+time),1.1+(i*.19+time*.55)%1.45,.55*Math.cos(i*2.5+time));
   }
-  dragon.visible=!won;dragon.position.set(boss.x,boss.y,boss.z);
-  dragon.rotation.y=phase==='fire'?bearing:Math.atan2(eye.x-boss.x,eye.z-boss.z);
-  dragon.rotation.z=.05*Math.sin(time*2.3);
-  wings.forEach((wing,i)=>wing.rotation.z=(i?1:-1)*Math.sin(time*4.15)*.34);
+  const falling=defeat&&time-defeat.at<DRAGON_FALL_DURATION;
+  dragon.visible=!won||Boolean(falling);
+  if(falling){
+   const pose=dragonFallPose(defeat,time);
+   dragon.position.set(pose.x,pose.y,pose.z);
+   dragon.rotation.set(pose.pitch,defeat.yaw,pose.roll,'YXZ');
+   wings.forEach((wing,i)=>wing.rotation.z=(i?1:-1)*pose.wing);
+  }else if(!won){
+   dragon.position.set(boss.x,boss.y,boss.z);
+   dragon.rotation.set(0,phase==='fire'?bearing:Math.atan2(eye.x-boss.x,eye.z-boss.z),.05*Math.sin(time*2.3),'YXZ');
+   wings.forEach((wing,i)=>wing.rotation.z=(i?1:-1)*Math.sin(time*4.15)*.34);
+  }
   fireVisual.visible=!won&&phase!=='idle';
   if(fireVisual.visible){
    const angle=phase==='fire'?bearing:dragon.rotation.y;
@@ -4410,6 +4425,15 @@ function createView(canvas,world,low){
   // The hop is visual so hits leave movement, collision, and aim unchanged.
   if(age<CREATURE_HIT_DURATION)model.position.y+=.23*Math.sin(Math.PI*age/CREATURE_HIT_DURATION);
  }
+ function drawCreatureDeath(model,entity,time){
+  const {at,floor}=entity.death;
+  const age=Math.max(0,time-at),p=Math.min(1,age/.74);
+  const roll=(1-(1-p)**2)*Math.PI*.47;
+  const restHeight=entity.type==='gull'?.18:entity.type==='fox'?.25:.34;
+  const hop=age<CREATURE_HIT_DURATION?.18*Math.sin(Math.PI*age/CREATURE_HIT_DURATION):0;
+  model.position.y=entity.y+(floor+restHeight-entity.y)*p*p+hop;
+  model.rotation.set(0,entity.a,entity.id%2?roll:-roll,'YXZ');
+ }
  function zombieModel(){
   const body=new T.Group();scene.add(body);
   cube(body,0,1.02,0,.53,.64,.34,'#63746a');
@@ -4433,12 +4457,13 @@ function createView(canvas,world,low){
  function creatures(list,time){
   const alive=new Set();
   for(const c of list){
-   if(c.hp<=0&&time-c.hitAt>=CREATURE_HIT_DURATION)continue;
+   if(c.death&&time-c.death.at>=CREATURE_DEATH_DURATION)continue;
    alive.add(c.id);let body=critters.get(c.id);
    if(!body){body=zombieModel();critters.set(c.id,body);}
    body.position.set(c.x,c.y,c.z);drawCreatureHit(body,c,time);body.rotation.set(c.stagger>0?-.16:.08,c.a,.055*Math.sin(c.stride),'YXZ');
    body.userData.legs.forEach((leg,i)=>leg.rotation.x=c.jump?(i===0?-.45:.29):Math.sin(c.stride+i*Math.PI)*.37);
-   body.userData.arms.forEach((arm,i)=>{arm.rotation.x=1.27+.17*Math.sin(time*2.4+i);arm.rotation.z=i?.08:-.08;});
+   body.userData.arms.forEach((arm,i)=>{arm.rotation.x=c.death?.58:1.27+.17*Math.sin(time*2.4+i);arm.rotation.z=i?.08:-.08;});
+   if(c.death)drawCreatureDeath(body,c,time);
   }
   for(const [id,g] of critters)if(!alive.has(id)){scene.remove(g);critters.delete(id);}
  }
@@ -4554,8 +4579,9 @@ function createView(canvas,world,low){
   for(const a of list){
    let g=faunaModels.get(a.id);
    if(!g){g=wildlifeModel(a.type);faunaModels.set(a.id,g);}
-   g.visible=(!a.recoverAt||time-(a.hitAt??-Infinity)<CREATURE_HIT_DURATION)&&Math.hypot(a.x-eye.x,a.z-eye.z)<(low?43:65);if(!g.visible)continue;
-   g.position.set(a.x,a.y,a.z);drawCreatureHit(g,a,time);g.rotation.y=a.a;
+   g.visible=(!a.recoverAt||a.death&&time-a.death.at<CREATURE_DEATH_DURATION)&&Math.hypot(a.x-eye.x,a.z-eye.z)<(low?43:65);if(!g.visible)continue;
+   g.position.set(a.x,a.y,a.z);drawCreatureHit(g,a,time);g.rotation.set(0,a.a,0,'YXZ');
+   if(a.death)drawCreatureDeath(g,a,time);
    g.userData.legs.forEach((j,i)=>j.rotation.x=Math.sin(a.stride+(i===0||i===3?0:Math.PI))*.30);
    g.userData.wings.forEach((j,i)=>j.rotation.z=(i?1:-1)*(.16+.42*Math.sin(a.stride)));
    if(g.userData.head)g.userData.head.rotation.x=a.type==='sheep'&&!a.walk&&a.friend<=0?.32+.17*Math.sin(time*1.8+a.phase):0;
@@ -4571,10 +4597,10 @@ function createView(canvas,world,low){
   if(canvas.width!==Math.floor(w*scale)||canvas.height!==Math.floor(height*scale))renderer.setSize(Math.floor(w*scale),Math.floor(height*scale),false);
   cam.aspect=w/height;cam.updateProjectionMatrix();cam.position.copy(eye);cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0,'YXZ');
   if(realm){renderRealm(realm,time,eye);return;}
-  const px=Math.floor(eye.x/16),pz=Math.floor(eye.z/16);const range=low?3:5;
+  const px=Math.floor(eye.x/CHUNK),pz=Math.floor(eye.z/CHUNK),lastChunk=W/CHUNK-1;const range=low?3:5;
   if(px!==lastX||pz!==lastZ||lastLow!==low){
    for(const m of chunks.values())m.visible=false;
-   for(let z=Math.max(0,pz-range);z<=Math.min(9,pz+range);z++)for(let x=Math.max(0,px-range);x<=Math.min(9,px+range);x++){
+   for(let z=Math.max(0,pz-range);z<=Math.min(lastChunk,pz+range);z++)for(let x=Math.max(0,px-range);x<=Math.min(lastChunk,px+range);x++){
     const key=x+','+z;if(!chunks.has(key))build(x,z);chunks.get(key).visible=true;}
    lastX=px;lastZ=pz;lastLow=low;
   }
@@ -4655,6 +4681,7 @@ function rescueObjective(){
 const BOW=38, ARROW=39, SHIELD=40;
 const portal={x:68.5,z:89.5};
 const arenaSize=24, arenaFloor=18, requiredHits=20;
+const DRAGON_FALL_DURATION=1.85;
 let encounter=null, bossHits=0, guardHeld=false, outside=null;
 let projectiles=[], nextIslandShot=0;
 let treasureClaimed=false;
@@ -4743,6 +4770,19 @@ function islandArrows(dt){
 function bossPosition(t){
  return {x:12+2.8*Math.sin(t*.66),y:arenaFloor+3.35+.33*Math.sin(t*1.25),z:7.0+1.4*Math.cos(t*.52)};
 }
+function dragonFallPose(defeat,time){
+ const age=Math.max(0,time-defeat.at),p=Math.min(1,age/1.2);
+ const drift=.9*(1-(1-p)**2);
+ const impact=Math.max(0,1-Math.abs(age-1.29)/.09)*.12;
+ return {
+  x:defeat.x+Math.sin(defeat.yaw)*drift,
+  y:defeat.y+(arenaFloor+1.15-defeat.y)*p*p+impact,
+  z:defeat.z+Math.cos(defeat.yaw)*drift,
+  pitch:.15*p+.18*Math.sin(Math.PI*p),
+  roll:.16*p+.25*Math.sin(Math.PI*p),
+  wing:.42*Math.sin(Math.PI*p)+.12*p,
+ };
+}
 function firePhase(){
  if(!encounter||bossHits>=requiredHits)return 'idle';
  const t=encounter.time%8;
@@ -4776,8 +4816,13 @@ function realmTick(dt){
   const hit=bossHits<requiredHits&&((ox+dx*u)/2.15)**2+((oy+dy*u-.65)/2.02)**2+((oz+dz*u)/2.55)**2<=1;
   a.x+=dx;a.y+=dy;a.z+=dz;a.age+=dt;
   if(hit){
-   projectiles.splice(i,1);bossHits++;save();
-   if(bossHits===requiredHits){announce('Sauron defeated · A treasure chest appeared in the arena',6);}
+   projectiles.splice(i,1);
+   if(bossHits===requiredHits-1){
+    const yaw=firePhase()==='fire'?encounter.breathYaw:Math.atan2(player.x-boss.x,player.z-boss.z);
+    encounter.defeat={...boss,at:elapsed,yaw};
+    announce('Sauron defeated · A treasure chest appeared in the arena',6);
+   }
+   bossHits++;save();
   }else if(a.age>=2||arenaBlocked(a.x,a.y,a.z)){
    projectiles.splice(i,1);add(ARROW,1);
   }
@@ -4939,7 +4984,7 @@ const recipes=[{id:7,n:4,cost:[[5,1]]},{id:20,n:1,cost:[[7,4]]},{id:21,n:1,cost:
  {id:B.bed,n:1,cost:[[B.planks,3],[B.leaves,3]]},
 ];
 const clientId=Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('-');
-const CREATURE_HIT_DURATION=.28;
+const CREATURE_HIT_DURATION=.28, CREATURE_DEATH_DURATION=1.05;
 const slots=[24,0,0,0,0,0,0,0,0],keys=new Set(),mobs=[];
 let seed='Driftwood',mode='Survival',inv={},chosen=0,lit=false,days=.18,health=10,played=0,world=new World(seed),view,low=true,state='menu',modal='',toastUntil=0;
 let yaw=-2.54,pitch=-.1,vy=0,grounded=false,elapsed=0,autosave=0,spawnTimer=0,hitTimer=0,attackCooldown=0,holding=false,mineTime=0,mineKey='',nextMob=0,dirtyUI=true,unlockQuiet=false;
@@ -5036,7 +5081,7 @@ function camp(){
 function activeItem(){return slots[chosen]||24;}
 function add(id,n){inv[id]=Math.max(0,qty(id)+n);if(inv[id]&&!slots.includes(id)){let i=slots.indexOf(0);if(i!==-1)slots[i]=id;}dirtyUI=true;}
 function save(){if(!activeSave)return;
- try{localStorage.setItem(activeSave,JSON.stringify({v:1,worldName,seed,mode,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter,treasureClaimed,facing:world.facing,bedSpawn,rescued,rescueStarted}));localStorage.setItem(latestWorldKey,activeSave);statusNotice='Saved on this browser';}
+ try{localStorage.setItem(activeSave,JSON.stringify({v:1,mapWidth:W,worldName,seed,mode,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter,treasureClaimed,facing:world.facing,bedSpawn,rescued,rescueStarted}));localStorage.setItem(latestWorldKey,activeSave);statusNotice='Saved on this browser';}
  catch{statusNotice='Browser storage unavailable';}
 }
 function readSave(k){try{const a=JSON.parse(localStorage.getItem(k));return a?.v===1?a:null;}catch{return null;}}
@@ -5055,6 +5100,7 @@ function exportWorld(){
 }
 function validWorld(data){
  if(!data||data.v!==1||!['Survival','Creative'].includes(data.mode))return false;
+ if(data.mapWidth!==undefined&&data.mapWidth!==LEGACY_MAP_WIDTH&&data.mapWidth!==W)return false;
  if(typeof data.seed!=='string'||!data.seed.length||data.seed.length>32)return false;
  const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
  const position=v=>object(v)&&['x','y','z'].every(axis=>Number.isFinite(v[axis]));
@@ -5083,6 +5129,20 @@ $('exportWorld').onclick=exportWorld;
 $('importWorld').onclick=()=>$('worldFile').click();
 $('worldFile').onchange=e=>{const file=e.target.files[0];e.target.value='';importWorld(file);};
 function setTimeLabel(){const k=days%1;return k<.03||k>.49?'Night':k<.10?'Dawn':k<.40?'Day':'Dusk';}
+function restoreBlockKeys(entries,width){
+ if(!entries)return {};
+ if(width===W)return entries;
+ // Older saves encode block positions using the original 160-block stride.
+ const restored={};
+ for(const [key,value] of Object.entries(entries)){
+  const i=Number(key);
+  if(!Number.isInteger(i)||i<0||i>=LEGACY_MAP_WIDTH**2*H)continue;
+  const x=i%LEGACY_MAP_WIDTH,z=Math.floor(i/LEGACY_MAP_WIDTH)%LEGACY_MAP_WIDTH;
+  const y=Math.floor(i/LEGACY_MAP_WIDTH**2);
+  restored[index(x,y,z)]=value;
+ }
+ return restored;
+}
 function newGame(continuing){
  const key=continuing?$('worldPicker').value:'';
  const selected=continuing?worldChoices.get(key):null;
@@ -5100,7 +5160,7 @@ function newGame(continuing){
  bossHits=Number.isInteger(d?.bossHits)?Math.max(0,Math.min(20,d.bossHits)):0;
  $('bossHud').hidden=true;
  perspective=0;flying=false;air=15;lastJump=-Infinity;lastForward=-Infinity;
- world=new World(seed,d?.edits||{});world.facing=d?.facing??{};view.replaceWorld(world);rebuildLights();fauna=seedFauna(world);observed={};nearAnimal=null;hurtTime=0;stamina=100;winded=false;
+ world=new World(seed,restoreBlockKeys(d?.edits,d?.mapWidth));world.facing=restoreBlockKeys(d?.facing,d?.mapWidth);view.replaceWorld(world);rebuildLights();fauna=seedFauna(world);observed={};nearAnimal=null;hurtTime=0;stamina=100;winded=false;
  inv={};slots.fill(0);slots[0]=24;chosen=0;lit=false;health=10;days=.18;played=0;spawnTimer=0;vy=0;mobs.length=0;Object.assign(player,{x:68.5,y:18.001,z:94.5});yaw=-.87;pitch=-.08;
  if(creative()){[1,2,3,4,5,7,9].forEach((id,i)=>{inv[id]=99;slots[i+1]=id;}); inv[23]=99;inv[13]=99;for(const id of [B.glass,B.tile,B.cutStone,B.gate,B.lamp,B.lever,B.campfire,BOW,ARROW,SHIELD,B.door,B.bed])inv[id]=99;}
  cooking=d?.cooking??{};hunted=d?.hunted??{};
@@ -5226,7 +5286,7 @@ function pack(focus='',message=''){
   }).join('');
   content='<p class="pack-hint">'+(creative()?'Craft without spending materials.':'Materials show how many you own / need.')+'</p><div class="pack-recipes">'+cards+'</div>';
  }
- const nav='<div class="pack-nav" role="group" aria-label="Field pack views"><button data-pack-page="equip" aria-pressed="'+(packPage==='equip')+'">Equipment</button><button data-pack-page="craft" aria-pressed="'+(packPage==='craft')+'">Crafting</button></div>';
+ const nav='<div class="pack-nav" role="group" aria-label="Field pack views"><button data-pack-page="equip" aria-pressed="'+(packPage==='equip')+'">Inventory</button><button data-pack-page="craft" aria-pressed="'+(packPage==='craft')+'">Crafting</button></div>';
  panel('pack',xBtn+'<div class="pack-bar"><h2 id="packTitle">Field pack</h2>'+nav+'</div><p class="pack-hint">Hotbar · Slot '+(chosen+1)+'</p><div class="pack-slots" role="group" aria-label="Select hotbar slot">'+slotButtons+'</div><p id="packStatus" role="status" tabindex="-1"></p>'+content+'<button class="action" data-act="close">Back to island</button>');
  const dialog=$('panel'),status=$('packStatus');
  status.textContent=message;
@@ -5468,7 +5528,7 @@ function advanceZombieFall(m,dt){
 function creatureUpdate(dt){
  if(creative()||setTimeLabel()!=='Night'){mobs.length=0;return;}
  for(let i=mobs.length-1;i>=0;i--){
-  if(mobs[i].hp<=0&&elapsed-mobs[i].hitAt>=CREATURE_HIT_DURATION)mobs.splice(i,1);
+  if(mobs[i].death&&elapsed-mobs[i].death.at>=CREATURE_DEATH_DURATION)mobs.splice(i,1);
  }
  spawnTimer-=dt;hitTimer=Math.max(0,hitTimer-dt);
  if(spawnTimer<=0&&mobs.length<4){
@@ -5516,9 +5576,20 @@ function attack(){
  hitCreature(victim,activeItem()===STONE_BLADE?2:1);
  return true;
 }
+function deathFloor(entity){
+ const x=Math.floor(entity.x),z=Math.floor(entity.z);
+ for(let y=Math.min(H-1,Math.floor(entity.y));y>=0;y--){
+  const id=world.get(x,y,z);
+  if(!solid(id))continue;
+  const top=y+(isBed(id)?.51:1);
+  if(top<=entity.y+.002)return entity.type==='gull'?Math.max(top,SEA+.35):top;
+ }
+ return 0;
+}
 function hitCreature(victim,power){
  victim.hitAt=elapsed;
  victim.hp=(victim.hp??(victim.type==='gull'?1:2))-power;
+ if(victim.hp<=0)victim.death={at:elapsed,floor:deathFloor(victim)};
  if(!victim.type){
   if(victim.hp<=0)announce('Zombie defeated');
   else victim.stagger=.29;
@@ -5626,7 +5697,7 @@ function tick(dt,realDt){
   return;
  }
  $('bossHud').hidden=true;$('raisedShield').hidden=true;$('quest').hidden=false;$('compass').hidden=false;
- days+=dt/300;played+=realDt;tickRescue();if(modal)return;for(const a of fauna)if(a.recoverAt&&days>=a.recoverAt){a.recoverAt=0;a.hp=undefined;delete hunted[a.id];a.x=a.hx;a.z=a.hz;}attackCooldown=Math.max(0,attackCooldown-dt);creatureUpdate(dt);if(modal)return;islandArrows(dt);target=aim();nearAnimal=animalInSight(fauna,player,direction(),target?.t??Infinity);
+ days+=dt/300;played+=realDt;tickRescue();if(modal)return;for(const a of fauna)if(a.recoverAt&&days>=a.recoverAt){a.recoverAt=0;a.hp=undefined;delete a.hitAt;delete a.death;delete hunted[a.id];a.x=a.hx;a.z=a.hz;}attackCooldown=Math.max(0,attackCooldown-dt);creatureUpdate(dt);if(modal)return;islandArrows(dt);target=aim();nearAnimal=animalInSight(fauna,player,direction(),target?.t??Infinity);
  if(target&&holding&&canMine(target)){
   const key=[target.x,target.y,target.z].join(',');if(key!==mineKey){mineKey=key;mineTime=0;}
   const duration=creative()?.12:target.id===B.log?.65:target.id===B.ore?.85:target.id===B.stone?.55:.27;
@@ -5671,7 +5742,7 @@ function loop(t){
   }
   if(perspective===2){cameraYaw+=Math.PI;cameraPitch=-cameraPitch;}
  }
- view.frame({rescue:menu?null:rescueProgress(),islandBolts:encounter?[]:projectiles,realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
+ view.frame({rescue:menu?null:rescueProgress(),islandBolts:encounter?[]:projectiles,realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed,defeat:encounter.defeat}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
  requestAnimationFrame(loop);
 }
 lifecycle.signal.addEventListener('abort',()=>{
