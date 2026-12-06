@@ -3925,6 +3925,9 @@ const furnitureDirections=[[0,-1],[-1,0],[0,1],[1,0]];
 function isDoor(id){return id>=B.door&&id<=B.openDoorTop;}
 function isBed(id){return id===B.bed||id===B.bedHead;}
 function isFurniture(id){return isDoor(id)||isBed(id)||id===B.trophy;}
+const wreck={x:62,z:144};
+const locker={x:wreck.x+1,y:11,z:wreck.z+2};
+function tideLevel(seconds){return SEA+1.1-1.45*Math.cos(seconds*Math.PI/70);}
 const tower={x:104,z:66};
 function hash(x,z,seed){
  let n=Math.imul(x,374761393)+Math.imul(z,668265263)+Math.imul(seed,69069)|0;
@@ -3964,6 +3967,10 @@ class World{
     relief=Math.max(relief,18*Math.max(0,1-south));
    }
    let top=Math.max(3,Math.floor(3+relief+(noise(x/9,z/9,s+2)-.5)*3));
+   if(z>=109&&z<=wreck.z){
+    const pathX=wreck.x+2*Math.sin((wreck.z-z)*Math.PI/20);
+    if(Math.abs(x-pathX)<=1.8)top=Math.max(top,SEA);
+   }
    const td=Math.max(Math.abs(x-tower.x),Math.abs(z-tower.z));
    if(td<5)top=14;
    else if(td<13)top=Math.round(14+(top-14)*(td-4)/9);
@@ -4005,6 +4012,19 @@ class World{
    this.set(x,floor,z,B.stone);this.set(x,floor,z-1,B.stone);
    if(x===53||x===55||x===57||x===59)this.set(x,floor+1,84,B.ore);
   }
+  // A split hull, open stern and stepped bow are built from ordinary walkable blocks.
+  for(let dz=-5;dz<=5;dz++){
+   const width=dz>=4?1:dz>=2?2:3;
+   for(let dx=-width;dx<=width;dx++){
+    const x=wreck.x+dx,z=wreck.z+dz;
+    this.set(x,9,z,B.log);
+    this.set(x,10,z,B.planks);
+    if(Math.abs(dx)===width&&(dx>0||dz>=-1))this.set(x,11,z,B.log);
+   }
+  }
+  for(let y=11;y<=15;y++)this.set(wreck.x-1,y,wreck.z,B.log);
+  for(let dx=-2;dx<=1;dx++)this.set(wreck.x+dx,15,wreck.z,B.planks);
+  this.set(locker.x,locker.y,locker.z,B.planks);
   // Lantern tower with striped masonry and a glass lantern room.
   for(let y=15;y<=35;y++)for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){
    let radius=y===15||y===30||y===35?3:y>30?2:y<22?3:2;
@@ -4222,6 +4242,8 @@ function createView(canvas,world,low){
  for(let k=0;k<normals.count;k++){const light=.81+.15*normals.getY(k)+.065*normals.getZ(k)-.04*normals.getX(k);faceTint.push(light,light,light);}
  box.setAttribute('color',new T.Float32BufferAttribute(faceTint,3));
  function cube(parent,x,y,z,w,h,d,color){if(!mats.has(color))mats.set(color,new T.MeshBasicMaterial({color,vertexColors:true}));const m=new T.Mesh(box,mats.get(color));m.position.set(x,y,z);m.scale.set(w,h,d);parent.add(m);return m;}
+ for(const offset of [.22,.78])cube(scene,locker.x+offset,locker.y+.505,locker.z+.5,.07,1.02,1.015,'#ac8657');
+ cube(scene,locker.x+.5,locker.y+.62,locker.z-.012,.14,.19,.035,'#edc47c');
  const clouds=new T.Group();scene.add(clouds);
  for(let i=0;i<21;i++){const x=hash(i,5,77)*240-40,z=hash(i,6,77)*240-40,y=43+hash(i,3,10)*9;cube(clouds,x,y,z,9+hash(i,1,2)*9,1.15,5,'#f7eedc');cube(clouds,x+3,y+1,z+1,7,1.8,4,'#fff5e3');}
  const beam=cube(scene,tower.x+.5,52,tower.z+.5,.9,38,.9,'#ffdf83');beam.visible=false;
@@ -4653,6 +4675,7 @@ function createView(canvas,world,low){
   scene.fog.color.copy(horizon).lerp(sunset,warm).lerp(deep,n);sky.material.uniforms.rim.value.copy(scene.fog.color);sky.material.uniforms.night.value=n;
   sky.material.uniforms.sun.value.set(.57,Math.max(.13,Math.abs(h)*.73),-.78).normalize();
   sky.position.copy(eye);terrain.color.setRGB(1-n*.66,1-n*.59,1-n*.47);clouds.visible=n<.8;clouds.position.x=Math.sin(time*.018)*6;
+  water.position.y=tideLevel(menu?0:played);
   water.material.uniforms.time.value=time*.7;water.material.uniforms.night.value=n;water.material.uniforms.eye.value.copy(eye);water.material.uniforms.fogTint.value.copy(scene.fog.color);
   scene.fog.far=low?85:118;scene.fog.near=low?37:46;
   pick.visible=!!target;if(target)pick.position.set(target.x+.5,target.y+.5,target.z+.5);
@@ -4667,7 +4690,7 @@ function createView(canvas,world,low){
   beaconSweep.visible=lit;beaconSweep.rotation.y=time*.86;
   rescueShip.visible=rescue!==null;
   if(rescue!==null){
-   rescueShip.position.set(rescuePier.x+(1-rescue)*28,SEA+.37+Math.sin(time*1.9)*.13,rescuePier.z);
+   rescueShip.position.set(rescuePier.x+(1-rescue)*28,water.position.y-.07+Math.sin(time*1.9)*.13,rescuePier.z);
    rescueShip.rotation.z=Math.sin(time*1.25)*.024;
    const flash=time%2.8;shipSignal.visible=flash<.18||flash>.41&&flash<.59;
   }
@@ -4683,6 +4706,14 @@ const repairBench={x:tower.x+.5,z:tower.z-.5};
 const rescuePier={x:121.5,z:64.5};
 const rescueTime=9;
 let rescueStarted=null,rescued=false;
+let wreckVisited=false,wreckSalvaged=false;
+const chartNote='From the wreck, steer northeast to the striped lighthouse. The chart marks its lamp in turquoise ink.';
+function nearLocker(){return Math.hypot(player.x-locker.x-.5,player.z-locker.z-.5)<2.6&&Math.abs(player.y-locker.y)<2.1;}
+function visitWreck(){
+ if(wreckVisited||Math.abs(player.x-wreck.x-.5)>3.6||Math.abs(player.z-wreck.z-.5)>5.6||Math.abs(player.y-11)>2.2)return;
+ wreckVisited=true;save();
+ panel('wreckStory','<h2>Yesterday’s storm</h2><p>Shifu finds his initials on the broken mast. He cut them there on a windless afternoon, when the sea was so still his knife barely shook.</p><p>Something knocks against the deck. The brass-banded locker is still bolted down. Maybe the chart inside stayed dry.</p><div class="actions"><button class="action" data-act="close">Explore the wreck</button></div>');
+}
 
 function insideLighthouse(){
  return player.x>tower.x-2&&player.x<tower.x+3&&
@@ -5055,7 +5086,7 @@ function journal(){
   const known=!!observed[id];
   return '<div class="journalRow"><img alt="" src="'+animalIcon(id)+'" style="'+(known?'':'filter:grayscale(1);opacity:.45')+'"><div><b>'+(known?s.name:'Unrecorded '+({sheep:'grazer',fox:'woodland animal',gull:'seabird'}[id]))+'</b><p>'+(known?s.text:({sheep:'Look for a small flock in the starting meadow.',fox:'Scan the woodland edge near camp.',gull:'Look up over the clearing and the lighthouse.'}[id]))+'</p></div></div>';
  }).join('');
- panel('journal',xBtn+'<h2>Wildlife journal</h2><p>'+count+' of 3 species recorded. Look at an animal and press G to sketch it.</p>'+rows+'<button class="action" data-act="close">Return</button>');
+ panel('journal',xBtn+'<h2>Field journal</h2>'+(wreckSalvaged?'<h3>Torn chart</h3><p>'+chartNote+'</p>':'')+'<p>'+count+' of 3 species recorded. Look at an animal and press G to sketch it.</p>'+rows+'<button class="action" data-act="close">Return</button>');
 }
 function observe(){
  const a=animalInSight(fauna,player,direction(),aim()?.t??Infinity);
@@ -5128,7 +5159,7 @@ function camp(){
 function activeItem(){return slots[chosen]||24;}
 function add(id,n){inv[id]=Math.max(0,qty(id)+n);if(inv[id]&&!slots.includes(id)){let i=slots.indexOf(0);if(i!==-1)slots[i]=id;}dirtyUI=true;}
 function save(){if(!activeSave)return;
- try{localStorage.setItem(activeSave,JSON.stringify({v:1,mapWidth:W,worldName,seed,mode,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter,treasureClaimed,facing:world.facing,bedSpawn,rescued,rescueStarted}));localStorage.setItem(latestWorldKey,activeSave);statusNotice='Saved on this browser';}
+ try{localStorage.setItem(activeSave,JSON.stringify({v:1,mapWidth:W,worldName,seed,mode,edits:world.edits,player,yaw,pitch,days,inv:{...inv,[ARROW]:qty(ARROW)+projectiles.length},slots,chosen,lit,health,played,observed,cooking,hunted,bossHits,outside,realm:!!encounter,treasureClaimed,facing:world.facing,bedSpawn,rescued,rescueStarted,wreckVisited,wreckSalvaged}));localStorage.setItem(latestWorldKey,activeSave);statusNotice='Saved on this browser';}
  catch{statusNotice='Browser storage unavailable';}
 }
 function readSave(k){try{const a=JSON.parse(localStorage.getItem(k));return a?.v===1?a:null;}catch{return null;}}
@@ -5201,6 +5232,7 @@ function newGame(continuing){
  worldName=selected?.name??'World '+(worldChoices.size+1);lastWorld=activeSave;
  $('seed').value=nextSeed;$('mode').value=mode;
  seed=nextSeed;encounter=null;outside=null;projectiles=[];nextIslandShot=0;guardHeld=false;
+ wreckSalvaged=d?.wreckSalvaged===true;wreckVisited=wreckSalvaged||d?.wreckVisited===true;
  rescued=d?.rescued===true;
  rescueStarted=typeof d?.rescueStarted==='number'?d.rescueStarted:null;
  treasureClaimed=d?.treasureClaimed===true;bedSpawn=d?.bedSpawn??null;
@@ -5219,7 +5251,7 @@ function newGame(continuing){
  }
  state='play';modal='';dirtyUI=true;save();$('hud').hidden=false;$('menu').hidden=$('shade').hidden=true;
  if(!d&&!creative()){
-  panel('story','<h2>Washed ashore</h2><p>Your ship wrecked yesterday. You wake up alone on an island, and nobody knows where you are.</p><p>You spot a dark lighthouse across the water. Survive long enough to repair it and a passing ship might see your light.</p><div class="actions"><button class="action" data-act="close">Get up</button></div>');
+  panel('story','<h2>Washed ashore</h2><p>Your ship wrecked yesterday. You wake up alone on an island, and nobody knows where you are.</p><p>South of camp, a broken mast sticks out of the water. A pale strip of sand leads toward it at low tide. Across the island stands a dark lighthouse. Survive long enough to repair it and a passing ship might see your light.</p><div class="actions"><button class="action" data-act="close">Get up</button></div>');
   return;
  }
  grab();
@@ -5293,6 +5325,7 @@ function close(){modal='';$('modal').hidden=true;if(state==='play'){lastJump=las
 const xBtn='<button class="close" data-act="close" aria-label="Close">×</button>';
 function guide(){panel('guide',xBtn+'<h2>Field guide</h2><p>Your ship wrecked yesterday. Restore the striped lighthouse so a passing ship can find you. Look for a turquoise seam in the cut west of the starting clearing.</p><div class="rows">'+[
  ['01 · Gather','Break tree trunks by hand. Turn one timber into four planks in your pack.'],
+ ['Shipwreck','From camp, head south to the broken mast. At low tide you can walk the sandbar. If the water rises, hold Space to swim. Press F beside the brass-banded locker.'],
  ['02 · Make tools','Four planks make a wood pick. Use it for three stone, then craft a stone pick with two more planks.'],
  ['03 · Light the coast','Craft the lens with three tideglass and four planks. Defeat Sauron for his ring. Bring the ring, the lens, and eight spare tideglass into the lighthouse, then press F at the bench.'],
  ['Wildlife','Aim at a sheep, fox, or gull and press G. Open J to see your field sketches. Equip berries and press G again beside a recorded sheep to feed it.'],
@@ -5426,6 +5459,10 @@ function use(hit){if(state!=='play'||modal)return;
   else announce('Return to the arch behind the starting point');
   return;
  }
+ if(!hit&&nearLocker()&&!wreckSalvaged){
+  wreckSalvaged=true;add(TIDEGLASS,3);save();
+  panel('wreckLoot','<h2>The torn chart</h2><p>'+chartNote+'</p><p>Shifu pockets three pieces of Tideglass and tucks the chart into his journal.</p><div class="actions"><button class="action" data-act="close">Close locker</button></div>');return;
+ }
  if(!hit&&atRepairBench()){repairBeacon();return;}
  if(hit&&isDoor(hit.id)){toggleDoor(hit);return;}
  if(hit&&isBed(hit.id)){useBed(hit);return;}
@@ -5464,6 +5501,7 @@ function isFixture(id){return id===B.torch||id===B.campfire||id===B.lever||id===
 function required(id){if(id===B.ore)return 21;if(id===B.stone||id===B.brick)return 20;return 0;}
 function canMine(t){
  if(!t)return false;
+ if(t.x===locker.x&&t.y===locker.y&&t.z===locker.z)return false;
  if(t.id===B.bedrock||world.protected(t.x,t.y,t.z))return false;
  return creative()||!required(t.id)||activeItem()===21||activeItem()===required(t.id);
 }
@@ -5511,7 +5549,8 @@ function vertical(d){
 }
 function move(dt){
  let f=Number(keys.has('KeyW'))-Number(keys.has('KeyS')),s=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
- const water=player.y<SEA+.35;
+ const sea=encounter?SEA+.44:tideLevel(played);
+ const water=player.y<sea-.09;
  const sneak=!flying&&sneaking();
  const sprint=!water&&!sneak&&(creative()||!winded)&&f>0&&(sprintTap||keys.has('ControlLeft')||keys.has('ControlRight'));
  stamina=Math.max(0,Math.min(100,stamina+(sprint?-14:9)*dt));
@@ -5522,7 +5561,7 @@ function move(dt){
  if(!blocked(player.x+dx,player.y,player.z)&&!edge(player.x+dx,player.z))player.x+=dx;
  if(!blocked(player.x,player.y,player.z+dz)&&!edge(player.x,player.z+dz))player.z+=dz;
  if(flying){vy=0;vertical((Number(keys.has('Space'))-Number(sneaking()))*7*dt);}
- else{if(keys.has('Space')&&grounded)vy=8.3;if(water){vy=keys.has('Space')?(player.y>SEA-.3?7.6:3.8):Math.max(-2,vy-3*dt);}else vy=Math.max(-25,vy-23*dt);vertical(vy*dt);}
+ else{if(keys.has('Space')&&grounded)vy=8.3;if(water){vy=keys.has('Space')?(player.y>sea-.74?7.6:3.8):Math.max(-2,vy-3*dt);}else vy=Math.max(-25,vy-23*dt);vertical(vy*dt);}
 }
 function surface(x,z){for(let y=H-1;y>=0;y--){const id=world.get(x,y,z);if(solid(id)&&id!==B.leaves&&id!==B.berries)return y+1;}return 0;}
 function zombieJump(m,dx,dz){
@@ -5744,7 +5783,7 @@ function tick(dt,realDt){
   return;
  }
  $('bossHud').hidden=true;$('raisedShield').hidden=true;$('quest').hidden=false;$('compass').hidden=false;
- days+=dt/300;played+=realDt;tickRescue();if(modal)return;for(const a of fauna)if(a.recoverAt&&days>=a.recoverAt){a.recoverAt=0;a.hp=undefined;delete a.hitAt;delete a.death;delete hunted[a.id];a.x=a.hx;a.z=a.hz;}attackCooldown=Math.max(0,attackCooldown-dt);creatureUpdate(dt);if(modal)return;islandArrows(dt);target=aim();nearAnimal=animalInSight(fauna,player,direction(),target?.t??Infinity);
+ days+=dt/300;played+=realDt;visitWreck();if(modal)return;tickRescue();if(modal)return;for(const a of fauna)if(a.recoverAt&&days>=a.recoverAt){a.recoverAt=0;a.hp=undefined;delete a.hitAt;delete a.death;delete hunted[a.id];a.x=a.hx;a.z=a.hz;}attackCooldown=Math.max(0,attackCooldown-dt);creatureUpdate(dt);if(modal)return;islandArrows(dt);target=aim();nearAnimal=animalInSight(fauna,player,direction(),target?.t??Infinity);
  if(target&&holding&&canMine(target)){
   const key=[target.x,target.y,target.z].join(',');if(key!==mineKey){mineKey=key;mineTime=0;}
   const duration=creative()?.12:target.id===B.log?.65:target.id===B.ore?.85:target.id===B.stone?.55:.27;
@@ -5753,21 +5792,21 @@ function tick(dt,realDt){
  autosave+=dt;if(autosave>4){autosave=0;save();}
  inventoryUI();
  if(activeItem()===BOW)$('toolLabel').textContent='Bow · '+qty(ARROW)+' arrows';
- const underwater=player.y+eyeHeight()<SEA+.44;
+ const underwater=player.y+eyeHeight()<tideLevel(played);
  air=underwater&&!creative()?Math.max(-2,air-dt):Math.min(15,air+dt*8);
  if(air<=-2){air=0;damage(1);if(modal)return;}
  const oxygen=$('oxygen');oxygen.hidden=creative()||air>=15;
  oxygen.value=Math.max(0,air);
  const breath=$('stamina');breath.hidden=creative()||stamina>=99.8;breath.value=stamina;breath.setAttribute('aria-valuenow',String(Math.round(stamina)));
  const meter=$('healthTrack');meter.hidden=creative();meter.setAttribute('aria-valuenow',String(health));meter.firstElementChild.style.width=(health*10)+'%';meter.classList.toggle('low',health<=3);
- hurtTime=Math.max(0,hurtTime-dt);$('hurt').style.opacity=String(Math.min(.8,hurtTime*1.8));$('air').style.opacity=player.y+1.56<SEA+.44?'1':'0';
+ hurtTime=Math.max(0,hurtTime-dt);$('hurt').style.opacity=String(Math.min(.8,hurtTime*1.8));$('air').style.opacity=underwater?'1':'0';
  const bearing=((Math.round(-yaw*180/Math.PI)%360)+360)%360;
  $('compass').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8]+' · '+String(bearing).padStart(3,'0')+'°';
  $('hp').textContent=creative()?'Creative':'♥ '+health+'/10';$('day').textContent=setTimeLabel()+' '+(1+Math.floor(days));
  $('quest').textContent=rescueObjective();
  const order=target?.id===B.campfire?cooking[blockKey(target)]:undefined;
  const fireHint=order===undefined?'':played>=order?' · Right-click to collect':' · Cooking '+Math.ceil(order-played)+'s';
- $('target').textContent=nearAnimal&&!(target&&(target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))?(species[nearAnimal.type].name+(observed[nearAnimal.type]?(nearAnimal.type==='sheep'&&activeItem()===B.berries?' · G feed':''):' · G observe')):target?names[target.id]+fireHint+(isDoor(target.id)?' · Right-click to use':isBed(target.id)?' · Right-click to rest':'')+(world.protected(target.x,target.y,target.z)?' · Lighthouse':required(target.id)&&!canMine(target)?' · '+ITEMS[required(target.id)]:''):player.y<SEA+.4?'Swimming':'';
+ $('target').textContent=!wreckSalvaged&&nearLocker()?'F · Search the ship’s locker':nearAnimal&&!(target&&(target.id===B.campfire||isDevice(target.id)||isDoor(target.id)||isBed(target.id)))?(species[nearAnimal.type].name+(observed[nearAnimal.type]?(nearAnimal.type==='sheep'&&activeItem()===B.berries?' · G feed':''):' · G observe')):target?names[target.id]+fireHint+(isDoor(target.id)?' · Right-click to use':isBed(target.id)?' · Right-click to rest':'')+(world.protected(target.x,target.y,target.z)?' · Lighthouse':required(target.id)&&!canMine(target)?' · '+ITEMS[required(target.id)]:''):player.y<tideLevel(played)-.04?'Swimming':'';
 }
 let previous=0;
 function loop(t){
@@ -5781,7 +5820,7 @@ function loop(t){
  if(menu){$('hurt').style.opacity='0';$('air').style.opacity='0';}
  const eye=menu?{x:72+Math.sin(elapsed*.035)*1.5,y:28.2,z:107}:{x:player.x,y:player.y+eyeHeight(),z:player.z};
  let walkDistance=0;
- if(perspective&&!menu&&!encounter&&!flying&&player.y>=SEA+.35){
+ if(perspective&&!menu&&!encounter&&!flying&&player.y>=tideLevel(played)-.09){
   const distance=Math.hypot(player.x-startX,player.z-startZ);
   if(distance<=6*dt&&(grounded||(vy<=0&&blocked(player.x,player.y-.10,player.z))))walkDistance=distance;
  }
