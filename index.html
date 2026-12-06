@@ -4733,7 +4733,7 @@ function repairBeacon(){
   add(TIDEGLASS,-REPAIR_CRYSTALS);
   if(!lit)add(LENS,-1);
  }
- lit=true;rescueStarted=played;save();
+ lit=true;rescueStarted=played;save();playCue('beacon');
  announce('Beacon repaired · Watch for a ship to the east',5);
 }
 function tickRescue(){
@@ -4881,7 +4881,7 @@ function realmTick(dt){
    const dot=dx*Math.sin(encounter.breathYaw)+dz*Math.cos(encounter.breathYaw);
    if(d<22&&dot>d*.89){
     encounter.breathResolved=true;
-    if(guardHeld&&activeItem()===SHIELD&&qty(SHIELD))announce('Shield blocked the flames');
+    if(guardHeld&&activeItem()===SHIELD&&qty(SHIELD)){playCue('shield');announce('Shield blocked the flames');}
     else if(!creative()){damage(3);if(!health)leaveRealm();}
    }
   }
@@ -4962,7 +4962,7 @@ function toggleDoor(hit){
  const [bottom,top]=furnitureParts(hit),opens=hit.id===B.door||hit.id===B.doorTop;
  if(!opens&&[bottom,top].some(p=>overlapsPlayer(p.x,p.y,p.z))){announce('Step out of the doorway first');return;}
  editBlock(bottom.x,bottom.y,bottom.z,opens?B.openDoor:B.door);
- editBlock(top.x,top.y,top.z,opens?B.openDoorTop:B.doorTop);
+ editBlock(top.x,top.y,top.z,opens?B.openDoorTop:B.doorTop);playCue('door');
 }
 function useBed(hit){
  const [foot,head]=furnitureParts(hit);
@@ -5013,16 +5013,48 @@ function unlockAudio(){
   if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
  }catch{}
 }
+// Quiet, overlapping notes with long rests leave room for footsteps and surf.
+const islandMelody=[
+ [196,3.6],[293.66,2.4],[329.63,4.8],[246.94,3.6],
+ [220,3.6],[293.66,2.4],[392,4.8],[329.63,5.4],
+ [246.94,3.6],[369.99,2.4],[329.63,4.8],[293.66,3.6],
+ [196,3.6],[246.94,2.4],[220,3.6],[196,6]
+];
+let nextNote=0,melodyIndex=0,musicGain;
+function updateMusic(playing){
+ if(!masterGain||audioContext.state!=='running')return;
+ const now=audioContext.currentTime;
+ if(!playing||!soundEnabled||document.hidden){
+  if(nextNote){musicGain.gain.setTargetAtTime(0,now,.08);nextNote=0;}
+  return;
+ }
+ if(now<nextNote)return;
+ if(!musicGain){musicGain=audioContext.createGain();musicGain.connect(masterGain);}
+ musicGain.gain.setTargetAtTime(1,now,.18);
+ const [pitch,spacing]=islandMelody[melodyIndex];
+ melodyIndex=(melodyIndex+1)%islandMelody.length;
+ nextNote=now+spacing;
+ const voice=audioContext.createOscillator(),envelope=audioContext.createGain();
+ voice.type='sine';voice.frequency.value=pitch;
+ envelope.gain.setValueAtTime(.0001,now);
+ envelope.gain.linearRampToValueAtTime(.038,now+.32);
+ envelope.gain.exponentialRampToValueAtTime(.0001,now+3.5);
+ voice.connect(envelope);envelope.connect(musicGain);
+ voice.onended=()=>{voice.disconnect();envelope.disconnect();};
+ voice.start(now);voice.stop(now+3.5);
+}
 function playCue(kind){
  if(!soundEnabled||!noiseBuffer||audioContext.state!=='running'||document.hidden)return;
  const settings={
   surf:[1.85,.14,650,360],step:[.09,.15,260,100],
-  hit:[.13,.25,155,45],bow:[.12,.12,440,110],craft:[.19,.13,460,720]
+  hit:[.13,.25,155,45],bow:[.12,.12,440,110],craft:[.19,.13,460,720],
+  dig:[.14,.25,1200,150],door:[.20,.11,170,84],sizzle:[.55,.13,3200,1250],
+  shield:[.26,.16,690,285],salvage:[.43,.11,392,587],beacon:[1.05,.13,392,784]
  };
  const [duration,volume,start,end]=settings[kind];
  const now=audioContext.currentTime,gain=audioContext.createGain();
  let source,filter;
- if(kind==='surf'||kind==='step'){
+ if(['surf','step','dig','sizzle'].includes(kind)){
   source=audioContext.createBufferSource();source.buffer=noiseBuffer;
   filter=audioContext.createBiquadFilter();filter.type='lowpass';
   filter.frequency.setValueAtTime(start,now);filter.frequency.exponentialRampToValueAtTime(end,now+duration);
@@ -5039,6 +5071,7 @@ function playCue(kind){
  source.start(now);source.stop(now+duration);
 }
 updateSoundButton();
+listen(document,'visibilitychange',()=>{if(document.hidden)updateMusic(false);});
 listen($('app'),'pointerdown',unlockAudio);
 listen($('app'),'keydown',unlockAudio);
 $('sound').onclick=()=>{
@@ -5480,7 +5513,7 @@ function cook(hit){
  }
  if(activeItem()===RAW_MEAT&&qty(RAW_MEAT)){
   if(!creative())add(RAW_MEAT,-1);
-  cooking[key]=played+5;save();announce('Cooking meat · 5 seconds');return;
+  cooking[key]=played+5;save();playCue('sizzle');announce('Cooking meat · 5 seconds');return;
  }
  if(creative())return;
  if(setTimeLabel()==='Day'||setTimeLabel()==='Dawn'){announce('Rest here after sunset, or equip raw meat to cook');return;}
@@ -5519,7 +5552,7 @@ function use(hit){if(state!=='play'||modal)return;
   return;
  }
  if(!hit&&nearLocker()&&!wreckSalvaged){
-  wreckSalvaged=true;add(TIDEGLASS,3);save();
+  wreckSalvaged=true;add(TIDEGLASS,3);save();playCue('salvage');
   panel('wreckLoot','<h2>The torn chart</h2><p>'+chartNote+'</p><p>Shifu pockets three pieces of Tideglass and tucks the chart into his journal.</p><div class="actions"><button class="action" data-act="close">Close locker</button></div>');return;
  }
  if(!hit&&atRepairBench()){repairBeacon();return;}
@@ -5567,7 +5600,7 @@ function canMine(t){
 function mine(t){if(!canMine(t))return;
  const above=world.get(t.x,t.y+1,t.z);
  if(isFixture(above)||isBed(above)||above===B.door||above===B.openDoor)breakBlock({x:t.x,y:t.y+1,z:t.z,id:above});
- breakBlock(t);
+ breakBlock(t);playCue('dig');
  mineTime=0;mineKey='';target=aim();
 }
 function breakBlock(t){
@@ -5884,6 +5917,7 @@ function loop(t){
   const distance=Math.hypot(player.x-startX,player.z-startZ);
   if(distance<=6*dt&&(grounded||(vy<=0&&blocked(player.x,player.y-.10,player.z))))walkDistance=distance;
  }
+ updateMusic(!menu&&!encounter&&!modal&&hasMouse());
  if(soundEnabled&&!menu&&!encounter&&!modal&&hasMouse()){
   stepDistance+=walkDistance;
   if(stepDistance>=1.35){stepDistance%=1.35;playCue('step');}
