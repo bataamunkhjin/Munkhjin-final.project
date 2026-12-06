@@ -4,7 +4,7 @@
 
 DragonCraft is a single-player survival game set on a 176 × 176 block archipelago. You wake up as Shifu the morning after a shipwreck. Across the water stands a dark lighthouse. Your goal is to repair its light so a passing ship can find you.
 
-**A note for my professor.** Professor, I based Shifu’s character design on you. I used your short dark hair, brown cardigan, white shirt, and khaki trousers as the reference for his blocky in-game appearance. Once you’re on the island, press **F5** to see him walking with his name just above his head. Press **F5** again to see him from the front.
+**NOTE:** I based Shifu’s character design on you. Once you’re on the island, press **F5** to see him walking with his name just above his head. Press **F5** again to see him from the front.
 
 ## Try the game
 
