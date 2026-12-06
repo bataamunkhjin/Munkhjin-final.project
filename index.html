@@ -44,7 +44,7 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 .pack-actions{grid-column:1/-1;justify-content:flex-end}
 .pack-panel .pack-actions button{font-size:12px;padding:4px 8px}
 @media(max-width:450px){.pack-slots{gap:3px}.pack-slot span{position:static}.pack-slot .itemIcon{width:21px;height:21px}.pack-panel .pack-item{padding:5px}.pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">DragonCraft</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
+</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">DragonCraft</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="sound" aria-pressed="true">Sound · On</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
 <div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>DragonCraft</h1><p>Your ship wrecked yesterday. Survive the island, restore its lighthouse, and signal a ship to come for you.</p><div class="entry"><button class="action" id="start">New World</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div><div id="savedWorlds" class="seedrow" hidden><label for="worldPicker">Saved world</label><select id="worldPicker"></select><button id="continueWorld" class="quiet light">Continue World</button></div><div id="saveTransfer"><button id="exportWorld" class="quiet light" hidden>Export World</button><button id="importWorld" class="quiet light">Import World</button><input id="worldFile" type="file" accept=".json,application/json" hidden><span id="saveMessage" role="status"></span></div></section>
 <div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
 <footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
@@ -4814,7 +4814,7 @@ function shoot(){
  const clock=encounter?.time??played;
  if(encounter?bossHits>=requiredHits||clock<encounter.nextShot:clock<nextIslandShot)return;
  if(!qty(BOW)||!qty(ARROW)){announce('No arrows ready');return;}
- add(ARROW,-1);
+ add(ARROW,-1);playCue('bow');
  if(encounter)encounter.nextShot=clock+.32;else nextIslandShot=clock+.32;
  const d=direction(),speed=29;
  projectiles.push({x:player.x,y:player.y+eyeHeight(),z:player.z,vx:d.x*speed,vy:d.y*speed,vz:d.z*speed,age:0});
@@ -4900,7 +4900,7 @@ function realmTick(dt){
     encounter.defeat={...boss,at:elapsed,yaw};
     announce('Sauron defeated · A treasure chest appeared in the arena',6);
    }
-   bossHits++;save();
+   bossHits++;playCue('hit');save();
   }else if(a.age>=2||arenaBlocked(a.x,a.y,a.z)){
    projectiles.splice(i,1);add(ARROW,1);
   }
@@ -4990,6 +4990,65 @@ const $=id=>gameRoot.getElementById(id),cv=$('view');
 const hasMouse=()=>gameRoot.pointerLockElement===cv||document.pointerLockElement===cv;
 const hasFullscreen=()=>gameRoot.fullscreenElement===$('app')||document.fullscreenElement===$('app');
 function listen(target,type,handler){target.addEventListener(type,handler,{signal:lifecycle.signal});}
+// All sounds are synthesized locally. Start the audio device on a player gesture.
+let audioContext,masterGain,noiseBuffer,stepDistance=0,nextSurf=0;
+let soundEnabled=true;
+try{soundEnabled=localStorage.getItem('dragoncraft-sound')!=='off';}catch{}
+function updateSoundButton(){
+ $('sound').textContent=soundEnabled?'Sound · On':'Sound · Off';
+ $('sound').setAttribute('aria-pressed',String(soundEnabled));
+}
+function unlockAudio(){
+ if(!soundEnabled)return;
+ try{
+  if(!audioContext){
+   const AudioDevice=window.AudioContext||window.webkitAudioContext;
+   if(!AudioDevice)return;
+   audioContext=new AudioDevice();
+   masterGain=audioContext.createGain();masterGain.gain.value=.55;masterGain.connect(audioContext.destination);
+   noiseBuffer=audioContext.createBuffer(1,2*audioContext.sampleRate,audioContext.sampleRate);
+   const samples=noiseBuffer.getChannelData(0);
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+  }
+  if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+ }catch{}
+}
+function playCue(kind){
+ if(!soundEnabled||!noiseBuffer||audioContext.state!=='running'||document.hidden)return;
+ const settings={
+  surf:[1.85,.14,650,360],step:[.09,.15,260,100],
+  hit:[.13,.25,155,45],bow:[.12,.12,440,110],craft:[.19,.13,460,720]
+ };
+ const [duration,volume,start,end]=settings[kind];
+ const now=audioContext.currentTime,gain=audioContext.createGain();
+ let source,filter;
+ if(kind==='surf'||kind==='step'){
+  source=audioContext.createBufferSource();source.buffer=noiseBuffer;
+  filter=audioContext.createBiquadFilter();filter.type='lowpass';
+  filter.frequency.setValueAtTime(start,now);filter.frequency.exponentialRampToValueAtTime(end,now+duration);
+  source.connect(filter);filter.connect(gain);
+ }else{
+  source=audioContext.createOscillator();source.type='triangle';
+  source.frequency.setValueAtTime(start,now);source.frequency.exponentialRampToValueAtTime(end,now+duration);
+  source.connect(gain);
+ }
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.linearRampToValueAtTime(volume,now+(kind==='surf'?.65:.012));
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ gain.connect(masterGain);source.onended=()=>{source.disconnect();filter?.disconnect();gain.disconnect();};
+ source.start(now);source.stop(now+duration);
+}
+updateSoundButton();
+listen($('app'),'pointerdown',unlockAudio);
+listen($('app'),'keydown',unlockAudio);
+$('sound').onclick=()=>{
+ soundEnabled=!soundEnabled;
+ try{localStorage.setItem('dragoncraft-sound',soundEnabled?'on':'off');}catch{}
+ if(soundEnabled)unlockAudio();
+ if(masterGain)masterGain.gain.setTargetAtTime(soundEnabled?.55:0,audioContext.currentTime,.012);
+ updateSoundButton();
+};
+lifecycle.signal.addEventListener('abort',()=>{audioContext?.close().catch(()=>{});},{once:true});
 const ITEMS={...Object.fromEntries(names.map((v,i)=>[i,v])),20:'Wood pick',21:'Stone pick',22:'Tideglass',23:'Beacon lens',24:'Hand',[RAW_MEAT]:'Raw meat',[COOKED_MEAT]:'Cooked meat',[STONE_BLADE]:'Stone blade',[BOW]:'Bow',[ARROW]:'Arrow',[SHIELD]:'Shield',[RING]:'Sauron’s ring'};
 const icons={},colors=['','#85ad62','#a27452','#96a0a0','#ead3a3','#986c48','#668958','#c19664','#75c8c1','#9ca7a6','#e7d9bc','#c57966','#a8d6cb','#be756a'];
 const buildColors={[B.tile]:'#bd755e',[B.cutStone]:'#dbc59c',[B.gate]:'#9e724b',[B.lamp]:'#e6bd70',[B.lever]:'#899282',[B.door]:'#ab7853',[B.bed]:'#bb6963',[B.trophy]:'#dfa352'};
@@ -5385,7 +5444,7 @@ function applyPackAction(action,id){
   const recipe=recipes.find(r=>r.id===id);
   if(!recipe||!creative()&&!recipe.cost.every(([ingredient,n])=>qty(ingredient)>=n))return;
   if(!creative())for(const [ingredient,n] of recipe.cost)add(ingredient,-n);
-  add(id,recipe.n);
+  add(id,recipe.n);playCue('craft');
   if(id===20||id===21)equipPackItem(id);
   message='Crafted '+ITEMS[id]+(recipe.n>1?' ×'+recipe.n:'');
  }else if(action==='equip'){
@@ -5673,6 +5732,7 @@ function deathFloor(entity){
  return 0;
 }
 function hitCreature(victim,power){
+ playCue('hit');
  victim.hitAt=elapsed;
  victim.hp=(victim.hp??(victim.type==='gull'?1:2))-power;
  if(victim.hp<=0)victim.death={at:elapsed,floor:deathFloor(victim)};
@@ -5820,9 +5880,16 @@ function loop(t){
  if(menu){$('hurt').style.opacity='0';$('air').style.opacity='0';}
  const eye=menu?{x:72+Math.sin(elapsed*.035)*1.5,y:28.2,z:107}:{x:player.x,y:player.y+eyeHeight(),z:player.z};
  let walkDistance=0;
- if(perspective&&!menu&&!encounter&&!flying&&player.y>=tideLevel(played)-.09){
+ if(!menu&&!modal&&hasMouse()&&!encounter&&!flying&&player.y>=tideLevel(played)-.09){
   const distance=Math.hypot(player.x-startX,player.z-startZ);
   if(distance<=6*dt&&(grounded||(vy<=0&&blocked(player.x,player.y-.10,player.z))))walkDistance=distance;
+ }
+ if(soundEnabled&&!menu&&!encounter&&!modal&&hasMouse()){
+  stepDistance+=walkDistance;
+  if(stepDistance>=1.35){stepDistance%=1.35;playCue('step');}
+  if(elapsed>=nextSurf&&Math.abs(player.y-tideLevel(played))<2.5){
+   playCue('surf');nextSurf=elapsed+3.4;
+  }
  }
  let camera=eye, cameraYaw=menu?-.32:yaw, cameraPitch=menu?-.13:pitch;
  if(perspective&&!menu){
