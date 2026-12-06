@@ -4257,6 +4257,18 @@ function createView(canvas,world,low){
  ray.scale.set(31,.55,.65);ray.position.x=15.8;beaconSweep.add(ray);
  const camper=new T.Group();scene.add(camper);
  function outfit(x,y,z,w,h,d,color){return cube(camper,x,y,z,w,h,d,color);}
+ const limbs=[];
+ let stridePhase=0,strideWeight=0;
+ function animateWalk(distance,dt){
+  const speed=dt>0?distance/dt:0;
+  stridePhase=(stridePhase+distance*3.7)%(2*Math.PI);
+  strideWeight+=(Math.min(1,speed/5)-strideWeight)*(1-Math.exp(-18*dt));
+  const swing=Math.sin(stridePhase)*strideWeight;
+  for(const {side,shoulder,hip} of limbs){
+   hip.rotation.x=side*swing*.68;
+   shoulder.rotation.x=-side*swing*.48;
+  }
+ }
  const skin='#d5a486',knit='#856958',hair='#302a28';
  outfit(0,1.48,0,.42,.43,.38,skin);
  outfit(0,1.69,0,.445,.11,.40,hair);
@@ -4267,10 +4279,14 @@ function createView(canvas,world,low){
   outfit(side*.216,1.47,0,.04,.09,.08,skin);
   outfit(side*.093,1.52,-.195,.060,.023,.014,'#322a27');
   outfit(side*.093,1.56,-.195,.08,.017,.012,'#453731');
-  outfit(side*.32,1.03,0,.145,.48,.245,knit);
-  outfit(side*.32,.755,0,.132,.08,.185,skin);
-  outfit(side*.129,.42,0,.237,.65,.265,'#c7baa0');
-  outfit(side*.129,.085,-.035,.235,.17,.33,'#363633');
+  const shoulder=new T.Group(),hip=new T.Group();
+  shoulder.position.set(side*.32,1.25,0);hip.position.set(side*.129,.742,0);
+  camper.add(shoulder,hip);limbs.push({side,shoulder,hip});
+  cube(shoulder,0,-.22,0,.145,.48,.245,knit);
+  cube(shoulder,0,-.495,0,.132,.08,.185,skin);
+  if(side===-1)cube(shoulder,0,-.448,0,.148,.042,.20,'#343331');
+  cube(hip,0,-.322,0,.237,.65,.265,'#c7baa0');
+  cube(hip,0,-.657,-.035,.235,.17,.33,'#363633');
  }
  outfit(0,1.445,-.20,.043,.060,.036,'#cb9476');
  outfit(0,1.375,-.196,.098,.014,.013,'#955f53');
@@ -4279,7 +4295,6 @@ function createView(canvas,world,low){
  outfit(0,1.205,-.16,.103,.033,.016,'#f6f0de');
  outfit(0,.962,-.162,.013,.445,.012,'#b59a83');
  for(const x of [-.19,-.14,-.09,.09,.14,.19])outfit(x,1,-.157,.009,.48,.009,'#927867');
- outfit(-.32,.802,0,.148,.042,.20,'#343331');
  const tagCanvas=document.createElement('canvas');tagCanvas.width=192;tagCanvas.height=64;
  const ink=tagCanvas.getContext('2d');
  ink.font='500 38px sans-serif';ink.textAlign='center';ink.textBaseline='middle';
@@ -4643,6 +4658,7 @@ function createView(canvas,world,low){
   pick.visible=!!target;if(target)pick.position.set(target.x+.5,target.y+.5,target.z+.5);
   camper.visible=tag.visible=!!avatar;
   if(avatar){
+   animateWalk(avatar.walkDistance,frameDt);
    camper.position.set(avatar.x,avatar.y,avatar.z);camper.rotation.y=avatar.yaw;
    tag.position.set(avatar.x,avatar.y+1.98,avatar.z);tag.quaternion.copy(cam.quaternion);
   }
@@ -5757,12 +5773,18 @@ let previous=0;
 function loop(t){
  if(lifecycle.signal.aborted)return;
  const wallDt=Math.min(.12,Math.max(0,(t-previous)/1000));const dt=Math.min(.04,wallDt);previous=t;elapsed+=dt;
+ const startX=player.x,startZ=player.z;
  if(state==='play'&&!modal&&hasMouse())tick(dt,wallDt);
  if(!$('toast').hidden&&t>toastUntil)$('toast').hidden=true;
  const menu=state==='menu';
  if(menu||!encounter&&!modal&&hasMouse())tickFauna(fauna,world,player,dt,elapsed);
  if(menu){$('hurt').style.opacity='0';$('air').style.opacity='0';}
  const eye=menu?{x:72+Math.sin(elapsed*.035)*1.5,y:28.2,z:107}:{x:player.x,y:player.y+eyeHeight(),z:player.z};
+ let walkDistance=0;
+ if(perspective&&!menu&&!encounter&&!flying&&player.y>=SEA+.35){
+  const distance=Math.hypot(player.x-startX,player.z-startZ);
+  if(distance<=6*dt&&(grounded||(vy<=0&&blocked(player.x,player.y-.10,player.z))))walkDistance=distance;
+ }
  let camera=eye, cameraYaw=menu?-.32:yaw, cameraPitch=menu?-.13:pitch;
  if(perspective&&!menu){
   const dir=direction(), sign=perspective===1?-1:1;
@@ -5773,7 +5795,7 @@ function loop(t){
   }
   if(perspective===2){cameraYaw+=Math.PI;cameraPitch=-cameraPitch;}
  }
- view.frame({rescue:menu?null:rescueProgress(),islandBolts:encounter?[]:projectiles,realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed,defeat:encounter.defeat}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
+ view.frame({rescue:menu?null:rescueProgress(),islandBolts:encounter?[]:projectiles,realm:!menu&&encounter?{boss:bossPosition(encounter.time),phase:firePhase(),bearing:encounter.breathYaw,bolts:projectiles,won:bossHits===requiredHits,claimed:treasureClaimed,defeat:encounter.defeat}:null,eye:camera,avatar:perspective&&!menu?{...player,yaw,walkDistance}:null,lights,yaw:cameraYaw,pitch:cameraPitch,clock:days,time:elapsed,target:!menu&&!modal?target:null,lit,mobs,fauna,menu});
  requestAnimationFrame(loop);
 }
 lifecycle.signal.addEventListener('abort',()=>{
