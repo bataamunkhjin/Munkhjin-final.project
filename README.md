@@ -24,9 +24,9 @@ Open [MiniCraft on Streamlit](https://munkhjin-finalproject-y7omycdq8fva8sbk4vyk
 
 | Action | Control |
 | --- | --- |
-| Move and look around | WASD and left-drag |
+| Move and look around | WASD and left-drag. Swipe faster for larger turns or hold a drag at a side edge to keep turning. |
 | Jump or swim up | Space |
-| Mine, attack, or fire the equipped bow | Hold left still to mine. Click to attack or shoot. |
+| Mine, attack, or fire the equipped bow | Click once to break an eligible block, attack, or shoot. Hold still to mine continuously. |
 | Place a block, use an item, or raise the equipped shield | Right-click |
 | Interact with a locker, gate, or repair bench | F |
 | Open inventory and crafting | E |
