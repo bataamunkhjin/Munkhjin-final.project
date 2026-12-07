@@ -8,9 +8,9 @@ MiniCraft is a single-player survival game set on a 176 × 176 block archipelago
 
 ## Try the game
 
-Open the Streamlit launcher and click **Play MiniCraft**. It opens the game on GitHub Pages because the embedded Streamlit view blocks the mouse capture used to turn the camera. [Streamlit launcher](https://munkhjin-finalproject-y7omycdq8fva8sbk4vyknr.streamlit.app/) · [Play directly on GitHub Pages](https://bataamunkhjin.github.io/Munkhjin-final.project/)
+Open [MiniCraft on Streamlit](https://munkhjin-finalproject-y7omycdq8fva8sbk4vyknr.streamlit.app/). The title screen and game run directly on that page.
 
-1. Choose **Survival → New World → Get up**. Click inside the game if prompted to capture the mouse.
+1. Choose **Survival → New World → Get up**. Hold the left mouse button and drag to look around. Release and drag again to keep turning.
 2. For a short first visit, head **south from camp** and look for the broken mast. At low tide, a sandbar leads to the wreck. If the path floods, hold **Space** to swim back.
 3. Step aboard to read Shifu’s memory of the ship. Press **F** beside the brass-banded locker to collect three pieces of Tideglass and a torn chart. Press **J** to read the chart again. The wreck is optional.
 
@@ -24,28 +24,26 @@ Open the Streamlit launcher and click **Play MiniCraft**. It opens the game on G
 
 | Action | Control |
 | --- | --- |
-| Move and look around | WASD and mouse |
+| Move and look around | WASD and left-drag |
 | Jump or swim up | Space |
-| Mine, attack, or fire the equipped bow | Left-click |
+| Mine, attack, or fire the equipped bow | Hold left still to mine. Click to attack or shoot. |
 | Place a block, use an item, or raise the equipped shield | Right-click |
 | Interact with a locker, gate, or repair bench | F |
 | Open inventory and crafting | E |
 | Select a hotbar slot | 1–9 or mouse wheel |
 | Observe wildlife or open the journal | G or J |
 | Change perspective on the island | F5 |
-| Pause and release the mouse | Esc |
+| Pause | Esc |
 
 ## How the project runs
 
-The Python file `app.py` runs the Streamlit launcher, displays the lighthouse artwork, and provides a way to export worlds saved in the old embedded version. The game itself runs in `index.html`. JavaScript handles world generation, tides, movement, crafting, combat, and saves. Three.js renders the voxel world and characters in the browser.
-
-To run the launcher locally, run these commands from the repository folder:
+Streamlit runs `app.py`, which mounts the bundled game from `index.html` directly on the page. JavaScript handles the game logic and Three.js renders the world.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The launcher’s Play button opens the published game. To test local game changes, open the repository’s `index.html` in a desktop browser with WebGL 2. Use **Graphics · Low** for a shorter view distance. Worlds are saved in the browser at the address where you play. Use **Export World** and **Import World** on the title screen to transfer a save.
+On Streamlit Community Cloud, use **app.py** as the main file. Saves belong to the browser and site where you played. To bring a world over from the previous GitHub Pages version, export it there and choose **Import World** on the Streamlit title screen.
 
 Three.js is distributed under the MIT license. The license is included in `index.html`.
