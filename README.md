@@ -1,14 +1,14 @@
-# DragonCraft
+# MiniCraft
 
 **Munkhjin Bataa · Intermediate Python final project**
 
-DragonCraft is a single-player survival game set on a 176 × 176 block archipelago. You wake up as Shifu the morning after a shipwreck. Across the water stands a dark lighthouse. Your goal is to repair its light so a passing ship can find you.
+MiniCraft is a single-player survival game set on a 176 × 176 block archipelago. You wake up as Shifu the morning after a shipwreck. Across the water stands a dark lighthouse. Your goal is to repair its light so a passing ship can find you.
 
-**NOTE:** I based Shifu’s character design on you. Once you’re on the island, press **F5** to see him walking with his name just above his head. Press **F5** again to see him from the front.
+**A note for my professor.** Professor, I based Shifu’s character design on you. I used your short dark hair, brown cardigan, white shirt, and khaki trousers as the reference for his blocky in-game appearance. Once you’re on the island, press **F5** to see him walking with his name just above his head. Press **F5** again to see him from the front.
 
 ## Try the game
 
-Open the Streamlit launcher and click **Play DragonCraft**. It opens the game on GitHub Pages because the embedded Streamlit view blocks the mouse capture used to turn the camera. [Streamlit launcher](https://munkhjin-finalproject-y7omycdq8fva8sbk4vyknr.streamlit.app/) · [Play directly on GitHub Pages](https://bataamunkhjin.github.io/Munkhjin-final.project/)
+Open the Streamlit launcher and click **Play MiniCraft**. It opens the game on GitHub Pages because the embedded Streamlit view blocks the mouse capture used to turn the camera. [Streamlit launcher](https://munkhjin-finalproject-y7omycdq8fva8sbk4vyknr.streamlit.app/) · [Play directly on GitHub Pages](https://bataamunkhjin.github.io/Munkhjin-final.project/)
 
 1. Choose **Survival → New World → Get up**. Click inside the game if prompted to capture the mouse.
 2. For a short first visit, head **south from camp** and look for the broken mast. At low tide, a sandbar leads to the wreck. If the path floods, hold **Space** to swim back.

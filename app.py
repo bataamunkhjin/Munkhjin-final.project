@@ -7,7 +7,7 @@ GAME_URL = "https://bataamunkhjin.github.io/Munkhjin-final.project/"
 GAME_FILE = Path(__file__).with_name("index.html")
 COVER_FILE = Path(__file__).with_name("lighthouse.webp")
 
-st.set_page_config(page_title="DragonCraft", page_icon="🏝️", layout="wide")
+st.set_page_config(page_title="MiniCraft", page_icon="🏝️", layout="wide")
 
 st.html("""
 <style>
@@ -115,17 +115,17 @@ if COVER_FILE.is_file():
     cover = (
         '<figure class="dc-art">'
         f'<img src="data:image/webp;base64,{encoded_cover}" '
-        'alt="DragonCraft’s block-built lighthouse and realm gate on the coast">'
+        'alt="MiniCraft’s block-built lighthouse and realm gate on the coast">'
         '</figure>'
     )
 
 st.html(f"""
 <section class="dc-hero" aria-labelledby="dc-title">
     <div class="dc-copy">
-        <h1 id="dc-title">DragonCraft</h1>
+        <h1 id="dc-title">MiniCraft</h1>
         <p>Shipwrecked and alone, survive the island and restore its lighthouse to signal a rescue ship.</p>
         <a class="dc-play" href="{GAME_URL}" target="_blank" rel="noopener noreferrer"
-           aria-describedby="dc-play-note">Play DragonCraft <span aria-hidden="true">↗</span></a>
+           aria-describedby="dc-play-note">Play MiniCraft <span aria-hidden="true">↗</span></a>
     </div>
     {cover}
 </section>

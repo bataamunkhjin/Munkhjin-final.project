@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DragonCraft</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MiniCraft</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#182826;color:#f5f2da;font-family:system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe194;outline-offset:3px}
 #app{color:#f5f2da;font-family:system-ui,Arial,sans-serif;width:100%;max-width:1440px;margin:auto;background:#172e29;border:1px solid #42544a;--ink:#19372e;--paper:#edead7;--lime:#d1e68b;--line:#667467;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
@@ -44,8 +44,8 @@ footer{color:#bfcbbd;min-height:37px;font-size:11px;flex-wrap:wrap;gap:5px 17px;
 .pack-actions{grid-column:1/-1;justify-content:flex-end}
 .pack-panel .pack-actions button{font-size:12px;padding:4px 8px}
 @media(max-width:450px){.pack-slots{gap:3px}.pack-slot span{position:static}.pack-slot .itemIcon{width:21px;height:21px}.pack-panel .pack-item{padding:5px}.pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">DragonCraft</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="sound" aria-pressed="true">Sound · On</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
-<div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>DragonCraft</h1><p>Your ship wrecked yesterday. Survive the island, restore its lighthouse, and signal a ship to come for you.</p><div class="entry"><button class="action" id="start">New World</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div><div id="savedWorlds" class="seedrow" hidden><label for="worldPicker">Saved world</label><select id="worldPicker"></select><button id="continueWorld" class="quiet light">Continue World</button></div><div id="saveTransfer"><button id="exportWorld" class="quiet light" hidden>Export World</button><button id="importWorld" class="quiet light">Import World</button><input id="worldFile" type="file" accept=".json,application/json" hidden><span id="saveMessage" role="status"></span></div></section>
+</style></head><body><main id="app"><header><canvas id="mark" class="icon" width="14" height="18" aria-hidden="true"></canvas><span class="brand">MiniCraft</span><div class="topspacer"></div><button class="quiet" id="full" title="Toggle fullscreen (V)" aria-pressed="false">Fullscreen</button><button class="quiet" id="sound" aria-pressed="true">Sound · On</button><button class="quiet" id="quality">Graphics · Low</button><button class="quiet" id="help">Controls</button></header>
+<div id="stage"><canvas id="view" aria-label="First-person voxel world" tabindex="0"></canvas><div id="air" aria-hidden="true"></div><div id="hurt" aria-hidden="true"></div><div id="shade"></div><section id="menu"><h1>MiniCraft</h1><p>Your ship wrecked yesterday. Survive the island, restore its lighthouse, and signal a ship to come for you.</p><div class="entry"><button class="action" id="start">New World</button><button class="quiet light" id="guide">Field guide</button></div><div class="seedrow"><label for="seed">Seed</label><input id="seed" value="Driftwood" maxlength="32" spellcheck="false"><label for="mode">Mode</label><select id="mode"><option>Survival</option><option>Creative</option></select></div><div id="savedWorlds" class="seedrow" hidden><label for="worldPicker">Saved world</label><select id="worldPicker"></select><button id="continueWorld" class="quiet light">Continue World</button></div><div id="saveTransfer"><button id="exportWorld" class="quiet light" hidden>Export World</button><button id="importWorld" class="quiet light">Import World</button><input id="worldFile" type="file" accept=".json,application/json" hidden><span id="saveMessage" role="status"></span></div></section>
 <div id="capture" hidden><button id="captureClick" class="action">Click to capture mouse</button><p id="captureStatus" role="status">Esc releases the cursor.</p></div><div id="hud" hidden><div class="status plate"><div class="vitals"><div class="vitalrow"><strong id="hp"></strong><span id="day"></span></div><div id="healthTrack" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i></i></div><progress id="oxygen" hidden aria-label="Air remaining" max="15" value="15"></progress><progress id="stamina" hidden aria-label="Sprint stamina" max="100" value="100"></progress></div></div><div id="compass" class="plate" aria-label="Compass"></div><section id="bossHud" hidden class="plate"><b>SAURON · EMBER TITAN</b><span id="bossHits"></span><progress id="bossMeter" aria-label="Landed arrow hits" value="0" max="20"></progress><div id="bossCall"></div></section><div class="quest plate" id="quest"></div><div class="cross" id="cross">+</div><div id="raisedShield" hidden aria-hidden="true"></div><div id="minebar" hidden></div><div class="bottom"><span id="target"></span><div id="slots"></div><div id="toolLabel"></div></div></div><div id="toast" hidden></div><div id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div></div>
 <footer><span><kbd>WASD</kbd> move</span><span><kbd>Mouse</kbd> look</span><span><kbd>Space</kbd> jump / swim</span><span><kbd>LMB</kbd> mine</span><span><kbd>RMB</kbd> place</span><span><kbd>E</kbd> pack & craft</span><span><kbd>F</kbd> use</span><span><kbd>G</kbd> observe</span><span><kbd>J</kbd> journal</span><span><kbd>F5</kbd> view</span><span><kbd>F11</kbd> fullscreen</span><span><kbd>Esc</kbd> pause</span></footer></main>
 <script>/*
@@ -5260,13 +5260,13 @@ function exportWorld(){
  if(!world||!entry){$('saveMessage').textContent='Choose a saved world first.';return;}
  const hotbar=Array.isArray(world.slots)?world.slots.slice(0,9):[];
  while(hotbar.length<9)hotbar.push(0);
- const payload={format:'dragoncraft-world',version:1,world:{...world,slots:hotbar,seed:entry.seed,mode:entry.mode,worldName:entry.name}};
+ const payload={format:'minicraft-world',version:1,world:{...world,slots:hotbar,seed:entry.seed,mode:entry.mode,worldName:entry.name}};
  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
  const uri=URL.createObjectURL(blob),link=document.createElement('a');
- link.href=uri;link.download='DragonCraft-'+entry.name.replace(/[^a-z0-9-]+/gi,'-')+'.json';
+ link.href=uri;link.download='MiniCraft-'+entry.name.replace(/[^a-z0-9-]+/gi,'-')+'.json';
  gameRoot.getElementById('saveTransfer').append(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(uri),1000);
- $('saveMessage').textContent='World exported. Open DragonCraft at the new address and choose Import World.';
+ $('saveMessage').textContent='World exported. Open MiniCraft at the new address and choose Import World.';
 }
 function validWorld(data){
  if(!data||data.v!==1||!['Survival','Creative'].includes(data.mode))return false;
@@ -5283,9 +5283,9 @@ function validWorld(data){
 async function importWorld(file){
  if(!file)return;
  try{
-  if(file.size>5*1024*1024)throw new Error('That file is too large for a DragonCraft world.');
+  if(file.size>5*1024*1024)throw new Error('That file is too large for a MiniCraft world.');
   const data=JSON.parse(await file.text());
-  if(data?.format!=='dragoncraft-world'||data.version!==1||!validWorld(data.world))throw new Error('Choose a DragonCraft world exported from the game.');
+  if(!['minicraft-world','dragoncraft-world'].includes(data?.format)||data.version!==1||!validWorld(data.world))throw new Error('Choose a MiniCraft world exported from the game.');
   const key=worldSlotPrefix+clientId+'-import-'+Date.now();
   const title=typeof data.world.worldName==='string'?data.world.worldName.slice(0,45):'Saved world';
   localStorage.setItem(key,JSON.stringify({...data.world,worldName:title+' (imported)'}));
@@ -5869,7 +5869,7 @@ function tick(dt,realDt){
   $('healthTrack').firstElementChild.style.width=(health*10)+'%';
   $('hp').textContent=creative()?'Creative':'♥ '+health+'/10';
   $('toolLabel').textContent=(ITEMS[activeItem()]||'')+' · '+qty(ARROW)+' arrows';
-  $('target').textContent=nearTreasure()&&bossHits===requiredHits?(treasureClaimed&&qty(RING)?'Treasure claimed':'F or right-click · Open reward chest'):atExit()?'F · Return to DragonCraft':'';
+  $('target').textContent=nearTreasure()&&bossHits===requiredHits?(treasureClaimed&&qty(RING)?'Treasure claimed':'F or right-click · Open reward chest'):atExit()?'F · Return to MiniCraft':'';
   $('air').style.opacity='0';$('stamina').hidden=true;$('oxygen').hidden=true;$('minebar').hidden=true;
   hurtTime=Math.max(0,hurtTime-dt);$('hurt').style.opacity=String(Math.min(.8,hurtTime*1.8));
   $('quest').hidden=true;$('compass').hidden=true;
